@@ -1,4 +1,4 @@
-"""Start the local IoTDA reader, dashboard and native token dialog together."""
+"""Start the local IoTDA reader and dashboard with automatic IAM login."""
 import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -21,7 +21,7 @@ def dashboard_state(snapshot):
             status = "fresh"
         elif message == "上报过期":
             status = "stale"
-        elif message in ("等待云端授权", "等待读取"):
+        elif message == "等待读取":
             status = "waiting"
         else:
             status = "error"
@@ -85,17 +85,21 @@ def main():
             ThreadingHTTPServer(("127.0.0.1", 8081), Screen) as screen:
         api.feed = feed
         screen.gateway = gateway_origin("http://127.0.0.1:5286")
-        for server in (api, screen):
-            Thread(target=server.serve_forever, daemon=True).start()
+        Thread(target=api.serve_forever, daemon=True).start()
         url = "http://127.0.0.1:8081/?live=1"
-        print(url, flush=True)
         try:
+            feed.start()
+            print(f"{url}  [Ctrl+C to stop]", flush=True)
             if not args.no_browser:
-                launch(url)
-            vehicles.window(feed)
+                try:
+                    launch(url)
+                except OSError:
+                    print("未能自动打开浏览器，请访问上方地址。", flush=True)
+            screen.serve_forever()
+        except KeyboardInterrupt:
+            pass
         finally:
             feed.stop()
-            screen.shutdown()
             api.shutdown()
 
 

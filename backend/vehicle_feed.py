@@ -16,38 +16,30 @@ LABELS = {
 FLAGS = {"车辆已启用","急停标志","运动标志","任务标志","CAN 在线"}
 
 
-def subject_token(value):
-    value = value.strip()
-    if value.startswith("{"):
-        try:
-            headers = json.loads(value)
-        except ValueError:
-            raise ValueError("响应头 JSON 不完整，请复制 X-Subject-Token 的值") from None
-        value = next((v for k, v in headers.items() if k.lower() == "x-subject-token"), "")
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError("响应头缺少 X-Subject-Token")
-        value = value.strip()
-    if value.lower().startswith(("token_cn-", "x-iam-trace-id:")):
-        raise ValueError("这是 IAM 追踪 ID，请改用 X-Subject-Token 的完整值")
-    if not re.fullmatch(r"[!-~]{1,32768}", value):
-        raise ValueError("请只粘贴 X-Subject-Token 的值或完整的响应头 JSON")
-    return value
+def load_settings():
+    try:
+        data = json.loads(iam.CONFIG.read_text("utf-8-sig"))
+        if not isinstance(data, dict) or data.get("host") != HOST:
+            raise ValueError
+        account = iam.Account.from_config(data)
+        values = [os.getenv("CSP_IOT_" + key) or data[key]
+                  for key in ("PROJECT", "INSTANCE", "V02", "V10")]
+        return settings(*values, iam.Session(account))
+    except (OSError, KeyError, TypeError, ValueError):
+        raise iam.AuthError("请核对 vehicle-ids.json 的域名、项目、实例和设备 ID") from None
 
 
-def settings(project, instance, v02, v10, token):
-    if isinstance(token, iam.Session):
-        if token.account.project != project:
-            raise ValueError("自动登录的项目 ID 必须与配置文件一致")
-    else:
-        token = subject_token(token)
+def settings(project, instance, v02, v10, session):
+    if session.account.project != project:
+        raise ValueError("自动登录的项目 ID 必须与配置文件一致")
     if (not re.fullmatch("[a-fA-F0-9]{32}", project)
             or not re.fullmatch(r"[a-zA-Z0-9_-]{0,128}", instance)):
-        raise ValueError("请核对北京四项目 ID、实例 ID 和临时令牌")
+        raise ValueError("请核对北京四项目 ID 和实例 ID")
     ids = {"V02":v02, "V10":v10}
     for key, value in ids.items():
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}_CSP"+key[1:]+"Bridge01",value):
             raise ValueError(key[1:]+" 需要该车的完整设备 ID，不能只填名称或设备标识码")
-    return project, instance, ids, token
+    return project, instance, ids, session
 
 
 def project_fields(car, device, payload, now):
@@ -92,24 +84,28 @@ class Feed:
             self.latest.clear()
             self.errors.clear()
 
-    def connect(self, config):
-        self.stop()
-        self.cancel = threading.Event()
+    def start(self):
+        try:
+            config = load_settings()
+        except iam.AuthError as exc:
+            with self.lock:
+                self.rows = {car: (0, {}, str(exc)) for car in SERVICES}
+            return
         for car in SERVICES:
-            threading.Thread(target=self.poll, args=(self.cancel, car, config), daemon=True).start()
+            threading.Thread(target=self.poll, args=(car, config), daemon=True).start()
 
-    def poll(self, stop, car, config):
+    def poll(self, car, config):
         project, instance, ids, auth = config
-        auto = isinstance(auth, iam.Session)
+        stop = self.cancel
         while not stop.is_set():
             delay, at, fields, problem = 3, 0, {}, ""
             detail = None
             try:
-                token = auth.current() if auto else auth
+                token = auth.current()
                 if stop.is_set():
                     return
                 code, body = self.fetch(HOST, project, ids[car], instance, token)
-                if auto and invalid_token(code, body) and not stop.is_set():
+                if invalid_token(code, body) and not stop.is_set():
                     token = auth.current(rejected=token)
                     if stop.is_set():
                         return
@@ -149,7 +145,7 @@ class Feed:
             now = tel.now_ms() if now is None else now
             rows = []
             for car,service in SERVICES.items():
-                at, fields, issue = self.rows.get(car,(0,{},"等待云端授权" if not self.rows else "等待读取"))
+                at, fields, issue = self.rows.get(car,(0,{},"等待读取"))
                 fresh = not issue and bool(fields) and 0 <= now-at <= TTL
                 rows.append(dict(id=car,service=service,at=at,fresh=fresh,
                                  message=issue or ("上报有效" if fresh else "上报过期"),
@@ -157,71 +153,3 @@ class Feed:
                 if car in self.errors:
                     rows[-1]["cloudError"] = self.errors[car]
             return dict(source="IoTDA",readOnly=True,now=now,rows=rows)
-
-
-def local_defaults():
-    try:
-        data = json.loads(iam.CONFIG.read_text("utf-8-sig"))
-        if not isinstance(data, dict) or data.get("host") != HOST:
-            return {}
-        keys = ("PROJECT", "INSTANCE", "V02", "V10")
-        values = {key: data[key] for key in keys}
-        settings(*(values[k] for k in keys), "local-validation")
-        return values
-    except (OSError, ValueError, KeyError, TypeError):
-        return {}
-
-
-def window(feed):
-    import tkinter as tk
-    from tkinter import ttk
-    root = tk.Tk()
-    root.title("光热协同  |  华为云双车只读接入")
-    box = ttk.Frame(root,padding=20)
-    box.pack(fill="both",expand=True)
-    ttk.Label(box,text="CSPStation    /    实车状态",font=("Microsoft YaHei",15,"bold")).grid(row=0,columnspan=2,sticky="w")
-    ttk.Label(box,text="北京四 · 只查询两车影子。令牌仅存本机内存，请勿发送到聊天。").grid(row=1,columnspan=2,pady=10,sticky="w")
-    entries = []
-    defaults = local_defaults()
-    for i,(caption,key) in enumerate([("项目 ID","PROJECT"),("实例 ID（选填）","INSTANCE"),
-                                      ("02 完整设备 ID","V02"),("10 完整设备 ID","V10"),("手动 Token（选填）","TOKEN")],2):
-        ttk.Label(box,text=caption).grid(row=i,column=0,sticky="w",pady=5)
-        ent = ttk.Entry(box,width=52,show="*" if key=="TOKEN" else "")
-        ent.grid(row=i,column=1,padx=8)
-        if key!="TOKEN":
-            ent.insert(0,os.getenv("CSP_IOT_"+key) or defaults.get(key,""))
-        entries.append(ent)
-    hint=ttk.Label(box,text="自动登录读取 vehicle-ids.json 中的 iam.password，可选手动 Token。")
-    hint.grid(row=7,columnspan=2,sticky="w",pady=8)
-    def go(session=None):
-        try:
-            auth = session or entries[-1].get().strip() or iam.Session(iam.Account.load())
-            cfg=settings(*(x.get().strip() for x in entries[:-1]), auth)
-        except (ValueError, iam.AuthError) as e:
-            hint.config(text=str(e))
-            return
-        entries[-1].delete(0,"end")
-        feed.connect(cfg)
-        mode = "自动登录与续期" if isinstance(auth, iam.Session) else "手动令牌"
-        hint.config(text=f"{mode} · 每车约 3 秒读取一次")
-    actions = ttk.Frame(box)
-    actions.grid(row=8,columnspan=2,sticky="w")
-    ttk.Button(actions,text="连接并读取",command=go).pack(side="left",padx=10)
-    ttk.Button(actions,text="停止读取",command=feed.stop).pack(side="left")
-    state=ttk.Label(box,text="")
-    state.grid(row=9,columnspan=2,pady=12,sticky="w")
-    def update():
-        rows = feed.snapshot()["rows"]
-        state.config(text="    ".join(r["id"][1:]+"  "+r["message"] for r in rows))
-        if any(r.get("cloudError", {}).get("httpStatus") in (400,401,403,404) for r in rows):
-            hint.config(text="本次失败的车辆已暂停轮询。请查看大屏「通信诊断」，调整后重新连接。")
-        root.after(1000,update)
-    ttk.Label(box,text="关闭本窗口将停止大屏和双车服务。保留窗口可随时重新授权。").grid(row=10,columnspan=2,sticky="w")
-    try:
-        account = iam.Account.load()
-        if account.password:
-            go(iam.Session(account))
-    except iam.AuthError as exc:
-        hint.config(text=str(exc) + "，仍可使用手动 Token。")
-    update()
-    root.mainloop()

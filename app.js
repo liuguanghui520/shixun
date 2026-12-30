@@ -207,7 +207,7 @@ createApp({
       if(error.value || !ready.value) return error.value || '连接中';
       const bound=configured.value;
       if(source.value==='cloud' && bound.length){
-        if(bound.every(c=>c.message==='等待云端授权')) return '等待云端授权';
+        if(bound.every(c=>c.status==='waiting')) return '正在读取云端数据';
         if(bound.some(c=>c.viewStatus==='error')) return bound.find(c=>c.viewStatus==='error').message;
         if(bound.every(c=>c.viewStatus==='stale')) return '上报已过期';
       }

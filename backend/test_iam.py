@@ -57,7 +57,7 @@ class IAMTests(unittest.TestCase):
                                   (403, {"body":{"error_code":"Forbidden"}})])
         feed = vehicles.Feed(fetch)
         for car in ("V02","V10"):
-            feed.poll(feed.cancel, car, self.config)
+            feed.poll(car, self.config)
         self.assertEqual([call.args[-1] for call in fetch.call_args_list], ["first","next","next"])
         self.assertEqual(issue.call_count, 2)
 
@@ -68,7 +68,7 @@ class IAMTests(unittest.TestCase):
         fetch = Mock()
         feed = vehicles.Feed(fetch)
         for car in ("V02","V10"):
-            feed.poll(feed.cancel,car,self.config)
+            feed.poll(car,self.config)
         self.assertEqual(connection.call_count, 1)
         fetch.assert_not_called()
         state = json.dumps(feed.snapshot(), ensure_ascii=False)

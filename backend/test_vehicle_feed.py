@@ -6,7 +6,9 @@ import vehicle_feed as v
 
 NOW=1798625000000
 TOKEN="token-not-for-redistribution"
-CFG=v.settings("1"*32,"","fixture_CSP02Bridge01","fixture_CSP10Bridge01",TOKEN)
+SESSION=Mock(spec=v.iam.Session, account=Mock(project="1"*32))
+SESSION.current.return_value=TOKEN
+CFG=v.settings("1"*32,"","fixture_CSP02Bridge01","fixture_CSP10Bridge01",SESSION)
 
 
 def shadow(car,props):
@@ -37,19 +39,40 @@ class FeedTests(unittest.TestCase):
 
     def test_invalid(self):
         with self.assertRaises(ValueError):
-            v.settings("1"*32,"",CFG[2]["V10"],CFG[2]["V02"],TOKEN)
+            v.settings("1"*32,"",CFG[2]["V10"],CFG[2]["V02"],SESSION)
         for props in ({"pumpSt":"script"},{"windSpeed":5},{"waterLevel":101}):
             with self.assertRaises(ValueError):
                 self.read("V10",shadow("V10",props))
 
-    def test_subject_token(self):
-        trace = "token_cn-north-4_null_" + "0"*32
-        headers = {"X-IAM-Trace-Id": trace, "X-Subject-Token": TOKEN, "Set-Cookie":"unused"}
-        self.assertEqual(v.subject_token(json.dumps(headers)), TOKEN)
-        self.assertEqual(v.subject_token("  " + TOKEN + "  "), TOKEN)
-        for value in (trace, "X-IAM-Trace-Id: " + trace, "{}", '{"X-Subject-Token":null}', "{"):
-            with self.assertRaises(ValueError):
-                v.subject_token(value)
+    @patch.dict("os.environ", {}, clear=True)
+    @patch("iam.CONFIG")
+    @patch("vehicle_feed.threading.Thread")
+    def test_start_uses_one_config_and_shared_session(self, thread, config):
+        config.read_text.return_value = json.dumps(dict(
+            host=v.HOST, PROJECT=CFG[0], INSTANCE="", **CFG[2],
+            iam=dict(region="cn-north-4", domain="example", user="reader", password="fixture")))
+        feed = v.Feed()
+        feed.start()
+        config.read_text.assert_called_once()
+        readers = [call.kwargs["args"] for call in thread.call_args_list]
+        self.assertEqual([car for car, _ in readers], ["V02", "V10"])
+        self.assertEqual(thread.return_value.start.call_count, 2)
+        session = readers[0][1][-1]
+        self.assertIsInstance(session, v.iam.Session)
+        self.assertIs(session, readers[1][1][-1])
+        self.assertEqual(session.account.password, "fixture")
+
+    @patch("iam.CONFIG")
+    def test_invalid_config_visible_on_dashboard(self, config):
+        from run import dashboard_state
+        config.read_text.return_value = '{"iam": "private-value"'
+        feed = v.Feed(Mock())
+        feed.start()
+        for car in dashboard_state(feed.snapshot())["cars"][:2]:
+            self.assertEqual(car["status"], "error")
+            self.assertIn("vehicle-ids.json", car["message"])
+            self.assertNotIn("private-value", car["message"])
+        feed.fetch.assert_not_called()
 
     def test_status(self):
         feed=v.Feed()
@@ -64,8 +87,9 @@ class FeedTests(unittest.TestCase):
     def test_unauthorized(self):
         fetch=Mock(return_value=(401,None))
         feed=v.Feed(fetch)
-        feed.poll(feed.cancel,"V10",CFG)
-        fetch.assert_called_once_with(v.HOST,CFG[0],CFG[2]["V10"],"",TOKEN)
+        feed.poll("V10",CFG)
+        self.assertEqual(fetch.call_count, 2)
+        fetch.assert_called_with(v.HOST,CFG[0],CFG[2]["V10"],"",TOKEN)
         result=feed.snapshot()
         self.assertEqual(result["rows"][1]["message"],"令牌失效")
         self.assertNotIn(TOKEN,json.dumps(result))
@@ -79,9 +103,9 @@ class FeedTests(unittest.TestCase):
         with patch.object(v.tel, "HTTPSConnection") as client:
             client.return_value.getresponse.return_value = response
             feed = v.Feed()
-            feed.poll(feed.cancel, "V02", CFG)
-            client.return_value.request.assert_called_once()
-            client.return_value.close.assert_called_once()
+            feed.poll("V02", CFG)
+            self.assertEqual(client.return_value.request.call_count, 2)
+            self.assertEqual(client.return_value.close.call_count, 2)
         state = dashboard_state(feed.snapshot())
         car = state["cars"][0]
         self.assertEqual(car["message"], "访问令牌无效")
@@ -100,7 +124,7 @@ class FeedTests(unittest.TestCase):
         response.getheader.return_value = None
         detail = v.tel.error_detail(response, CFG[0], CFG[2]["V02"], "", TOKEN)
         feed = v.Feed(Mock(return_value=(403, detail)))
-        feed.poll(feed.cancel, "V02", CFG)
+        feed.poll("V02", CFG)
         row = feed.snapshot()["rows"][0]
         self.assertEqual(row["message"], "云端拒绝访问 (403)")
         self.assertEqual(row["cloudError"]["body"]["error"]["code"], "Forbidden")

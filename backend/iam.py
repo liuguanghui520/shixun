@@ -25,9 +25,8 @@ class Account:
     password: str = field(repr=False)
 
     @classmethod
-    def load(cls):
+    def from_config(cls, data):
         try:
-            data = json.loads(CONFIG.read_text("utf-8-sig"))
             cfg = data["iam"]
             account = cls(cfg["domain"], cfg["user"], data["PROJECT"],
                           cfg.get("refresh_before_seconds", 300), cfg.get("password", ""))
@@ -38,7 +37,7 @@ class Account:
                     or type(account.margin) is not int or not 30 <= account.margin <= 3600):
                 raise ValueError
             return account
-        except (OSError, KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError):
             raise AuthError("请核对 vehicle-ids.json 的项目与 IAM 配置") from None
 
     def issue(self):

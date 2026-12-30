@@ -347,7 +347,6 @@
         <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
         <template v-if="live">
           <div class="line"><span>{{connectionText}} · {{fresh}} / {{configured.length}} 上报</span><button :disabled="busy" @click="poll">刷新</button></div>
-          <p v-if="connectionText==='等待云端授权'">配置好 IAM 密码后，在「华为云双车只读接入」窗口点击「连接并读取」。也可手动使用临时令牌。</p>
           <div class="box" v-if="receipt"><h3>02 安卓指令</h3>
             <b>{{receipt.historical?'上次 ':''}}{{receipt.status}} · {{receipt.time}}</b><p>{{receipt.label}} {{receipt.note}}</p>
           </div>
@@ -360,7 +359,7 @@
             <p>{{c.message}}</p><p>上次上报 {{format(c.at,true)}}</p>
             <div v-if="c.cloudError" style="overflow-wrap:anywhere;user-select:text">
               <p>HTTP {{c.cloudError.httpStatus}} · {{format(c.cloudError.at,true)}}</p>
-              <p v-if="c.cloudError.body?.error_code==='IOTDA.000004'">请重新获取北京四项目的 IAM 令牌，在本机授权窗口仅粘贴响应头 X-Subject-Token 的完整值，点击「连接并读取」。</p>
+              <p v-if="c.cloudError.body?.error_code==='IOTDA.000004'">自动刷新令牌后仍未通过验证。请核对 backend/vehicle-ids.json 中的 IAM 和项目配置，修改后重启后端。</p>
               <p v-if="c.cloudError.requestId">请求 ID {{c.cloudError.requestId}}</p>
               <pre style="white-space:pre-wrap;font:inherit">{{JSON.stringify(c.cloudError.body,null,2)}}</pre>
               <p v-if="c.cloudError.truncated">响应超过 64 KiB，仅显示前段。</p>

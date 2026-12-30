@@ -1,0 +1,14 @@
+{
+  "host": "",
+  "PROJECT": "",
+  "INSTANCE": "",
+  "V02": "",
+  "V10": "",
+  "iam": {
+    "region": "",
+    "domain": "",
+    "user": "",
+    "refresh_before_seconds": 300,
+    "password": ""
+  }
+}
