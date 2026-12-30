@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>车队运行监测 · 光热电站</title>
+<link rel="stylesheet" href="./screen.css">
+<script defer src="./vue.global.prod.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="app" v-cloak>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#143843"/><circle cx="23" cy="12" r="5" fill="#ffc66a"/><path d="M5 22l11 4m25-4-11 4M7 29l10 3m22-3-10 3M23 19l-3 17h6z" stroke="#ecfff9" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+    <div><h1>光热电站 <span>车队运行监测</span></h1><small>CSP STATION &nbsp; / &nbsp; FLEET TELEMETRY</small></div>
+  </div>
+  <div class="top-tools">
+    <span :class="['badge', source]">{{sourceText}}</span>
+    <span class="clock"><b>{{ clockText }}</b><time>{{ dateText }}</time></span>
+    <button class="icon-button" v-if="fullscreenAvailable" @click="toggleFullscreen" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+</header>
+<main v-if="needCode" class="lock">
+  <form class="panel" @submit.prevent="pair">
+    <h2>连接车队大屏</h2><p>请输入联调网关的配对码，关闭页面后自动清除。</p>
+    <input type="password" placeholder="配对码" aria-label="配对码" v-model="code" autocomplete="off" maxlength="120" required>
+    <button type="submit" :disabled="!code.trim() || busy">连接</button>
+    <p role="alert">{{error}}</p>
+  </form>
+</main>
+<main v-else>
+  <div class="strip">
+    <h2>车辆概览 <span>{{fresh}} / {{cars.length}} 近期上报</span></h2>
+    <div class="link-state" :class="{fault:error}"><i></i>{{error || (!live?'离线浏览 · 未接入实时数据':ready?'网关已连接':'正在连接网关')}}<button v-if="error" :disabled="busy" @click="poll">重试</button></div>
+  </div>
+  <div class="stage" :class="{'with-command':receipt}">
+    <section class="panel scene" :class="{expanded}" aria-label="全站三维场景">
+      <div class="line scene-bar">
+        <div><h3>全站三维场景</h3><small>{{jog && (!chosen||chosen==='V02')?'点动轨迹 · 按主板输出估算，非定位':'车辆位置为预设起点 · 无实时定位'}}</small></div>
+        <button class="expand-btn" @click="expanded=!expanded" :aria-expanded="expanded">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path :d="expanded?'M2 7h5V2m11 5h-5V2M2 13h5v5m11-5h-5v5':'M7 2H2v5m11-5h5v5M2 13v5h5m6 0h5v-5'"/></svg>
+          {{expanded?'收起':'展开'}}
+        </button>
+      </div>
+      <div v-if="receipt" class="command-strip" :class="receipt.phase" role="status" aria-live="polite" aria-atomic="true">
+        <div class="command-head">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="1.5" width="11" height="17" rx="2.5"/><path d="M9 15.5h2M8 4h4"/></svg>
+          <b>02 安卓指令</b>
+          <span class="command-phase">{{receipt.status}}</span>
+          <time v-if="receipt.time" :title="receipt.title">{{receipt.historical?'上次 ':''}}{{receipt.time}}</time>
+        </div>
+        <div v-if="receipt.label" class="command-detail">
+          <strong>{{receipt.label}}</strong>
+          <span v-if="receipt.note">{{receipt.note}}</span>
+        </div>
+      </div>
+      <iframe ref="scene" :src="sceneUrl" title="可交互的光热电站三维模型" loading="eager" @load="onSceneLoad"></iframe>
+        <aside class="jog-trace" v-if="(!chosen||chosen==='V02')?jog:null" aria-label="02 主板输出相对轨迹">
+          <div><strong>02 · 点动轨迹</strong><span>{{jog.direction || '待命'}} {{jog.seq ? '· '+jog.seq : ''}}</span></div>
+          <svg viewBox="0 0 168 92" role="img" aria-label="按左右轮输出推算的本次相对位置">
+            <defs><pattern id="j-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#90d8d7" stroke-opacity=".22"/></pattern></defs>
+            <rect width="168" height="92" fill="url(#j-grid)"/>
+            <polyline :points="jog.path" stroke="#6ce0c2" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+            <g :transform="'translate('+jog.u+','+jog.v+') rotate('+jog.heading+')'">
+              <circle r="11" fill="#0a363f" stroke="#8ef4de" stroke-width="1.2"/>
+              <path d="M0 -8 L6 6 L0 3 L-6 6Z" fill="#ffc970"/>
+            </g>
+          </svg>
+          <small>X {{jog.px}}　Y {{jog.py}}　{{jog.heading}}°</small>
+          <small>相对步数 · 方向估算</small>
+        </aside>
+    </section>
+    <div class="fleet">
+    <button v-for="car in cars" :key="car.id" :class="['vehicle',car.id,{selected:car.id===active.id}]" :aria-pressed="car.id===active.id" @click="select(car.id)">
+      <span class="line"><span class="ident"><em>{{car.id.slice(1)}}</em> {{car.name}}</span><span :class="['state',car.viewStatus]"><i></i>{{labels[car.viewStatus]}}</span></span>
+      <span class="vehicle-body">
+        <span class="measure">{{car.main ? car.main.label : '暂无读数'}}<strong>{{car.main?.display ?? '—'}} <small>{{car.main?.unit}}</small></strong></span>
+        <svg class="drawing" viewBox="0 0 192 98" aria-hidden="true">
+          <ellipse cx="99" cy="88" rx="88" ry="5" fill="#081e27" opacity=".36"/>
+          <g stroke="#102e3d" stroke-width="2.5" stroke-linejoin="round">
+            <g v-if="car.id==='V02'">
+              <path d="M114 50V34h23v16" fill="#768d9c"/>
+              <path d="M120 37l20-27h9l22 15-4 8-22-12-13 20Z" fill="#e9ad47"/>
+              <circle cx="145" cy="15" r="5" fill="#ffe5b3"/><path d="M166 29l8 4 3 10m-3-10 7 3" stroke="#acc0c9" fill="none"/>
+              <path d="M14 51 40 43 54 25h40l10 24h75v25H11Z" fill="#eaf0f4"/>
+              <path d="M55 30h18v14H44zm24 0h12l7 14H79Z" fill="#477688"/>
+              <path d="M17 59h161" stroke="#e3a241" stroke-width="6"/>
+              <path d="M40 46v23m62-23v23m-21-17h9m62 1h18" fill="none"/>
+            </g>
+            <g v-else-if="car.id==='V07'">
+              <rect x="75" y="11" width="33" height="10" rx="3" fill="#9cd4de"/><path d="M113 22l12-15" stroke="#7799a7"/>
+              <path d="M15 51l26-7 20-23h71l29 26 13 7v21H11Z" fill="#f9bf62"/>
+              <path d="M63 27h29v17H48zm35 0h26l8 17H98zm32 0 20 17h-11Z" fill="#315268"/>
+              <path d="M15 55h155" stroke="#f6f5de" stroke-width="7"/>
+              <path d="M47 46v22m48-23v23m40-22v22m-55-18h7m30 0h7" fill="none"/>
+            </g>
+            <g v-else>
+              <path d="M23 34h53v40H14V53Z" fill="#e4f1ef"/>
+              <path d="M28 39h30v16H20Z" fill="#356779"/><rect x="82" y="26" width="94" height="40" rx="17" fill="#87ceeb"/>
+              <path d="M87 47h83" stroke="#ccebf9" stroke-width="7"/>
+              <path d="M106 27v38m44-38v38m-32-39v-5h16v5" fill="none"/>
+              <path d="M19 62h158v12H19Z" fill="#2e89ac"/>
+              <path d="M15 66H7v13H1" stroke="#7495a3" stroke-width="4" fill="none"/>
+            </g>
+            <rect x="9" y="69" width="170" height="7" rx="2" fill="#627d86"/>
+            <path d="M13 59h13" stroke="#fff6cd" stroke-width="4"/>
+            <g v-for="x in [44,143]" :key="x"><circle :cx="x" cy="74" r="15" fill="#182f3b"/><circle :cx="x" cy="74" r="8.5" fill="#b5c8cc"/><circle :cx="x" cy="74" r="3" fill="#577381"/></g>
+          </g>
+        </svg>
+      </span>
+      <span class="vehicle-foot"><span>{{car.context}}</span><span>{{car.at ? (car.viewStatus==='fresh'?'上报 ':'上次 ')+format(car.at) : '尚无上报'}}</span></span>
+    </button>
+  </div>
+  </div>
+  <div class="focus-title"><h2>{{active.id.slice(1)}} 号{{active.name}} <span class="focus-message">{{active.message}}</span></h2>
+    <span class="stamp">{{source==='demo'?'模拟数据 · 仅供联调':'只读监测'}} · 每 2 秒刷新</span>
+  </div>
+  <div class="layout">
+    <div class="panel history">
+      <div class="line"><h3>上报趋势</h3>
+        <select v-if="numeric.length" v-model="choice" aria-label="趋势指标">
+          <option v-for="f in numeric" :value="f.token" :key="f.token">{{f.key}}{{f.duplicate ? ' · '+f.service : ''}}</option>
+        </select>
+      </div>
+      <template v-if="metric">
+        <div class="statline">
+          <div><small>{{metric.stale?'最后读数':'当前读数'}}</small><strong>{{metric.display}} <small>{{metric.unit}}</small></strong></div>
+          <div><small>最低</small><b>{{chart.low}}</b></div>
+          <div><small>最高</small><b>{{chart.high}}</b></div>
+        </div>
+        <div class="plot">
+          <div class="ylabels"><span>{{chart.top}}</span><span>{{chart.mid}}</span><span>{{chart.bottom}}</span></div>
+          <svg viewBox="0 0 520 148" preserveAspectRatio="none" role="img" :aria-label="metric.key+'上报趋势'">
+            <defs><linearGradient id="gradient" x2="0" y2="1"><stop stop-color="#129884" stop-opacity=".2"/><stop offset="1" stop-color="#129884" stop-opacity=".01"/></linearGradient></defs>
+            <path v-for="y in [6,40,74,108,142]" :key="y" :d="'M5 '+y+' H515'" stroke="#dbe5e5" stroke-dasharray="4 4"/>
+            <g v-for="s in chart.segments" :key="s.at"><path :d="s.fill" fill="url(#gradient)"/><path :d="s.line" fill="none" stroke="#098773" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>
+            <circle v-for="pt in chart.points" :key="pt.at" :cx="pt.x" :cy="pt.y" :r="pt.last?4.5:2" fill="#068676" stroke="#fff" stroke-width=".8"><title>{{format(pt.at)}} · {{pt.value}} {{metric.unit}}</title></circle>
+          </svg>
+          <div class="xlabels"><span>{{format(chart.start)}}</span><span>{{format(chart.end)}}</span></div>
+        </div>
+        <div class="chart-caption"><span>{{metric.service}} · {{chart.points.length}} 次上报</span><span>{{chart.points.length===1?'等待下一次上报':'最近 2 分钟'}}</span></div>
+      </template>
+      <div v-else class="blank">尚无可绘制的上报数据</div>
+    </div>
+    <div class="panel details">
+      <div class="line"><h3>上报字段 <span>{{filtered.length}} / {{entries.length}}</span></h3><input v-model.trim="query" type="search" autocomplete="off" placeholder="查找字段或服务" aria-label="筛选字段或服务"></div>
+      <div class="fields">
+        <section v-for="block in blocks" :key="block.id">
+          <div class="service"><b>{{block.id}}</b><span :class="{fault:block.stale}">{{block.stale?'过期 · ':''}}{{format(block.at,true)}}</span></div>
+          <dl><div v-for="entry in block.items" :key="entry.key"><dt>{{entry.label}}</dt><dd :class="{unavailable:entry.value===null}">{{entry.display}} <small>{{entry.unit}}</small></dd></div></dl>
+        </section>
+        <p class="blank" v-if="!filtered.length">{{query ? '没有符合条件的字段' : (active.message || '等待上报')}}</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>光热电站 · 只读监测</span><span>时间以设备上报为准 · 北京时间</span><button v-if="paired" @click="forget">断开配对</button></footer>
+</main>
+</div>
+<noscript>请启用 JavaScript 以查看车辆数据。</noscript>
+</body>
+</html>

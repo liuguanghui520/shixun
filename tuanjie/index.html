@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光热电站 · 团结引擎</title>
+  <link rel="stylesheet" href="./scene.css">
+  <script defer src="./scene.js"></script>
+</head>
+<body>
+  <canvas id="station-gpu" tabindex="0" aria-label="团结引擎光热电站。拖动旋转，滚轮缩放。"></canvas>
+  <div id="loading">
+    <div class="loading-card">
+      <p class="caption">SOLAR FIELD &nbsp; / &nbsp; 25,594</p>
+      <h1>正在载入光热电站</h1>
+      <progress id="bar" max="100" value="0" aria-label="加载进度"></progress>
+      <div class="progress"><span id="step" role="status">检查 WebGPU</span><output id="percent">0%</output></div>
+      <button id="skip">使用轻量场景</button>
+    </div>
+  </div>
+  <main id="tools" hidden>
+    <div class="top">
+      <div class="glass times" role="group" aria-label="光照时段">
+        <button data-phase="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>日景</button>
+        <button data-phase="1" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 3m12 0 3-3"/></svg>金辉</button>
+        <button data-phase="2"><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11A8 8 0 0 1 10 3Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>夜景</button>
+      </div>
+      <div class="glass actions">
+        <span id="engine">团结引擎 · WebGPU</span>
+        <button id="settings" aria-controls="panel" aria-expanded="false" aria-label="光影设置"><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>光影</span></button>
+        <button id="plan" aria-label="二维图"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><span>二维图</span></button>
+      </div>
+    </div>
+    <section id="panel" aria-label="光影设置" class="glass" hidden>
+      <div class="row"><strong>光影设置</strong><button id="reset">恢复默认</button></div>
+      <label>渲染质量<select id="tier"><option value="1">平衡</option><option value="2">精细</option><option value="3" selected>电影</option></select></label>
+      <label>反射强度 <input id="reflectionStrength" type="range" min="0" max="2" step=".05" value="1"></label>
+      <label>聚光强度 <input id="power" type="range" min="0" max="3" step=".1" value="1"></label>
+      <label>曝光补偿 <input id="exposure" type="range" min="-1" max="1" step=".05" value="0"></label>
+      <div class="switches">
+        <label><input id="shadows" type="checkbox" checked>实时阴影</label>
+        <label><input id="bloom" type="checkbox" checked>泛光</label>
+        <label><input id="ao" type="checkbox" checked>环境遮蔽</label>
+        <label><input id="facilities" type="checkbox" checked>厂区灯光</label>
+      </div>
+      <div id="metrics">团结引擎 · WebGPU</div>
+      <button id="lite">切换到轻量场景</button>
+    </section>
+    <div class="bottom">
+      <nav id="views" class="glass" aria-label="电站机位">
+        <button data-view="site">全站</button>
+        <button data-view="tower" aria-pressed="true">吸热塔</button>
+        <button data-view="glint">镜面</button>
+        <button data-view="fleet">车队</button>
+        <button data-view="repair">机械臂</button>
+        <select id="more" aria-label="更多机位">
+          <option value="">更多</option>
+          <option value="receiver">吸热器</option><option value="focus">聚光特写</option>
+          <option value="island">储热岛</option><option value="yard">升压站</option>
+          <option value="office">运维中心</option><option value="block">镜场俯瞰</option>
+          <option value="detail">定日镜</option><option value="back">镜背支架</option>
+          <option value="work">清洗机位</option><option value="normal">随车</option>
+        </select>
+      </nav>
+    </div>
+  </main>
+  <div id="fallback" hidden>
+    <div class="return"><span id="reason"></span><button id="retry">重试团结引擎</button></div>
+  </div>
+</body>
+</html>

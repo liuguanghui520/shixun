@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>单塔熔盐光热电站 · 全站场景</title>
+<link rel="stylesheet" href="station.css">
+<link rel="stylesheet" href="embed.css">
+</head>
+<body>
+<header>
+  <div class="identity"><button id="drawer" class="plain touch" aria-label="打开对象目录" data-icon="menu"></button>
+  <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><circle fill="#f5a23c" cx="22" cy="14" r="10"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M18 39L20 19H24L26 39M12 39H32M16 17H28L26 22H18Z" fill="#154640" stroke="#154640"/><path d="M13 22L3 27L12 31M31 22L41 27L32 31M15 33L7 36M29 33L37 36"/></g></svg>
+  <div><h1>单塔熔盐光热电站</h1><span class="label">CSP 01 &nbsp; / &nbsp; 全站场景</span></div></div>
+  <div class="switch" aria-label="视图"><button id="space" aria-pressed="true" data-icon="box">三维场景</button><button id="plan" aria-pressed="false" data-icon="map">二维图纸</button></div>
+  <div class="tools"><span class="state" id="state">正在载入</span><button data-icon="help" id="help" class="plain" aria-label="查看坐标和操作说明"></button></div>
+</header>
+<main>
+<aside id="side">
+ <div class="asideHead"><h2>对象目录</h2><button data-icon="close" class="touch plain" id="hide" aria-label="关闭目录"></button></div>
+ <form id="search"><span data-icon="search"></span><input type="search" autocomplete="off" id="query" aria-label="搜索对象" placeholder="镜位编号、设施或车辆"><button title="定位" aria-label="定位" data-icon="go"></button></form>
+ <div id="matches" hidden></div>
+ <div class="tree" id="tree"></div>
+ <div class="meta"><span data-icon="cross"></span><span>塔心原点 &nbsp;·&nbsp; 东 / 北 &nbsp;·&nbsp; 米</span></div>
+</aside>
+<div id="shade" hidden></div>
+<section id="scene" aria-label="全站空间视图">
+ <div id="viewport"><canvas id="map" hidden></canvas><canvas id="world"></canvas></div>
+ <div id="labels"></div>
+ <div id="quick" class="panel">
+   <button data-view="all" class="active" data-icon="home">全站</button><button data-view="center">中央厂区</button><button data-view="south">南侧镜场</button><button data-view="fleet">三车起点</button>
+ </div>
+ <div id="compass"><button id="north" title="恢复正北朝向" aria-label="恢复正北朝向"><span>N</span><svg viewBox="0 0 26 34"><path fill="#ef9131" d="M13 0L22 19L13 15L4 19Z"/><path fill="#92a4a6" d="M13 34L4 19L13 15L22 19Z"/></svg></button></div>
+ <div id="rail" class="panel"><button data-icon="plus" id="plus" title="放大" aria-label="放大"></button><button data-icon="minus" id="minus" title="缩小" aria-label="缩小"></button><button data-icon="target" id="target" title="定位当前对象" aria-label="定位当前对象"></button><button data-icon="stack" id="layers" title="图层" aria-label="图层"></button><button data-icon="expand" id="full" title="全屏" aria-label="全屏"></button></div>
+ <div class="panel" id="layerPanel" hidden><h3>图层</h3></div>
+ <div class="panel" id="info" hidden></div>
+ <div id="hud"><span id="hint"></span><span id="coords">E 0.00 &nbsp; N 0.00</span></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="loading"><div class="spinner"></div><p>正在装配全站模型…</p></div>
+</section></main>
+<dialog id="guide"><button data-icon="close" id="close" class="plain" aria-label="关闭"></button>
+<h2>场景与坐标</h2>
+<p>全站采用 CSP 镜位表。二维图与三维模型共用编号和锚点，塔心为原点，东、北为正，单位为米。三维查看器使用东、高、负北，团结引擎使用东、高、北。</p>
+<p>输入 H00000 至 H25593、车辆编号或设施名定位。H00000 为独立试验位，其余镜位分布在 78 排、8 个方位扇区。原缩比镜场的编号没有自动换算关系。</p>
+<p>左键旋转三维视角，右键平移，滚轮缩放。二维视图拖动平移。单击选取，双击聚焦，按 Esc 取消选择。触屏可双指缩放。</p>
+<p>选中对象可按需加载高模。点「02 货斗特写」查看随车收拢的六轴机械臂。当前为静态全站。车辆停在起点，检修预案点未计入现状。场景数据和三维几何来自本机交付包，光照和地表材质用于浏览。</p>
+<div id="version"></div></dialog>
+<script src="site-data.js"></script>
+<script src="three-local.js"></script>
+<script src="site-assets.js"></script>
+<script src="space.js"></script>
+<script src="station.js"></script>
+<script src="embed.js"></script>
+</body></html>
