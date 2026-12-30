@@ -143,7 +143,7 @@ main{
   right:var(--gap);display:flex;flex-direction:row-reverse;z-index:2;
   max-width:calc(100vw - 2 * var(--gap));max-height:var(--deck)
 }
-.panel-open .toolset{height:var(--deck);--surface:rgb(250 250 252 / 86%)}
+.toolset:has(.drawer){height:var(--deck);--surface:rgb(250 250 252 / 86%)}
 .rail{
   position:relative;flex:none;display:flex;flex-direction:column;align-self:center;
   width:var(--rail);max-height:var(--deck);padding:6px;overflow:auto;scrollbar-width:none
@@ -159,13 +159,14 @@ main{
 :is(.rail,.dock) button.active,:is(.rail,.dock) button.active:enabled:hover{color:white;background:transparent}
 :is(.rail,.dock) button:focus-visible{outline-offset:-2px}
 :is(.rail,.dock) button.active:focus-visible{outline-color:white;outline-offset:-5px}
-.drawer{display:none;width:var(--drawer);min-width:0}
-.panel-open .drawer{display:flex;flex-direction:column;animation:reveal .2s ease-out}
+.drawer{display:grid;grid-template: auto minmax(0,1fr) / minmax(0,1fr);width:var(--drawer);min-width:0}
+main:not(.motion) .drawer{animation:reveal .2s ease-out}
 @keyframes reveal{from{opacity:.5;transform:translateX(8px)}}
 .title{padding:12px 20px 8px}
 .body{
+  grid-area:2/1;
   min-height:0;overflow:auto;padding:8px 20px 20px;scroll-padding-block:8px 20px;
-  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;
+  display:flex;flex-direction:column;--body-space:16px;gap:var(--body-space);scrollbar-width:thin;
   mask-image:linear-gradient(transparent,black 8px,black calc(100% - 16px),transparent)
 }
 .body>*{flex-shrink:0}
@@ -189,7 +190,8 @@ dialog p{margin:16px 0;font-size:17px}
 .lock{display:grid;place-items:center;height:100dvh}
 .lock form{display:grid;gap:16px;width:340px}
 .stack,.box,.history,.details,.fields{display:flex;flex-direction:column;gap:12px}
-.box{border-radius:12px;padding:16px;background:rgb(255 255 255 / 58%);gap:10px}
+.box{border-radius:12px;padding:16px;background:rgb(255 255 255 / 58%);--space:10px;gap:var(--space)}
+.parameters{min-width:0;padding:0;margin:0;border:0}
 .box:has(>.check:only-child){padding-block:10px}
 input,select{display:block;width:100%;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#ffffffd9}
 input::placeholder{color:#606068}
@@ -293,7 +295,7 @@ dt{max-width:65%}
   .env{gap:8px;flex-wrap:wrap}
   .env span+span::before{margin-right:8px}
   .title{padding:8px 12px}
-  .body{padding:8px 12px 16px;gap:12px}
+  .body{padding:8px 12px 16px;--body-space:12px}
   .box{padding:12px}
   .body button{min-height:44px}
   .assets button,.grid button{font-size:12px}
@@ -321,7 +323,7 @@ dt{max-width:65%}
 @media(max-height:780px){
   .title{padding-block:8px 4px}
   .stack{gap:8px}
-  .box{padding-block:12px;gap:8px}
+  .box{padding-block:12px;--space:8px}
   .box:has(>.check:only-child){padding-block:8px}
 }
 @media(max-height:680px){
@@ -338,7 +340,7 @@ dt{max-width:65%}
   .body :is(button,a),.legend button,.check{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
-  button,a,.glider,.slider,.panel-open .drawer{transition:none;animation:none}
+  button,a,.glider,.slider,main:not(.motion) .drawer{transition:none;animation:none}
 }
 
 .vehicle-wheel{
@@ -380,15 +382,14 @@ dt{max-width:65%}
 }
 
 @media(max-width:760px){
-  .panel-open:has(.vehicle-detail) .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(54dvh,var(--deck));--unit:48px}
-  .panel-open:has(.vehicle-detail) .rail{max-height:100%}
-  .panel-open:has(.vehicle-detail) .toolset{--overlay:bottom}
+  .vehicle-open .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(54dvh,var(--deck));--unit:48px;--overlay:bottom}
+  .vehicle-open .rail{max-height:100%}
 }
 
 .dock .pan-toggle[aria-pressed=true]{color:white;background:var(--blue)}
 .dock .pan-toggle .glyph{width:16px}
 .fleet-open :is(.summary,.task){display:none}
-.fleet-open .body{gap:12px}
+.fleet-open .body{--body-space:12px}
 .device-panel{container-type:inline-size}
 .body .status-filters{gap:8px}
 .body .status-filters button,.device-panel :is(.grid,.assets) button{
@@ -422,4 +423,43 @@ dt{max-width:65%}
   .fleet-open .rail{max-height:100%}
   .fleet-open .toolset{--overlay:bottom}
   .fleet-open .fleet-list{flex:none;overflow:visible}
+}
+
+/* The outgoing panel occupies the same grid cell until its text has faded. */
+@media(prefers-reduced-motion:no-preference){
+  .motion{--ease:cubic-bezier(.2,.75,.25,1)}
+  .motion .refresh{animation:refresh .2s var(--ease)}
+  @keyframes refresh{from{opacity:.25;translate:0 4px}}
+  .motion .legend .glyph{transition:transform .2s var(--ease)}
+  .motion .summary>.fade-leave-active{position:absolute;top:0}
+  .motion :is(.drawer-enter-active,.panel-enter-active,.fade-enter-active){
+    transition:opacity .2s ease-out,translate .24s var(--ease)
+  }
+  .motion :is(.drawer-leave-active,.panel-leave-active,.fade-leave-active){
+    transition:opacity .14s ease-in,translate .16s ease-in
+  }
+  .motion :is(.drawer-enter-from,.drawer-leave-to){opacity:0;translate:10px 0}
+  .motion :is(.panel-enter-from,.fade-enter-from,.fade-leave-to){opacity:0;translate:0 6px}
+  .motion .panel-leave-to{opacity:0;translate:0 -4px}
+  .motion .toolset:has(.drawer-enter-active,.drawer-leave-active){
+    clip-path:inset(0 round var(--radius));transition:clip-path .22s var(--ease)
+  }
+  .motion .toolset:has(.drawer-leave-active){transition-duration:.16s}
+  .motion .toolset:has(.drawer-enter-from,.drawer-leave-to){
+    clip-path:inset(0 0 0 calc(100% - var(--rail)) round var(--radius))
+  }
+  /* Include the parent's flex gap in the collapse so siblings don't jump on removal. */
+  .motion :is(.fold-enter-active,.fold-leave-active){
+    interpolate-size:allow-keywords;overflow:clip;min-height:0;
+    transition-property:height,margin-block-end,padding-block,opacity,translate;
+    transition-duration:.22s;transition-timing-function:var(--ease)
+  }
+  .motion .fold-leave-active{transition-duration:.16s}
+  .motion :is(.fold-enter-from,.fold-leave-to){
+    height:0;opacity:0;translate:0 -4px;padding-block:0;margin-block-end:calc(-1 * var(--space,4px))
+  }
+  .motion .body>:is(.fold-enter-from,.fold-leave-to){margin-block-end:calc(-1 * var(--body-space,16px))}
+  .motion :is(.fade-leave-active,.fold-leave-active,.panel-leave-active,.drawer-leave-active){
+    pointer-events:none;interactivity:inert
+  }
 }

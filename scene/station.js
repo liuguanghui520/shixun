@@ -40,6 +40,32 @@ const canvas=$('map'),ctx=canvas.getContext('2d'),world=$('world'),view=$('viewp
 let mode='space',space=null,chosen=null,zone='all',dirty=false,failed=false
 let width=1,height=1,scale=1,toastTimer,range=0,viewReady=false
 const cam={x:0,y:0,k:.3}
+let planFlight=null
+function flyTo(move,animate=window.CSPBusiness?.state.motion!==false){
+ const start=animate&&(mode==='space'?space?.snapshot():{...cam})
+ planFlight=null
+ move()
+ if(mode==='space')return space?.fly(start)
+ if(!start||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const end={...cam},distance=Math.hypot(end.x-start.x,end.y-start.y)
+ planFlight={start,end,path:cameraPath(distance,height/start.k,height/end.k)}
+ Object.assign(cam,start)
+ patch()
+}
+function advancePlan(){
+ if(!planFlight)return
+ const {start,end,path}=planFlight,{k,lift}=path()
+ cam.x=start.x+(end.x-start.x)*k
+ cam.y=start.y+(end.y-start.y)*k
+ cam.k=1/((1-k)/start.k+k/end.k+lift/height)
+ if(k===1)planFlight=null
+ else patch()
+}
+function follow(x,y){
+ if(mode==='space')space.follow(x,y)
+ else if(planFlight)Object.assign(planFlight.end,{x,y})
+ else fit(x,y,cam.k)
+}
 let bounds=null
 const centerX=()=>(bounds?.width??width)/2
 const centerY=()=>bounds?bounds.top+bounds.height/2:height/2
@@ -87,6 +113,7 @@ function focus(o){
  patch()
 }
 function zoom(factor,px=centerX(),py=centerY()){
+ planFlight=null
  zone=''
  if(mode==='space')space?.zoom(1/factor)
  else {
@@ -98,7 +125,7 @@ function zoom(factor,px=centerX(),py=centerY()){
 function switchView(next){
  if(mode===next)return
  if(next==='space'&&!space){notify(failed?'三维渲染不可用，请用支持 WebGL 2 的浏览器打开。':'正在装配三维模型');return}
- fingers.clear();down=null
+ fingers.clear();down=null;planFlight=null
  const center=mode==='plan'?[cam.x,cam.y,height/cam.k]:space?.center()||[0,0,2100]
  mode=next
  canvas.hidden=mode!=='plan';world.hidden=!canvas.hidden
@@ -207,11 +234,11 @@ const items=arr=>arr.map(o=>'<button class="item" data-id="'+o.id+'">'+icon(sign
 const group=(name,n,arr)=>'<div class="group"><h3>'+name+'<b>'+n+'</b></h3>'+items(arr)+'</div>'
 $('tree').innerHTML=group('中央厂区',6,plants.slice(0,6))+group('车辆',cars.length,cars)+group('定日镜场','25,594',[test,{...edge,name:'外圈镜位'}])+
  '<details class="group"><summary>升压站设备<b>6</b></summary>'+items(plants.slice(6))+'</details>'
-$('armView').onclick=()=>{if(!space||mode!=='space')return;jump('V02');space.armView();patch()}
+$('armView').onclick=()=>{if(space&&mode==='space')flyTo(()=>{jump('V02');space.armView()})}
 const info=$('info'),matches=$('matches'),query=$('query')
 function drawer(open){$('side').classList.toggle('open',open);$('shade').hidden=!open}
 function pair(k,v){return '<div class="pair">'+k+'<strong>'+v+'</strong></div>'}
-function select(o,move=false){
+function select(o){
  chosen=o||null
  info.hidden=!chosen
  document.querySelectorAll('#tree .item').forEach(el=>el.classList.toggle('active',el.dataset.id===o?.id))
@@ -223,21 +250,21 @@ function select(o,move=false){
   pair('东 E',o.x+' m')+pair('北 N',o.y+' m')+extra+
   '<div class="actions"><button id="refocus" class="focus">'+icon('target')+'聚焦</button><button id="copy">'+icon('copy')+'复制编号</button></div>'
  $('deselect').onclick=()=>select(null)
- $('refocus').onclick=()=>focus(o)
+ $('refocus').onclick=()=>flyTo(()=>focus(o))
  $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(o.id);notify('已复制 '+o.id)}
   catch{const r=document.createRange();r.selectNodeContents(info.querySelector('.badge'));const s=getSelection();s.removeAllRanges();s.addRange(r);notify('已选中编号，请手动复制')}
  }
  window.CSPBusiness?.selected(o)
- if(move)focus(o)
  patch()
 }
 function jump(id){
  const o=get(id)
  if(!o)return
  drawer(false);matches.hidden=true;query.value='';query.blur();$('layerPanel').hidden=true
- select(o,true)
+ select(o);focus(o)
 }
+const locateDevice=id=>flyTo(()=>jump(id))
 function find(){
  const q=query.value.trim().toUpperCase()
  if(!q)return []
@@ -250,9 +277,9 @@ function suggest(){
  matches.innerHTML=results.length?items(results):'<p>找不到该对象。请用 H00000 至 H25593、设施名或车辆编号搜索。旧版编号尚未映射。</p>'
 }
 query.oninput=query.onfocus=suggest
-$('search').onsubmit=e=>{e.preventDefault();const result=find()[0];if(result)jump(result.id);else suggest()}
-for(const el of [$('tree'),matches])el.onclick=e=>jump(e.target.closest('[data-id]')?.dataset.id)
-$('quick').onclick=e=>{const key=e.target.closest('button')?.dataset.view;if(key)show(key)}
+$('search').onsubmit=e=>{e.preventDefault();const result=find()[0];if(result)locateDevice(result.id);else suggest()}
+for(const el of [$('tree'),matches])el.onclick=e=>locateDevice(e.target.closest('[data-id]')?.dataset.id)
+$('quick').onclick=e=>{const key=e.target.closest('button')?.dataset.view;if(key)flyTo(()=>show(key))}
 $('layers').onclick=()=>{$('layerPanel').hidden=!$('layerPanel').hidden}
 for(const [k,name] of Object.entries({facility:'厂区与设备',car:'车辆',mirror:'定日镜',road:'道路',pin:'名称标注'})){
  const box=document.createElement('input'),label=document.createElement('label')
@@ -262,8 +289,8 @@ for(const [k,name] of Object.entries({facility:'厂区与设备',car:'车辆',mi
 }
 for(const key of ['space','plan'])$(key).onclick=()=>switchView(key)
 $('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5)
-$('north').onclick=()=>{if(mode==='space'){zone='';space?.north()}else notify('二维图纸上方为正北')}
-$('target').onclick=()=>chosen?focus(chosen):show('all')
+$('north').onclick=()=>{if(mode==='space'){zone='';flyTo(()=>space?.north())}else notify('二维图纸上方为正北')}
+$('target').onclick=()=>flyTo(()=>chosen?focus(chosen):show('all'))
 $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close()
 $('version').textContent=site.version
 $('full').onclick=async()=>{
@@ -300,7 +327,7 @@ function drawPins(){
    if(used.some(([X,Y,W])=>Math.abs(Y-y)<43&&Math.abs(X-x)<W+half+8))continue
    used.push([x,y,half]);visible.add(o.id)
    if(!pins.has(o.id)){
-     const pin=document.createElement('button');pin.className='pin';pin.onclick=()=>jump(o.id)
+     const pin=document.createElement('button');pin.className='pin';pin.onclick=()=>locateDevice(o.id)
      $('labels').append(pin);pins.set(o.id,pin)
    }
    const pin=pins.get(o.id)
@@ -324,7 +351,7 @@ function paint(){
    try{state=space.draw(chosen,layers)}catch(err){fallback(err);return}
    angle=state.angle;range=state.range
    world.dataset.count=layers.mirror?state.mirrors:0
- }else{planDraw();range=height/cam.k}
+ }else{advancePlan();planDraw();range=height/cam.k}
  $('armView').hidden=mode!=='space'
  if(mode!=='space')$('detailState').hidden=true
  drawPins();readout()
@@ -346,7 +373,9 @@ function hit(e,move){
  if(!viewReady)return
  const p=point(e)
  const id=mode==='plan'?planHit(...p):space.pick(...p)
- select(get(id),move)
+ const o=get(id)
+ select(o)
+ if(o&&move)flyTo(()=>focus(o))
 }
 function spread(){
  const [[x,y],[a,b]]=fingers.values()
@@ -366,6 +395,7 @@ view.onpointermove=e=>{
  if(down&&Math.hypot(x-down[0],y-down[1])<=4)return
  down=null;zone=''
  if(mode==='plan'){
+   planFlight=null
    if(pinch){
      const [d,cx,cy]=spread()
      if(pinch[0]&&d)zoom(d/pinch[0],cx,cy)
@@ -411,7 +441,7 @@ function frameTrip(x,y,span,track=false){
  else tile(x,y,span*1.38,span*1.38)
  patch()
 }
-window.CSPBusiness?.init({setFrame,frameTrip,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
+window.CSPBusiness?.init({setFrame,frameTrip,flyTo,follow,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
   mode:()=>mode,distanceTo:o=>mode==='space'?space.distanceTo(o):height/cam.k,space:()=>space,selected:()=>chosen,fit,ready:()=>viewReady})
 boot()
 })()

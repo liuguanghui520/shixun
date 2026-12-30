@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="screen.css?v=motion1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
@@ -17,8 +17,8 @@
 <script defer src="gateway.js"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js"></script>
-<script defer src="workspace.js"></script>
-<script defer src="app.js"></script>
+<script defer src="workspace.js?v=motion1"></script>
+<script defer src="app.js?v=motion1"></script>
 </head>
 <body>
 <div id="app" v-cloak>
@@ -49,8 +49,9 @@
     <button class="primary" :disabled="!code.trim() || busy">连接</button><p role="alert">{{error}}</p>
   </form>
 </main>
-<main v-else :class="{'panel-open':panel,'fleet-open':fleetMode}">
+<main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'vehicle-open':simulated&&panel==='vehicle'||local&&panel==='monitor'}">
   <div class="summary">
+  <transition :css="motion" name="fade">
   <section class="glass overview" v-if="overview">
     <div class="line"><h2>场区概览</h2><button @click="overview=false" aria-label="收起场区概览"><glyph name="close"></glyph></button></div>
     <div class="stats">
@@ -76,33 +77,43 @@
     <button v-if="canFault" class="line row red" @click="canFault.device?pick(canFault.device):open('diagnostics')">CAN 故障 · {{canFault.device??canFault.raw??'未知设备'}}<glyph name="chevron"></glyph></button>
   </section>
   <button v-else class="restore glass" title="场区概览" @click="overview=true"><glyph name="monitor"></glyph>场区概览</button>
+  </transition>
   <section class="glass legend" v-if="local">
     <button class="line" :aria-expanded="legend" @click="legend=!legend"><strong>{{filter?D.names[filter]:'状态筛选'}}</strong><glyph name="chevron"></glyph></button>
+    <transition :css="motion" name="fold">
     <div class="filters" v-if="legend">
       <button v-for="(label,k) in {'':'全部设备',...D.names}" :key="k" :aria-pressed="filter===k" :class="{on:filter===k}" @click="byStatus(k)"><i :style="{background:D.colors[k]}"></i>{{label}}<b>{{(counts[k||'all']||0).toLocaleString('en-US')}}</b></button>
     </div>
+    </transition>
   </section>
   </div>
+  <transition :css="motion" name="fade">
   <section v-if="local&&(unit.phase!=='idle'||sim.paused||unit.manual||unit.fault)" class="task glass">
     <button @click="open('monitor')"><strong>{{unit.id}}</strong>{{stage}}<b>{{Math.floor(unit.ratio*100)}}%</b></button>
     <button @click="runner.pause" :title="sim.paused?'恢复':'暂停'" :aria-label="sim.paused?'恢复':'暂停'"><glyph :name="sim.paused?'play':'pause'"></glyph></button>
     <progress :value="unit.ratio" max="1"></progress>
   </section>
+  </transition>
+  <transition :css="motion" name="fade">
   <button class="receipt glass" v-if="receipt" @click="open('diagnostics')">02 安卓指令 · {{receipt.historical?'上次 ':''}}{{receipt.status}} {{receipt.time}}</button>
+  </transition>
   <div class="toolset glass" :style="{'--index':Math.max(0,visibleTools.indexOf(fleetMode?'vehicle':panel))}">
   <nav class="rail" aria-label="功能工具栏">
     <div class="slider" aria-hidden="true"></div>
     <button v-for="k in visibleTools" :key="k" :aria-label="tools[k]" :aria-pressed="(fleetMode?'vehicle':panel)===k" :class="{active:(fleetMode?'vehicle':panel)===k}" @click="open(panel===k?'':k)"><glyph :name="k"></glyph><span>{{tools[k]}}</span></button>
   </nav>
-  <aside class="drawer" :aria-hidden="!panel" :inert="!panel">
-    <div class="line title"><h2><glyph :name="fleetMode?'vehicle':panel"></glyph>{{fleetMode?'全队动态':tools[panel]}}</h2><button @click="open('')" aria-label="关闭面板"><glyph name="close"></glyph></button></div>
+  <transition :css="motion" name="drawer" @before-leave="retire">
+  <aside class="drawer" v-if="panel">
+    <div class="line title"><h2 :key="panel" class="refresh"><glyph :name="fleetMode?'vehicle':panel"></glyph>{{fleetMode?'全队动态':tools[panel]}}</h2><button @click="open('')" aria-label="关闭面板"><glyph name="close"></glyph></button></div>
+    <transition :css="motion" name="panel" @before-leave="retire">
     <div class="body" :class="{'device-panel':panel==='device'}" :key="panel">
       <template v-if="panel==='device'">
         <form class="actions" @submit.prevent="results.length&&pick(results[0])">
           <input placeholder="镜位编号、设施或车辆" aria-label="搜索设备" type="search" v-model="search">
           <button class="primary" aria-label="搜索定位"><glyph name="search"></glyph></button>
         </form>
-        <section v-if="device" class="box">
+        <transition :css="motion" name="fold" @before-leave="retire">
+        <section v-if="device" :key="device.id" class="box">
           <div class="line"><h3>{{device.id}} · {{device.name}}</h3><b v-if="simulated&&device.kind==='mirror'">{{D.names[byDevice.get(device.id)?.status||'normal']}}</b></div>
           <p v-if="device.ring">第 {{device.ring}} 排 · 扇区 {{device.sector+1}}</p>
           <p>E {{device.x.toFixed(2)}}　N {{device.y.toFixed(2)}} m</p>
@@ -114,6 +125,7 @@
           </div>
           <button class="line" v-for="o in records" :key="o.id" @click="order(o.id)">#{{o.id}} {{D.issue(o)}}<b>{{D.statuses[o.status]}}</b></button>
         </section>
+        </transition>
         <div class="grid status-filters mirror-filters" role="group" aria-label="镜场设备状态">
           <strong>镜场设备 · {{results.length.toLocaleString('en-US')}}</strong>
           <template v-if="simulated">
@@ -123,7 +135,7 @@
             </button>
           </template>
         </div>
-        <div v-if="results.length" class="grid">
+        <div v-if="results.length" class="grid refresh" :key="page+'-'+filter">
           <button v-for="id in results.slice(page*12,page*12+12)" :key="id" :class="{active:selected===id}" @click="pick(id)"><i :style="{background:canFault?.device===id?'#e94e45':inspection===id?'#0aafb7':D.colors[byDevice.get(id)?.status]||'#83aabc'}"></i>{{id}}</button>
         </div>
         <div v-if="results.length" class="line"><button :disabled="!page" @click="page--">上一页</button>{{page+1}} / {{pages}}<button :disabled="page+1>=pages" @click="page++">下一页</button></div>
@@ -136,7 +148,8 @@
         <label>优先级<select v-model.number="fault.priority"><option v-for="(name,i) in ['低','普通','高','紧急']" :value="i+1">P{{i+1}} · {{name}}</option></select></label>
         <section class="box" v-for="k in ['heat','part','angle','dust','other']" :key="k">
           <label class="check"><input type="checkbox" v-model="fault.types" :value="k">{{D.names[k]}}</label>
-          <template v-if="fault.types.includes(k)">
+          <transition :css="motion" name="fold" @before-leave="retire">
+          <fieldset v-if="fault.types.includes(k)&&k!=='dust'" class="parameters">
             <div class="grid" v-if="k==='heat'">
               <label>当前 ℃<input type="number" required v-model.number="fault.temperature" min="-40" max="150" step=".5"></label>
               <label>阈值 ℃<input type="number" required v-model.number="fault.threshold" min="30" max="145" step=".5"></label>
@@ -145,7 +158,8 @@
             <div class="actions" v-if="k==='part'"><label class="check" v-for="i in 3"><input type="checkbox" v-model="fault.parts" :value="i">零件 {{i}}</label></div>
             <label v-if="k==='angle'">当前偏差 / °<input type="number" required v-model.number="fault.offset" min="-20" max="20" step=".5"></label>
             <input v-if="k==='other'" v-model.trim="fault.note" maxlength="80" required placeholder="故障描述" aria-label="故障描述">
-          </template>
+          </fieldset>
+          </transition>
         </section>
         <label class="check"><input type="checkbox" v-model="fault.fail">模拟复检失败，转人工处理</label>
         <button class="primary" :disabled="!fault.types.length">生成工单</button>
@@ -158,7 +172,8 @@
           <select v-model="orderFilter.type" aria-label="故障类型"><option value="">全部故障</option><option v-for="k in ['heat','part','angle','dust','other']" :value="k">{{D.names[k]}}</option></select>
           <select v-model="orderFilter.priority" aria-label="工单优先级"><option value="">全部优先级</option><option v-for="i in 4" :value="i">P{{i}}</option></select>
         </div>
-        <section v-if="detail&&orders.includes(detail)" class="box">
+        <transition :css="motion" name="fold" @before-leave="retire">
+        <section v-if="detail&&orders.includes(detail)" :key="detail.id" class="box">
           <div class="line"><h3>#{{detail.id}} · {{D.issue(detail)}}</h3><button @click="camera('object',detail.device)"><glyph name="locate"></glyph>{{detail.device}}</button></div>
           <p>{{D.reading(sim,detail)}} {{detail.type==='heat'?' · 阈值 '+detail.threshold+' ℃':''}}</p>
           <div v-for="e in detail.events" class="event"><time>{{format(e.at)}}</time>{{e.message}}</div>
@@ -171,6 +186,7 @@
             <button v-if="detail.status==='active'" @click="monitor(detail)">{{detail.vehicle}} · 查看进度</button>
           </div>
         </section>
+        </transition>
         <button class="order line" v-for="o in orders" :key="o.id" :class="{on:detail?.id===o.id}" @click="detailId=detail?.id===o.id?null:o.id">
           <span>#{{o.id}} · {{o.device}}<br>{{D.issue(o)}}</span>
           <span class="order-state">{{o.pin?'置顶 · ':''}}P{{o.priority}} <b v-if="o.status==='active'&&o.vehicle">{{o.vehicle}}</b> {{D.statuses[o.status]}}</span>
@@ -216,7 +232,7 @@
           <input v-model="fleetQuery" type="search" placeholder="搜编号、车型或状态" aria-label="筛选全队">
           <button type="button" @click="group='';fleetQuery=''">{{group||fleetQuery?'清除筛选':'全部 '+matches.length}}</button>
         </form>
-        <div class="fleet-list">
+        <div class="fleet-list refresh" :key="group">
           <button v-for="c in matches" :key="c.id" @click="pick(c.id)">
             <i :class="groupOf(c)"></i>
             <span><b>{{c.id}} · {{c.name}}</b><small>扇区 {{c.sector+1}}　{{c.target||c.fault||'—'}}</small></span>
@@ -230,7 +246,10 @@
           <input v-model="fleetQuery" type="search" placeholder="搜编号、车型或状态" aria-label="检索车辆">
           <button class="primary" aria-label="搜索定位"><glyph name="search"></glyph></button>
         </form>
-        <button v-if="manual&&manual!==unit" class="line on" @click="pick(manual.id)">{{manual.id}} · {{manual.name}}<b>查看接管车</b></button>
+        <transition :css="motion" name="fold">
+          <button v-if="manual&&manual!==unit" class="line on" @click="pick(manual.id)">{{manual.id}} · {{manual.name}}<b>查看接管车</b></button>
+        </transition>
+        <transition :css="motion" name="fold">
         <section v-show="!fleetQuery||panel!=='vehicle'" class="box vehicle-detail">
           <div v-if="panel==='vehicle'" class="vehicle-wheel" role="group" aria-label="切换车辆" :style="{'--turn':turn}">
             <button @click="switchVehicle(-1)"><span :key="unit.id">{{adjacent(-1)}} · {{fleet[adjacent(-1)]}}</span></button>
@@ -238,7 +257,7 @@
             <button @click="switchVehicle(1)"><span :key="unit.id">{{adjacent(1)}} · {{fleet[adjacent(1)]}}</span></button>
           </div>
           <div v-else class="line"><h2>{{unit.id}} · {{unit.name}}</h2><b :class="{red:unit.fault,gold:unit.manual}">{{stage}}</b></div>
-          <div class="statline">
+          <div class="statline refresh" :key="unit.id">
             <div><small>工作时长</small><strong>{{duration(unit.seconds)}}</strong></div>
             <div><small>巡检总路程</small><strong>{{unit.distance>=1000?(unit.distance/1000).toFixed(2)+' km':unit.distance.toFixed(1)+' m'}}</strong></div>
             <div><small>完成作业</small><strong>{{unit.jobs+unit.checks+unit.rescues}} 次</strong></div>
@@ -253,7 +272,8 @@
           </button>
           <button v-if="live&&unit.model==='V07'&&mapped.includes(inspection)" @click="pick(inspection)">定位巡检镜位 {{inspection}}</button>
           <button v-if="live&&unit.model==='V02'&&canFault" @click="open('diagnostics')">查看 CAN 故障 · {{canFault.device??canFault.raw??'—'}}</button>
-          <template v-if="unit.manual">
+          <transition :css="motion" name="fold" @before-leave="retire">
+          <div class="stack" v-if="unit.manual">
             <strong v-if="!live&&unit.model!==unit.id" class="mapping">{{unit.model}} → {{unit.id}}</strong>
             <small v-if="!unit.fault&&!gateway.emergency">键盘仿真 · W/S 或 ↑/↓ 前进后退，A/D 或 ←/→ 转向。按住连续操作，松开停止。</small>
             <p role="status">{{gateway.status}}<br v-if="gateway.last">{{gateway.last}}</p>
@@ -261,23 +281,31 @@
               <input type="password" aria-label="网关配对码" v-model="gateway.code" placeholder="网关配对码" maxlength="120">
               <button :disabled="!gateway.code.trim()">连接</button>
             </form>
-          </template>
+          </div>
+          </transition>
+          <transition :css="motion" name="fold">
           <p v-if="unit.fault" class="red">{{unit.fault}} · {{unit.manual?'交回自动后安排救援':unit.helper?unit.helper+' '+Patrol.status(runner.car(unit.helper)):'等待维修车'}}</p>
+          </transition>
+          <transition :css="motion" name="fold">
           <div v-if="helper" class="line">
             <span>{{unit.servicing?'救援进度 '+Math.floor(helper.ratio*100)+'%':'已等 '+Math.floor(sim.time-unit.failedAt)+' 秒 · 余 '+Math.ceil(helper.length-helper.meters)+' m'}}</span>
             <button @click="pick(helper.id)">跟随 {{helper.id}}</button>
           </div>
-          <template v-if="unit.phase!=='idle'">
+          </transition>
+          <transition :css="motion" name="fold">
+          <div class="stack" v-if="unit.phase!=='idle'">
             <div class="line"><span>{{unit.target||'驻点'}} {{current?' · '+D.issue(current):''}}</span><b>{{Math.floor(unit.ratio*100)}}%</b></div>
             <progress :value="unit.ratio" max="1"></progress>
             <button v-if="current" class="line" @click="order(current.id)">#{{current.id}} · {{D.reading(sim,current)}}<glyph name="chevron"></glyph></button>
-          </template>
+          </div>
+          </transition>
           <p class="coords">E {{unit.pose.x.toFixed(1)}}　N {{unit.pose.y.toFixed(1)}} m　{{((unit.pose.deg%360+360)%360).toFixed(0)}}°</p>
           <div class="actions">
             <button @click="camera('follow')">跟随车辆</button>
             <button class="primary" @click="takeover">{{unit.manual?'恢复自动':manual?'转接至 '+unit.id:'手动接管'}}</button>
           </div>
         </section>
+        </transition>
         <template v-if="panel==='vehicle'">
           <div class="line"><h3>{{fleetQuery?'匹配':'车队'}} · {{matches.length}} 辆</h3><button @click="camera('fleet')">查看全队</button></div>
           <div class="roster">
@@ -419,6 +447,8 @@
         <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
         <a :href="modeUrl" class="primary">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
         <label class="check"><input type="checkbox" v-model="overview">场区概览</label>
+        <label class="check"><input type="checkbox" v-model="motion" aria-describedby="motion-note">切换动效</label>
+        <small id="motion-note">控制面板内容和设备切换的过渡，关闭后仍保留原有视角追踪。</small>
         <template v-if="local">
           <label class="check"><input type="checkbox" v-model="legend">展开状态筛选</label>
           <label class="check"><input type="checkbox" v-model="showPath">显示选中车辆路线</label>
@@ -432,7 +462,9 @@
         <button @click="open('diagnostics')">渲染与通信诊断</button>
       </template>
     </div>
+    </transition>
   </aside>
+  </transition>
   </div>
   <div class="dock-shell glass" v-if="!engine">
     <nav class="dock"  aria-label="视角控制" ref="dock">
@@ -445,7 +477,9 @@
       <button title="朝北" aria-label="朝北" @click="bridge()?.north()" class="compass"><glyph name="north" :style="{transform:angle}"></glyph></button>
     </nav>
   </div>
-  <div v-if="toast||storageError" class="toast" role="status">{{toast||'会话存储不可用，刷新将丢失仿真记录'}}</div>
+  <transition :css="motion" name="fade">
+    <div v-if="toast||storageError" class="toast" role="status">{{toast||'会话存储不可用，刷新将丢失仿真记录'}}</div>
+  </transition>
   <dialog ref="resetDialog">
     <h2>仿真复位</h2><p>清除本标签页的工单、故障和轨迹，恢复初始环境与车位？</p>
     <div class="actions"><button @click="resetDialog.close()">取消</button><button class="danger" @click="reset">确认复位</button></div>

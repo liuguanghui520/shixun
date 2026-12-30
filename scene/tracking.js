@@ -8,7 +8,7 @@
   svg.innerHTML='<path class="outline"/><path class="path"/><path class="trail"/><path class="tool"/><g/><circle class="beacon" r="6"/>';
   document.querySelector('#labels').before(svg);
   const [outline,line,trail,tool,dots,beacon]=svg.children;
-  const state={angles:new Map(),light:680,markers:[],path:[],progress:0,tracking:false};
+  const state={angles:new Map(),light:680,markers:[],path:[],progress:0,tracking:false,motion:true};
   let api,truck,ready=false,follow=false,quiet=false,lastAngle,view='panorama',requested,started=false;
   function camera(key,id){
     if(!ready){requested=[key,id];return}
@@ -16,9 +16,18 @@
     follow=key==='follow';
     view=key;
     const three=api.space();
-    const start=started&&api.mode()==='space'&&key!=='map'?three?.snapshot():null;
+    const mode=key==='map'||!three?'plan':'space';
+    // Preset flights in 3D predate the optional device transitions.
+    const animate=started&&mode===api.mode()&&(mode==='space'||state.motion);
     started=true;
-    api.switchView(key==='map'||!three?'plan':'space');
+    api.switchView(mode);
+    api.flyTo(()=>aim(key,id,three),animate);
+    quiet=false;
+    send('plan',api.mode()==='plan');
+    send('view',three?key:'map');
+    api.patch();
+  }
+  function aim(key,id,three){
     if(key==='map')api.show('all');
     else if(key==='fleet'&&truck.model)api.show('top');
     else if(key==='follow'){
@@ -34,22 +43,18 @@
       const l=Math.min(...xs),r=Math.max(...xs),b=Math.min(...ys),t=Math.max(...ys);
       api.frameTrip((l+r)/2,(t+b)/2,Math.max(36,r-l,t-b)*1.12);
     }else api.show(three?key:'all');
-    three?.fly(start);
-    quiet=false;
-    send('plan',api.mode()==='plan');
-    send('view',three?key:'map');
-    api.patch();
   }
   function update(next){
     Object.assign(state,next);
     if(next.units){
       for(const c of next.units)Object.assign(api.get(c.id),c.pose,{tripCar:true});
+      // A selection sync precedes camera(). Preserve the current pose for its snapshot.
+      const same=truck.id===next.focusId;
       truck=api.get(next.focusId);
-      if(follow){
-        if(api.mode()==='space')api.space()?.follow(truck.x,truck.y);
-        else api.frameTrip(truck.x,truck.y,24,true);
+      if(same||!state.motion){
+        if(follow)api.follow(truck.x,truck.y);
+        if(view==='arm'&&truck.model!=='V07')api.space()?.trackArm(truck.id);
       }
-      if(view==='arm'&&truck.model!=='V07')api.space()?.armView(truck.id);
     }
     api.patch();
   }

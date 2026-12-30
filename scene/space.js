@@ -1,3 +1,13 @@
+// Back out on long trips between close-ups so the surrounding site stays legible.
+function cameraPath(distance,from,to){
+  const lift=window.CSPBusiness?.state.motion===false?0:Math.max(0,distance*.52-Math.max(from,to)*.65)
+  const duration=720+Math.min(380,lift*1.4),time=performance.now()
+  return ()=>{
+    const t=Math.min(1,(performance.now()-time)/duration),k=t*t*(3-2*t)
+    return {k,lift:4*lift*k*(1-k)}
+  }
+}
+
 // The authoritative coordinate system is East / North in metres.
 window.createStationSpace = async function(canvas, site, change, failure, frames) {
   const T=window.THREE, V=T.Vector3, mat=T.Matrix4, DEG=Math.PI/180
@@ -420,20 +430,19 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   function fly(start){
     flight=null
     if(!start||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    const end=snapshot(),turn=end.az-start.az
-    flight={start,end,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),time:performance.now()}
+    const end=snapshot()
+    flight={start,end,path:cameraPath(start.target.distanceTo(end.target),start.radius,end.radius)}
     advance()
   }
   function advance(){
     if(!flight)return
-    const {start,end,turn,time}=flight
-    const t=Math.min(1,(performance.now()-time)/720),k=t*t*(3-2*t)
-    const a=start.az+k*turn,e=start.el+k*(end.el-start.el)
-    const r=start.radius+(end.radius-start.radius)*k
+    const {start,end,path}=flight,{k,lift}=path(),turn=end.az-start.az
+    const a=start.az+k*Math.atan2(Math.sin(turn),Math.cos(turn)),e=start.el+k*(end.el-start.el)
+    const r=start.radius+(end.radius-start.radius)*k+lift
     orbit.target.lerpVectors(start.target,end.target,k)
     camera.position.set(r*Math.cos(e)*Math.sin(a),r*Math.sin(e),r*Math.cos(e)*Math.cos(a)).add(orbit.target)
     orbit.update()
-    if(t===1)flight=null
+    if(k===1)flight=null
     else change()
   }
   orbit.addEventListener('start',()=>flight=null)
@@ -515,6 +524,7 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     return {angle:orbit.getAzimuthalAngle(),range:orbit.getDistance(),mirrors:plates.count+nearDish.count+detailDish.count+(highId>=0?1:0)}
   }
   function zoom(scale){
+    flight=null
     const diff=camera.position.clone().sub(orbit.target)
     camera.position.copy(orbit.target).add(diff.multiplyScalar(scale));orbit.update();change()
   }
@@ -541,6 +551,10 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
       const shift=new V(x-orbit.target.x,0,-y-orbit.target.z)
       camera.position.add(shift);orbit.target.add(shift);orbit.update();change()
     },
-    setActive(value){enabled=orbit.enabled=value},
+    trackArm(id){
+      armView(id)
+      if(flight){flight.end=snapshot();advance()}
+    },
+    setActive(value){enabled=orbit.enabled=value;if(!value)flight=null},
     center:()=>[orbit.target.x,-orbit.target.z,orbit.getDistance()*.8]}
 }

@@ -88,6 +88,12 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   const panel=ref(''),view=ref('panorama'),angle=ref(''),gpu=ref(null),selected=ref(''),search=ref(''),filter=ref(''),page=ref(0);
   const mirrorStates={...D.names,normal:'正常',help:'待处理'};
   const legend=ref(innerHeight>=680&&innerWidth>=760),overview=ref(innerWidth>=760),autoFocus=ref(false),showPath=ref(true);
+  const motion=ref(true),motionKey='helios-switch-motion';
+  try{motion.value=localStorage.getItem(motionKey)!=='off'}catch{}
+  watch(motion,on=>{
+    try{localStorage.setItem(motionKey,on?'on':'off')}catch{message('动效设置仅本次生效')}
+    sync();
+  });
   const toast=ref(''),detailId=ref(null),resetDialog=ref(null);
   const layerNames={mirror:'定日镜',facility:'厂区与设备',car:'车辆',road:'道路',pin:'名称标注'};
   const layers=reactive(Object.fromEntries(Object.keys(layerNames).map(k=>[k,true])));
@@ -126,6 +132,11 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   watch([panel,gpu],frameScene,{flush:'post'});
   window.addEventListener('resize',frameScene);
   let timer;
+  // Vue keeps outgoing nodes mounted during leave. Exclude them from input and validation.
+  function retire(el){
+    el.inert=true;
+    if(el.tagName==='FIELDSET')el.disabled=true;
+  }
   function message(text){toast.value=text;clearTimeout(timer);timer=setTimeout(()=>toast.value='',3000)}
   function open(name){
     if(name==='vehicle'&&panel.value!=='vehicle')fleetQuery.value='';
@@ -172,7 +183,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
         fleetQuery.value='';
         sync();
         camera('follow',id);
-        Vue.nextTick(()=>{const body=document.querySelector('.drawer .body');if(body)body.scrollTop=0});
+        Vue.nextTick(()=>{const body=document.querySelector('.drawer .body:not([inert])');if(body)body.scrollTop=0});
       }else select(id,move);
       open('vehicle');
     }else {
@@ -296,7 +307,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
     const b=bridge();if(!b)return;
     const c=unit.value;
     b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units:simulated?Vue.toRaw(sim.units):null,orders:Vue.toRaw(sim.orders),focusId:focusId.value,
-      tracking:!!c?.route.length,
+      tracking:!!c?.route.length,motion:motion.value,
       path:c?Vue.toRaw(c.route):[],progress:c?.index,showPath:showPath.value,
       angles:new Map(angleOrders.value.map(a=>[+a.device.slice(1),a.offset*(1-D.progress(sim,a)*(a.fail ? .4 : 1))])),
       markers:markers.value,light:simulated&&!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
@@ -343,6 +354,6 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   },{immediate:true});
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);url.searchParams.delete('engine');if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
-  return {adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,
+  return {motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,simulated,engine,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,vehicle,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

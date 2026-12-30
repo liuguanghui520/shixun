@@ -130,7 +130,7 @@ createApp({
     const live = options.get('live') === '1';
     const engine=options.get('engine')==='tuanjie';
     // Only the separate engine view uses fixed vehicle positions.
-    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1&fleet=1';
+    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1&fleet=1&v=motion1';
     const scene=ref(null);
     function focusScene(id) {
       if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
