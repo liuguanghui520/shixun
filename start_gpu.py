@@ -29,6 +29,17 @@ class Dashboard(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
 
+    def send_head(self):
+        # Both the standalone and live dashboards must keep backend config private.
+        path = Path(self.translate_path(self.path)).resolve()
+        static_root = path.parent == ROOT and path.suffix.lower() in {".html", ".js", ".css"}
+        asset = (path.is_relative_to(ROOT / "scene") or path.is_relative_to(ROOT / "tuanjie"))
+        if not (path == ROOT or static_root or
+                asset and path.suffix.lower() in {".html", ".js", ".css", ".txt", ".wasm", ".data"}):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
     def do_GET(self):
         if urlsplit(self.path).path != "/api/state":
             return super().do_GET()

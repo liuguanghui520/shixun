@@ -1,0 +1,4 @@
+vehicle-ids.json
+/backend/vehicle-ids.json.*
+/refer.txt
+__pycache__/

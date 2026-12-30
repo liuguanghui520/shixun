@@ -48,6 +48,9 @@ function prepareCars(data,preview){
     const services=(Array.isArray(c.services)?c.services:[]).filter(s=>s&&Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields)
       .map(s=>({...s,stale:s.stale || data.now-s.at>6000}));
     const car={...c,services,preview};
+    if(car.status==='error' && car.cloudError?.body?.error_code==='IOTDA.000004'){
+      car.message='访问令牌无效';
+    }
     if(car.id!=='V02' || preview || car.status!=='fresh') return car;
     const repair=services.find(s=>s.id==='RepairCar');
     if(!repair) return car;
@@ -180,7 +183,7 @@ createApp({
     }
     const receipt=computed(()=>control.value && commandReceipt(control.value.latest,tick.value,!!error.value||cars.value[0].viewStatus!=='fresh'));
     let offset=0,secret='',epoch=0,abort,boardSession=false;
-    const sourceText=computed(()=>source.value==='can'?(testDevice.value?'本地 CAN · 测试设备':'本地 CAN · 未接云'):source.value==='demo'?'模拟数据':source.value==='cloud'?(testDevice.value?'华为云 · 测试设备模拟数据':'华为云 IoTDA · 实板'):live?'等待数据':'静态浏览');
+    const sourceText=computed(()=>source.value==='can'?(testDevice.value?'本地 CAN · 测试设备':'本地 CAN · 未接云'):source.value==='demo'?'模拟数据':source.value==='cloud'?(testDevice.value?'华为云 · 测试设备模拟数据':'华为云 IoTDA'):live?'等待数据':'静态浏览');
     const clockText=computed(()=>format(tick.value)),dateText=computed(()=>parts(tick.value).slice(0,10));
     const cars=computed(()=>Object.entries(fleet).map(([id,name])=>{
       const obj=state.value.find(c=>c.id===id) || {services:[],status:'waiting'};
@@ -199,6 +202,17 @@ createApp({
       return out;
     }));
     const fresh=computed(()=>cars.value.filter(c=>c.viewStatus==='fresh').length);
+    const configured=computed(()=>cars.value.filter(c=>c.status!=='unconfigured'));
+    const connectionText=computed(()=>{
+      if(error.value || !ready.value) return error.value || '连接中';
+      const bound=configured.value;
+      if(source.value==='cloud' && bound.length){
+        if(bound.every(c=>c.message==='等待云端授权')) return '等待云端授权';
+        if(bound.some(c=>c.viewStatus==='error')) return bound.find(c=>c.viewStatus==='error').message;
+        if(bound.every(c=>c.viewStatus==='stale')) return '上报已过期';
+      }
+      return '网关已连接';
+    });
     const active=computed(()=>cars.value.find(c=>c.id===chosen.value)||cars.value.find(c=>c.viewStatus==='fresh')||cars.value[0]);
     const entries=computed(()=>fields(active.value));
     const numeric=computed(()=>entries.value.filter(r=>r.number).map(r=>({...r,duplicate:entries.value.filter(e=>e.key===r.key).length>1})));
@@ -276,6 +290,6 @@ createApp({
     const screen=workspace({scene,live,engine,cars,select,active,auth:{get:()=>secret,set:value=>{secret=value}}});
     poll();
     return {...screen,live,sceneUrl,scene,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
-      metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
+      configured,connectionText,metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
   }
 }).component('glyph',{props:['name'],template:'<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true" v-html="paths[name]"></svg>',setup:()=>({paths:icons})}).mount('#app');

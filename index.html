@@ -33,8 +33,8 @@
       <button class="reset" title="仿真复位" aria-label="仿真复位" @click="resetDialog.showModal()"><glyph name="reset"></glyph><span>仿真复位</span></button>
       <button class="inbox" @click="order(current?.id)"><glyph name="orders"></glyph>工单中心<b :class="{gold:openOrders.length}">{{openOrders.length}}</b></button>
     </template>
-    <button v-else @click="open('vehicle')">{{live?'车辆上报 '+fresh+' / 3':'车辆管理'}}</button>
-    <button class="connection" :class="{danger:error||gpu===''}" @click="open('diagnostics')" :title="gpu||'通信诊断'"><i></i>{{live?(error|| (ready?'网关已连接':'连接中')):engine?'团结引擎':gpu===null?'载入中':gpu?'GPU 渲染':'二维模式'}}</button>
+    <button v-else @click="open('vehicle')">{{live?'车辆上报 '+fresh+' / '+configured.length:'车辆管理'}}</button>
+    <button class="connection" :class="{danger:error||gpu===''||live&&configured.some(c=>c.viewStatus==='error')}" @click="open('diagnostics')" :title="gpu||'通信诊断'"><i></i>{{live?connectionText:engine?'团结引擎':gpu===null?'载入中':gpu?'GPU 渲染':'二维模式'}}</button>
     <time :title="dateText">{{clockText}}</time>
     <button v-if="fullscreenAvailable" title="切换全屏" aria-label="切换全屏" @click="toggleFullscreen"><glyph name="fullscreen"></glyph></button>
     <button title="系统设置" aria-label="系统设置" @click="open('settings')"><glyph name="settings"></glyph></button>
@@ -346,7 +346,8 @@
       <template v-if="panel==='diagnostics'">
         <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
         <template v-if="live">
-          <div class="line"><span>{{error|| (ready?'网关已连接':'连接中')}} · {{fresh}} / 3 上报</span><button :disabled="busy" @click="poll">刷新</button></div>
+          <div class="line"><span>{{connectionText}} · {{fresh}} / {{configured.length}} 上报</span><button :disabled="busy" @click="poll">刷新</button></div>
+          <p v-if="connectionText==='等待云端授权'">配置好 IAM 密码后，在「华为云双车只读接入」窗口点击「连接并读取」。也可手动使用临时令牌。</p>
           <div class="box" v-if="receipt"><h3>02 安卓指令</h3>
             <b>{{receipt.historical?'上次 ':''}}{{receipt.status}} · {{receipt.time}}</b><p>{{receipt.label}} {{receipt.note}}</p>
           </div>
@@ -357,6 +358,13 @@
           <button v-for="id in mapped" @click="pick(id)">定位上报镜位 {{id}}</button>
           <div class="box" v-for="c in cars"><div class="line"><b>{{c.id}} · {{c.name}}</b><span :class="c.viewStatus">{{labels[c.viewStatus]}}</span></div>
             <p>{{c.message}}</p><p>上次上报 {{format(c.at,true)}}</p>
+            <div v-if="c.cloudError" style="overflow-wrap:anywhere;user-select:text">
+              <p>HTTP {{c.cloudError.httpStatus}} · {{format(c.cloudError.at,true)}}</p>
+              <p v-if="c.cloudError.body?.error_code==='IOTDA.000004'">请重新获取北京四项目的 IAM 令牌，在本机授权窗口仅粘贴响应头 X-Subject-Token 的完整值，点击「连接并读取」。</p>
+              <p v-if="c.cloudError.requestId">请求 ID {{c.cloudError.requestId}}</p>
+              <pre style="white-space:pre-wrap;font:inherit">{{JSON.stringify(c.cloudError.body,null,2)}}</pre>
+              <p v-if="c.cloudError.truncated">响应超过 64 KiB，仅显示前段。</p>
+            </div>
           </div>
           <button v-if="paired" @click="forget">断开配对</button>
         </template>

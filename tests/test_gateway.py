@@ -1,4 +1,5 @@
 import http.client
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import unittest
@@ -58,4 +59,12 @@ class GatewayTest(unittest.TestCase):
     def test_unconfigured(self):
         self.screen.gateway = None
         self.assertEqual(self.request().status, 503)
+
+    def test_private_files_not_served(self):
+        for path in ("/backend/vehicle-ids.json", "/%62ackend/vehicle-ids.json",
+                     "/scene/../backend/vehicle-ids.json", "/refer.txt", "/.git/config"):
+            for method in ("GET", "HEAD"):
+                with closing(http.client.HTTPConnection("127.0.0.1", self.screen.server_port, timeout=3)) as client:
+                    client.request(method, path)
+                    self.assertEqual(client.getresponse().status, 404)
         self.assertEqual(self.origin.requests, [])
