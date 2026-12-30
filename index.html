@@ -24,11 +24,11 @@
     <strong>HELIOS TWIN</strong><span>光热电站数字孪生平台</span>
   </div>
   <template v-if="!needCode">
-    <button class="source" @click="open('settings')">{{local?'本地仿真':sourceText}}</button>
+    <button class="source" :class="{'source-live':!local}" @click="open('settings')">{{local?'本地仿真':sourceText}}</button>
     <template v-if="local">
       <div class="dispatch"><span>02 维修车</span><strong>{{sim.working?'工作':'待命'}}</strong><b>{{stage}}</b><button @click="runner.toggle" :class="{danger:sim.working}">{{sim.working?'切换为待命':'切换为工作'}}</button></div>
       <button class="reset" title="仿真复位" aria-label="仿真复位" @click="resetDialog.showModal()"><glyph name="reset"></glyph><span>仿真复位</span></button>
-      <button class="inbox" @click="order(current?.id)"><glyph name="orders"></glyph>工单中心<b>{{openOrders.length}}</b></button>
+      <button class="inbox" @click="order(current?.id)"><glyph name="orders"></glyph>工单中心<b :class="{gold:openOrders.length}">{{openOrders.length}}</b></button>
     </template>
     <button v-else @click="open('vehicle')">{{live?'车辆上报 '+fresh+' / 3':'车辆管理'}}</button>
     <button class="connection" :class="{danger:error||gpu===''}" @click="open('diagnostics')" :title="gpu||'通信诊断'"><i></i>{{live?(error|| (ready?'网关已连接':'连接中')):engine?'团结引擎':gpu===null?'载入中':gpu?'GPU 渲染':'二维模式'}}</button>
@@ -45,49 +45,44 @@
   </form>
 </main>
 <main v-else :class="{'panel-open':panel}">
+  <div class="summary">
   <section class="glass overview" v-if="overview">
     <div class="line"><h2>场区概览</h2><button @click="overview=false" aria-label="收起场区概览"><glyph name="close"></glyph></button></div>
     <div class="stats">
       <button @click="byStatus('')"><b>{{mirrors.length.toLocaleString('en-US')}}</b>定日镜</button>
       <template v-if="local">
         <button @click="byStatus('normal')"><b>{{counts.normal.toLocaleString('en-US')}}</b>正常运行</button>
-        <button @click="open('orders')"><b class="red">{{counts.fault}}</b>故障设备</button>
-        <button @click="order(current?.id)"><b class="gold">{{openOrders.length}}</b>未结工单</button>
+        <button @click="open('orders')"><b :class="{red:counts.fault}">{{counts.fault}}</b>故障设备</button>
+        <button @click="order(current?.id)"><b :class="{gold:openOrders.length}">{{openOrders.length}}</b>未结工单</button>
       </template>
       <template v-else>
         <button v-for="c in cars" :key="c.id" @click="pick(c.id)"><strong :class="c.viewStatus">{{live?labels[c.viewStatus]:c.id}}</strong>{{c.name}}</button>
       </template>
     </div>
     <button class="line row" @click="local?pick('V02'):open('vehicle')"><span>{{local?'02 维修车':active.name}}</span><strong>{{local?stage:live?active.context:'预设车位'}}</strong></button>
-    <button v-if="local||live" class="row env" @click="open('environment')"><glyph name="environment"></glyph>{{envValues[0]}} ℃ <em></em> {{envValues[1]}} % <em></em> {{envValues[2]}} W/m²</button>
+    <button v-if="local||live" class="row env" @click="open('environment')"><glyph name="environment"></glyph><span>{{envValues[0]}} ℃</span><span>{{envValues[1]}} %</span><span>{{envValues[2]}} W/m²</span></button>
     <button v-if="canFault" class="line row red" @click="canFault.device?pick(canFault.device):open('diagnostics')">CAN 故障 · {{canFault.device??canFault.raw??'未知设备'}}<glyph name="chevron"></glyph></button>
   </section>
   <button v-else class="restore glass" title="场区概览" @click="overview=true"><glyph name="monitor"></glyph>场区概览</button>
   <section class="glass legend" v-if="local">
     <button class="line" :aria-expanded="legend" @click="legend=!legend"><strong>{{filter?D.names[filter]:'状态筛选'}}</strong><glyph name="chevron" :class="{down:legend}"></glyph></button>
-    <template v-if="legend">
-      <button v-for="(label,k) in {'':'全部设备',...D.names}" :key="k" :class="{on:filter===k}" @click="byStatus(k)"><i :style="{background:D.colors[k]}"></i>{{label}}<b>{{counts[k||'all']||0}}</b></button>
-    </template>
+    <div class="filters" v-if="legend">
+      <button v-for="(label,k) in {'':'全部设备',...D.names}" :key="k" :aria-pressed="filter===k" :class="{on:filter===k}" @click="byStatus(k)"><i :style="{background:D.colors[k]}"></i>{{label}}<b>{{(counts[k||'all']||0).toLocaleString('en-US')}}</b></button>
+    </div>
   </section>
+  </div>
   <section v-if="local&&sim.phase!=='idle'" class="task glass">
     <button @click="open('monitor')"><strong>{{current?current.device:'02 维修车'}}</strong>{{stage}}<b>{{Math.floor(sim.ratio*100)}}%</b></button>
     <button @click="runner.pause" :title="sim.paused?'恢复':'暂停'" :aria-label="sim.paused?'恢复':'暂停'"><glyph :name="sim.paused?'play':'pause'"></glyph></button>
     <progress :value="sim.ratio" max="1"></progress>
   </section>
   <button class="receipt glass" v-if="receipt" @click="open('diagnostics')">02 安卓指令 · {{receipt.historical?'上次 ':''}}{{receipt.status}} {{receipt.time}}</button>
-  <nav class="rail glass" aria-label="功能工具栏" :style="{'--index':Math.max(0,visibleTools.indexOf(panel)),'--count':visibleTools.length}">
+  <div class="toolset glass" :style="{'--index':Math.max(0,visibleTools.indexOf(panel))}">
+  <nav class="rail" aria-label="功能工具栏">
     <div class="slider" aria-hidden="true"></div>
     <button v-for="k in visibleTools" :key="k" :aria-label="tools[k]" :aria-pressed="panel===k" :class="{active:panel===k}" @click="open(panel===k?'':k)"><glyph :name="k"></glyph><span>{{tools[k]}}</span></button>
   </nav>
-  <nav class="dock glass" aria-label="视角控制" v-if="!engine" ref="dock">
-    <div class="glider" aria-hidden="true"></div>
-    <button v-for="(label,k) in views" :key="k" :class="{active:k===view}" @click="camera(k)">{{k==='follow'&&live?'02 车位':label}}</button>
-    <button v-if="sim.phase!=='idle'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
-    <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
-    <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
-    <button title="朝北" aria-label="朝北" @click="bridge()?.north()" class="compass"><glyph name="north" :style="{transform:angle}"></glyph></button>
-  </nav>
-  <aside class="glass drawer" :aria-hidden="!panel" :inert="!panel">
+  <aside class="drawer" :aria-hidden="!panel" :inert="!panel">
     <div class="line title"><h2><glyph :name="panel"></glyph>{{tools[panel]}}</h2><button @click="open('')" aria-label="关闭面板"><glyph name="close"></glyph></button></div>
     <div class="body" :key="panel">
       <template v-if="panel==='device'">
@@ -107,7 +102,7 @@
           </div>
           <button class="line" v-for="o in records" :key="o.id" @click="order(o.id)">#{{o.id}} {{D.issue(o)}}<b>{{D.statuses[o.status]}}</b></button>
         </section>
-        <div class="line"><strong>{{filter?D.names[filter]:'镜场设备'}} · {{results.length}}</strong><button v-if="filter" @click="byStatus('')">清除筛选</button></div>
+        <div class="line"><strong>{{filter?D.names[filter]:'镜场设备'}} · {{results.length.toLocaleString('en-US')}}</strong><button v-if="filter" @click="byStatus('')">清除筛选</button></div>
         <div class="grid">
           <button v-for="id in results.slice(page*12,page*12+12)" :key="id" :class="{active:selected===id}" @click="pick(id)"><i :style="{background:canFault?.device===id?'#e94e45':inspection===id?'#0aafb7':D.colors[byDevice.get(id)?.status]||'#83aabc'}"></i>{{id}}</button>
         </div>
@@ -304,6 +299,17 @@
       </template>
     </div>
   </aside>
+  </div>
+  <div class="dock-shell glass" v-if="!engine">
+    <nav class="dock" aria-label="视角控制" ref="dock">
+      <div class="glider" aria-hidden="true"></div>
+      <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'&&live?'02 车位':label}}</button>
+      <button v-if="sim.phase!=='idle'" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
+      <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
+      <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
+      <button title="朝北" aria-label="朝北" @click="bridge()?.north()" class="compass"><glyph name="north" :style="{transform:angle}"></glyph></button>
+    </nav>
+  </div>
   <div v-if="toast||storageError" class="toast" role="status">{{toast||'会话存储不可用，刷新将丢失仿真记录'}}</div>
   <dialog ref="resetDialog">
     <h2>仿真复位</h2><p>清除本标签页的工单、故障和轨迹，恢复初始环境与车位？</p>

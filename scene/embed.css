@@ -12,9 +12,10 @@ body main{height:100vh;height:100dvh;width:100vw}#scene{width:100%;height:100%;f
 #quick button[data-view=center]{display:none}#info{left:7px;bottom:8px;padding:4px 6px}
 #rail{right:6px;top:calc(50% - 75px)}#rail button{height:31px;width:30px;padding:0}#detailState{right:6px;bottom:6px;font-size:10px;max-width:43%}}
 .dashboard :is(#quick,#rail,#info,#detailState){display:none!important}
-.dashboard .pin{font-size:12px;line-height:1;background:#fffaeee3;color:#14374b;box-shadow:0 2px 7px #102e3c24;border:1px solid #ffffffbf;border-left:3px solid #168990;border-radius:6px;font-weight:600;height:24px}
-.dashboard .pin:first-child{border-left-color:#f5a746}
-.dashboard .pin:hover,.dashboard .pin.active{background:#086e78;color:white}
+.dashboard .pin{font-size:12px;line-height:1;background:rgb(250 250 252 / 88%);color:#1d1d1f;box-shadow:none;border:0;border-radius:8px;font-weight:600;height:24px}
+.dashboard .pin:first-child:before{background:#f5a746}
+.dashboard .pin:hover,.dashboard .pin.active{background:#0066cc;color:white}
+.dashboard .pin:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
 #routeInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linejoin:round;stroke-linecap:round}
 #routeInk .outline{stroke:#1233429c;stroke-width:6}
 #routeInk .path{stroke:#ffdc83;stroke-width:3;stroke-dasharray:8 6}
