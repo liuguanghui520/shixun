@@ -1,4 +1,4 @@
-"""Project-scoped Huawei IAM tokens for the two local IoTDA readers."""
+"""Project-scoped Huawei IAM tokens for the local IoTDA readers."""
 from dataclasses import dataclass, field
 from datetime import datetime
 from http.client import HTTPSConnection, HTTPException
@@ -71,7 +71,7 @@ class Account:
 
 
 class Session:
-    """One refresh in flight across both vehicles. Stop on invalid credentials."""
+    """One refresh in flight across all vehicles. Stop on invalid credentials."""
     def __init__(self, account):
         self.account = account
         self.lock = threading.Lock()

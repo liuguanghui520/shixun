@@ -23,6 +23,8 @@ def dashboard_state(snapshot):
             status = "stale"
         elif message == "等待读取":
             status = "waiting"
+        elif message == "未绑定":
+            status = "unconfigured"
         else:
             status = "error"
         fields = row["fields"].copy()
@@ -33,7 +35,6 @@ def dashboard_state(snapshot):
         cars.append(dict(id=row["id"], status=status, message=message, services=services))
         if "cloudError" in row:
             cars[-1]["cloudError"] = row["cloudError"]
-    cars.append(dict(id="V07", status="unconfigured", message="双车配置仅包含 V02 和 V10", services=[]))
     return dict(source="cloud", testDevice=False, now=snapshot["now"], cars=cars, readOnly=True)
 
 
@@ -77,7 +78,7 @@ class Screen(LocalOnly, Dashboard):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="本机双车只读监测")
+    parser = argparse.ArgumentParser(description="本机车辆只读监测")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     feed = vehicles.Feed()

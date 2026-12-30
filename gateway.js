@@ -7,8 +7,9 @@ function motionReader(model='V02'){
   return (data,now=Date.now())=>{
     const ctrl=data?.control,m=ctrl?.motion;
     const car=Array.isArray(data?.cars)&&data.cars.find(c=>c?.id===model);
-    // V07 has no service configured on the bundled two-car gateway.
-    const svc=Array.isArray(car?.services)&&car.services.find(s=>service?s?.id===service:model==='V07'&&s?.fields?.['行驶授权状态']!=null);
+    // External V07 gateways may use a different service for authorized motion.
+    const svc=Array.isArray(car?.services)&&car.services.find(s=>service?s?.id===service:
+      model==='V07'&&(s?.fields?.['行驶授权状态']!=null||data.readOnly&&s?.id==='PatrolVehicle'));
     const f=svc?.fields;
     const cloud=data?.source==='cloud'&&data.testDevice===false&&
       Number.isSafeInteger(data.now)&&Math.abs(now-data.now)<=6000;

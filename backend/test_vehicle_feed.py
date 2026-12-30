@@ -8,7 +8,8 @@ NOW=1798625000000
 TOKEN="token-not-for-redistribution"
 SESSION=Mock(spec=v.iam.Session, account=Mock(project="1"*32))
 SESSION.current.return_value=TOKEN
-CFG=v.settings("1"*32,"","fixture_CSP02Bridge01","fixture_CSP10Bridge01",SESSION)
+CFG=v.settings("1"*32,"","fixture_CSP02Bridge01","fixture_CSP10Bridge01",SESSION,
+               v07="fixture_CSP07Bridge01")
 
 
 def shadow(car,props):
@@ -37,6 +38,34 @@ class FeedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read("V02",shadow("V10",dict(pumpSt="ON")))
 
+    def test_patrol_idle_and_expiry(self):
+        from run import dashboard_state
+        body = shadow("V07", dict(patrolState="IDLE", controlMode="MANUAL", moving=0,
+                                  emergency=0, spot="", windSpeed="", windSource="", pwmPct=0))
+        fetch = Mock(return_value=(200, body))
+        feed = v.Feed(fetch)
+        with patch.object(v.tel, "now_ms", return_value=NOW), patch.object(feed.cancel, "wait", return_value=True):
+            feed.poll("V07", CFG)
+        fetch.assert_called_once_with(v.HOST, CFG[0], CFG[2]["V07"], "", TOKEN)
+        def patrol(now):
+            car, = [c for c in dashboard_state(feed.snapshot(now))["cars"] if c["id"] == "V07"]
+            return car
+        self.assertEqual(patrol(NOW)["status"], "fresh")
+        service, = patrol(NOW)["services"]
+        self.assertEqual(service["id"], "PatrolVehicle")
+        self.assertEqual(service["fields"], {"巡检状态":"空闲", "控制模式":"手动", "运动标志":0,
+                                             "急停标志":0, "驱动占空比 %":0})
+        self.assertEqual(patrol(NOW+6001)["status"], "stale")
+        self.assertEqual(patrol(NOW+6001)["services"][0]["fields"], {})
+
+    def test_patrol_spot_and_wind_source(self):
+        props = dict(spot="H00001", checkedSpot="H00002", windSpeed="4.2", windSource="real", pwmPct=101)
+        self.assertEqual(self.read("V07", shadow("V07", props))[1], {"巡检镜位":"H00001", "风速 m/s":4.2})
+        props.update(spot="", windSource="sim")
+        self.assertEqual(self.read("V07", shadow("V07", props))[1], {"模拟风速 m/s":4.2})
+        with self.assertRaises(ValueError):
+            v.settings(CFG[0], "", CFG[2]["V02"], CFG[2]["V10"], SESSION, v07=CFG[2]["V10"])
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             v.settings("1"*32,"",CFG[2]["V10"],CFG[2]["V02"],SESSION)
@@ -55,12 +84,24 @@ class FeedTests(unittest.TestCase):
         feed.start()
         config.read_text.assert_called_once()
         readers = [call.kwargs["args"] for call in thread.call_args_list]
-        self.assertEqual([car for car, _ in readers], ["V02", "V10"])
-        self.assertEqual(thread.return_value.start.call_count, 2)
+        self.assertEqual([car for car, _ in readers], ["V02", "V10", "V07"])
+        self.assertEqual(thread.return_value.start.call_count, 3)
         session = readers[0][1][-1]
         self.assertIsInstance(session, v.iam.Session)
-        self.assertIs(session, readers[1][1][-1])
+        self.assertTrue(all(cfg[-1] is session for _, cfg in readers))
         self.assertEqual(session.account.password, "fixture")
+
+    @patch("vehicle_feed.threading.Thread")
+    def test_legacy_config_keeps_existing_readers(self, thread):
+        from run import dashboard_state
+        legacy = v.settings(CFG[0], "", CFG[2]["V02"], CFG[2]["V10"], SESSION)
+        feed = v.Feed()
+        with patch.object(v, "load_settings", return_value=legacy):
+            feed.start()
+        self.assertEqual(thread.return_value.start.call_count, 2)
+        cars = dashboard_state(feed.snapshot())["cars"]
+        self.assertEqual({c["id"]: c["status"] for c in cars},
+                         {"V02":"waiting", "V10":"waiting", "V07":"unconfigured"})
 
     @patch("iam.CONFIG")
     def test_invalid_config_visible_on_dashboard(self, config):

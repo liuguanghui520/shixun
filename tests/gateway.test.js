@@ -47,6 +47,14 @@ test('only fresh, authorized, matching V02 motion can animate the selected car',
   }
 });
 
+test('a fresh PatrolVehicle shadow is visible without motion authorization',()=>{
+  const data=report(1);
+  data.readOnly=true;
+  delete data.control;
+  data.cars.push({id:'V07',status:'fresh',services:[{id:'PatrolVehicle',at:now,fields:{'运动标志':0,'急停标志':0}}]});
+  assert.deepEqual(motionReader('V07')(data,now),{status:'V07 已上报 · 只读',slow:true});
+});
+
 test('each model reads its own cloud reports and ignores control from other models',()=>{
   const snapshot=seq=>{
     const data=report(seq,now+seq);

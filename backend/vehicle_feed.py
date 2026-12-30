@@ -1,4 +1,4 @@
-"""Two IoTDA shadow GETs. No device logins, command topics, or work-order mutations."""
+"""Read IoTDA shadows without device logins, commands, or work-order mutations."""
 import json
 import os
 import re
@@ -7,11 +7,13 @@ import iam
 import telemetry as tel
 
 HOST = "6ca531573a.st1.iotda-app.cn-north-4.myhuaweicloud.com"
-SERVICES = {"V02":"RepairCar", "V10":"CleanVehicle"}
+SERVICES = {"V02":"RepairCar", "V10":"CleanVehicle", "V07":"PatrolVehicle"}
 TTL = 6000
 LABELS = {
     "V02":("车辆已启用","急停标志","运动标志","任务标志","工单号","CAN 在线","设备温度 ℃","风扇输出","温度来源码","温度有效标志","环境有效标志"),
     "V10":("作业模式","水泵","滚刷","臂态","滚刷 rpm","水位 %","水压 MPa","清洁剂 %"),
+    "V07":("巡检状态","巡检镜位","控制模式","驱动占空比 %","巡检圈次","巡检排号",
+           "运动标志","急停标志","巡检进行中","巡检灯","告警提示","风速 m/s","模拟风速 m/s"),
 }
 FLAGS = {"车辆已启用","急停标志","运动标志","任务标志","CAN 在线"}
 
@@ -24,18 +26,21 @@ def load_settings():
         account = iam.Account.from_config(data)
         values = [os.getenv("CSP_IOT_" + key) or data[key]
                   for key in ("PROJECT", "INSTANCE", "V02", "V10")]
-        return settings(*values, iam.Session(account))
+        v07 = os.getenv("CSP_IOT_V07") or data.get("V07", "")
+        return settings(*values, iam.Session(account), v07=v07)
     except (OSError, KeyError, TypeError, ValueError):
         raise iam.AuthError("请核对 vehicle-ids.json 的域名、项目、实例和设备 ID") from None
 
 
-def settings(project, instance, v02, v10, session):
+def settings(project, instance, v02, v10, session, *, v07=""):
     if session.account.project != project:
         raise ValueError("自动登录的项目 ID 必须与配置文件一致")
     if (not re.fullmatch("[a-fA-F0-9]{32}", project)
             or not re.fullmatch(r"[a-zA-Z0-9_-]{0,128}", instance)):
         raise ValueError("请核对北京四项目 ID 和实例 ID")
     ids = {"V02":v02, "V10":v10}
+    if v07:
+        ids["V07"] = v07
     for key, value in ids.items():
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}_CSP"+key[1:]+"Bridge01",value):
             raise ValueError(key[1:]+" 需要该车的完整设备 ID，不能只填名称或设备标识码")
@@ -91,7 +96,11 @@ class Feed:
             with self.lock:
                 self.rows = {car: (0, {}, str(exc)) for car in SERVICES}
             return
-        for car in SERVICES:
+        ids = config[2]
+        with self.lock:
+            for car in SERVICES.keys() - ids.keys():
+                self.rows[car] = (0, {}, "未绑定")
+        for car in ids:
             threading.Thread(target=self.poll, args=(car, config), daemon=True).start()
 
     def poll(self, car, config):

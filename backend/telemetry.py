@@ -106,6 +106,25 @@ def fields(car, props):
                 and out.get("环境有效标志") == 1):
             number("deviceTemp", "设备温度 ℃", -273.15, 1000)
             number("fanOutput", "风扇输出", 0, 100)
+    elif car == "V07":
+        for key, label in (("moving", "运动标志"), ("emergency", "急停标志"),
+                           ("patrolActive", "巡检进行中"), ("lampOn", "巡检灯"),
+                           ("alarmOn", "告警提示")):
+            number(key, label, 0, 1, True)
+        number("pwmPct", "驱动占空比 %", 0, 100, True)
+        number("lap", "巡检圈次", 0, 65535, True)
+        number("row", "巡检排号", 0, 65535, True)
+        for key, label, names in (
+            ("patrolState", "巡检状态", {"IDLE": "空闲"}),
+            ("controlMode", "控制模式", {"MANUAL": "手动", "AUTO": "自动"}),
+            ("spot", "巡检镜位", {}),
+        ):
+            value = props.get(key)
+            if isinstance(value, str) and re.fullmatch(r"[\w.:-]{1,64}", value):
+                out[label] = names.get(value, value)
+        source = props.get("windSource")
+        if source in ("real", "sim"):
+            number("windSpeed", "风速 m/s" if source == "real" else "模拟风速 m/s", 0, 150)
     elif car == "V10":
         switch = {"ON": "开", "OFF": "关"}
         for key, label, choices in (
