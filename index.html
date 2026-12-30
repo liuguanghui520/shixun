@@ -15,6 +15,7 @@
 <script defer src="fleet.js"></script>
 <script defer src="bindings.js"></script>
 <script defer src="gateway.js"></script>
+<script defer src="weather.js"></script>
 <script defer src="workspace.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -63,7 +64,11 @@
       </template>
     </div>
     <button class="line row" @click="open('vehicle')"><span>{{simulated?unit.id+' · '+unit.name:active.name}}</span><strong>{{local?stage:live?active.context:'预设车位'}}</strong></button>
-    <button v-if="local||live" class="row env" @click="open('environment')"><glyph name="environment"></glyph><span>{{envValues[0]}} ℃</span><span>{{envValues[1]}} %</span><span>{{envValues[2]}} W/m²</span></button>
+    <button v-if="local||live" class="row env" @click="open('environment')">
+      <glyph name="environment"></glyph><span>{{envValues[0]}} ℃</span><span>{{envValues[1]}} %</span><span>{{envValues[2]}} W/m²</span>
+      <small v-if="estimated">{{weather.name}} · 含气象估算 · {{format(weather.sample.at).slice(0,5)}}</small>
+      <small v-else-if="live&&envValues.includes('—')">{{weather.loading?'正在获取气象数据':weather.error}}</small>
+    </button>
     <button v-if="canFault" class="line row red" @click="canFault.device?pick(canFault.device):open('diagnostics')">CAN 故障 · {{canFault.device??canFault.raw??'未知设备'}}<glyph name="chevron"></glyph></button>
   </section>
   <button v-else class="restore glass" title="场区概览" @click="overview=true"><glyph name="monitor"></glyph>场区概览</button>
@@ -304,7 +309,31 @@
           <label>辐照度 / W/m²<input required v-model.number="environment.light" type="number" min="0" max="1500"></label>
           <button class="primary">应用仿真环境</button>
         </form>
-        <dl><div v-for="(v,i) in envValues"><dt>{{['温度','湿度','辐照度'][i]}}</dt><dd>{{v}} {{['℃','%','W/m²'][i]}}</dd></div></dl>
+        <dl class="environment"><div v-for="(v,i) in envValues" :key="i">
+          <dt>{{['温度','湿度','辐照度'][i]}}<small v-if="live">{{envReadings[i].source}}</small></dt>
+          <dd>{{v}} {{['℃','%','W/m²'][i]}}</dd>
+        </div></dl>
+        <section v-if="live" class="box weather">
+          <div class="line"><h3>{{weather.name}}</h3><button type="button" @click="weather.refresh()" :disabled="weather.loading">{{weather.loading?'更新中…':'刷新'}}</button></div>
+          <div class="line service">
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+            <time v-if="weather.sample">{{format(weather.sample.at,true).slice(0,-3)}} 北京时间</time>
+          </div>
+          <p v-if="weather.error" class="red" role="status">{{weather.error}}，1 分钟后重试。</p>
+          <div class="weather-presets" role="group" aria-label="预设气象点">
+            <button v-for="point in weather.presets" :key="point.name" type="button"
+              :aria-pressed="weather.selected===point" :class="{active:weather.selected===point}"
+              @click="weather.apply(point)">{{point.name}}</button>
+          </div>
+          <form class="stack" @submit.prevent="weather.apply()">
+            <div class="actions">
+              <label>纬度（北正南负）<input required type="number" min="-90" max="90" step="any" v-model.number="weather.draft.latitude"></label>
+              <label>经度（东正西负）<input required type="number" min="-180" max="180" step="any" v-model.number="weather.draft.longitude"></label>
+            </div>
+            <button class="primary" :disabled="!weather.changed">应用坐标</button>
+          </form>
+          <p v-if="weather.unsaved" class="red">浏览器无法保存坐标，本次修改仅在当前页面生效。</p>
+        </section>
       </template>
       <template v-if="live&&panel==='monitor'">
     <div class="panel history">

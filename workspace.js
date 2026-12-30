@@ -249,9 +249,11 @@ function workspace({scene,live,engine,cars,select,active,auth}){
     filter.value='';selected.value='';detailId.value=null;open('');save();camera('panorama');resetDialog.value.close();message('本地仿真已复位');
   }
   // Derive live overlays only from validated, fresh, explicitly mapped readings.
-  const liveRows=computed(()=>cars.value.flatMap(c=>fields(c).filter(r=>r.value!=null).map(r=>({...r,car:c.id}))));
-  const envValues=computed(()=>local?[sim.env.temperature,sim.env.humidity,sim.env.light]:
-    [['环境温度 ℃'],['环境湿度','湿度 %'],['辐照度 W/m²','光照辐照度 W/m²']].map(keys=>liveRows.value.find(r=>keys.includes(r.key)&&r.number)?.value??'—'));
+  const liveRows=computed(()=>cars.value.flatMap(c=>fields(c).filter(r=>r.value!=null).map(r=>({...r,car:c.id,preview:c.preview}))));
+  const weather=live?StationWeather.connect():null;
+  const envReadings=computed(()=>StationWeather.readings(liveRows.value,weather?.sample));
+  const envValues=computed(()=>local?[sim.env.temperature,sim.env.humidity,sim.env.light]:envReadings.value.map(r=>r.value));
+  const estimated=computed(()=>live&&envReadings.value.some(r=>r.estimated));
   function boundMirror(group,raw){
     if(typeof raw!=='string'&&!Number.isSafeInteger(raw))return;
     const map=mirrorBindings[group];
@@ -285,7 +287,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
       markers:markers.value,light:simulated&&!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
   }
   if(simulated)watch([panel,group,fleetQuery,fleetMode],sync);
-  watch([markers,showPath,()=>sim.env.light,angleOrders,focusId],sync);
+  watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
   watch(layers,syncLayers);
   watch(()=>sim.speed,persist);
@@ -322,6 +324,6 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   },{immediate:true});
   watch(()=>gateway?.last,sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);url.searchParams.delete('engine');if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
-  return {adjacent,turn,switchVehicle,detailId,
+  return {adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,simulated,engine,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,vehicle,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

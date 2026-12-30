@@ -119,7 +119,8 @@ main{
 .stats strong{line-height:29px}
 .row{width:100%;padding:0}
 .stats+.row{border-top:1px solid var(--line);border-radius:0;padding-top:8px;min-height:44px}
-.env{justify-content:flex-start;gap:12px;color:var(--muted)}
+.env{justify-content:flex-start;gap:4px 12px;flex-wrap:wrap;color:var(--muted)}
+.env small{flex-basis:100%;text-align:left;padding-left:31px}
 .env span{white-space:nowrap}
 .env span+span::before{content:"";display:inline-block;width:3px;height:3px;vertical-align:middle;background:currentColor;opacity:.55;border-radius:50%;margin-right:12px}
 .legend{display:flex;flex-direction:column;margin-top:auto;width:212px;min-height:0;padding:8px}
@@ -222,6 +223,17 @@ dl div,.service,.chart-caption,.xlabels{display:flex;align-items:center;justify-
 dl div{padding:8px 0;border-bottom:1px solid var(--line)}
 dd{font-weight:600}
 dt{max-width:65%}
+.environment dt small{margin-left:10px;color:var(--muted)}
+.environment dd{font-size:17px}
+.weather.box{gap:8px}
+.weather p,.env small,.environment small{font-size:13px}
+.body .weather a{min-height:24px;padding:0;text-decoration:underline}
+.weather time{color:var(--muted)}
+.weather-presets{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.weather-presets button{grid-column:span 3;padding:0 2px;font-size:13px}
+.weather-presets button:nth-child(n+5){grid-column:span 4}
+.weather form{margin-top:4px}
+.weather label{min-width:0;font-size:13px}
 .service{color:var(--blue-ink)}
 .statline>*{display:grid;gap:4px}
 .statline strong{font-size:18px}
