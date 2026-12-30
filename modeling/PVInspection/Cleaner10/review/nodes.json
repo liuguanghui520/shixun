@@ -1,0 +1,1173 @@
+{
+  "name": "Cleaner10",
+  "coordinate": "Blender XYZ m, +Y forward",
+  "bounds": [
+    [
+      -1.346,
+      -3.08,
+      -0.0
+    ],
+    [
+      1.346,
+      3.982,
+      3.942782
+    ],
+    [
+      2.692,
+      7.062,
+      3.942782
+    ]
+  ],
+  "tris": 567672,
+  "pivots": {
+    "Cleaner10": {
+      "parent": "",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_FL": {
+      "parent": "Cleaner10",
+      "position": [
+        -1.0269999504089355,
+        1.9240000247955322,
+        1.5
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_FR": {
+      "parent": "Cleaner10",
+      "position": [
+        1.0269999504089355,
+        1.9240000247955322,
+        1.5
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SteeringWheel": {
+      "parent": "Cleaner10",
+      "position": [
+        -0.48500001430511475,
+        1.600000023841858,
+        1.880000114440918
+      ],
+      "euler": [
+        -0.5585052967071533,
+        -0.0,
+        0.0
+      ]
+    },
+    "SpeedNeedle": {
+      "parent": "Cleaner10",
+      "position": [
+        -0.581000030040741,
+        1.7390000820159912,
+        1.7280000448226929
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_FL": {
+      "parent": "Cleaner10",
+      "position": [
+        -0.9100000262260437,
+        1.9600000381469727,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FL": {
+      "parent": "Knuckle_FL",
+      "position": [
+        -0.9100000262260437,
+        1.9600000381469727,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_RL": {
+      "parent": "Cleaner10",
+      "position": [
+        -0.9100000262260437,
+        -1.940000057220459,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RL": {
+      "parent": "Knuckle_RL",
+      "position": [
+        -0.9100000262260437,
+        -1.940000057220459,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_FR": {
+      "parent": "Cleaner10",
+      "position": [
+        0.9100000262260437,
+        1.9600000381469727,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FR": {
+      "parent": "Knuckle_FR",
+      "position": [
+        0.9100000262260437,
+        1.9600000381469727,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_RR": {
+      "parent": "Cleaner10",
+      "position": [
+        0.9100000262260437,
+        -1.940000057220459,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RR": {
+      "parent": "Knuckle_RR",
+      "position": [
+        0.9100000262260437,
+        -1.940000057220459,
+        0.5897499918937683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WashSystem": {
+      "parent": "Cleaner10",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Wash": {
+      "parent": "WashSystem",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Slide": {
+      "parent": "PV10_Wash",
+      "position": [
+        -0.15000000596046448,
+        -1.5499999523162842,
+        2.9749999046325684
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Slew": {
+      "parent": "PV10_Slide",
+      "position": [
+        -0.15000000596046448,
+        -1.5499999523162842,
+        2.9749999046325684
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "PV10_Elevation": {
+      "parent": "PV10_Slew",
+      "position": [
+        -0.15000000596046448,
+        -1.5499999523162842,
+        2.9749999046325684
+      ],
+      "euler": [
+        0.1483529806137085,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Leveller": {
+      "parent": "PV10_Elevation",
+      "position": [
+        -0.15000000596046448,
+        1.0313313007354736,
+        3.3607823848724365
+      ],
+      "euler": [
+        -0.1483529806137085,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Knuckle": {
+      "parent": "PV10_Leveller",
+      "position": [
+        -0.15000000596046448,
+        1.0313313007354736,
+        3.6857824325561523
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        -2.8563642501831055
+      ]
+    },
+    "PV10_Upper_Pitch": {
+      "parent": "PV10_Knuckle",
+      "position": [
+        -0.10694938153028488,
+        0.8845129013061523,
+        3.6857824325561523
+      ],
+      "euler": [
+        -0.21634896099567413,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Telescope": {
+      "parent": "PV10_Upper_Pitch",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        3.181999683380127
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Wrist": {
+      "parent": "PV10_Telescope",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        3.181999683380127
+      ],
+      "euler": [
+        0.21634896099567413,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Wrist_Yaw": {
+      "parent": "PV10_Wrist",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        3.055999755859375
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        -0.285228431224823
+      ]
+    },
+    "PV10_Tilt": {
+      "parent": "PV10_Wrist_Yaw",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        3.005999803543091
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Coupler_Release": {
+      "parent": "PV10_Tilt",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        2.2599997520446777
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Brush_Roll": {
+      "parent": "PV10_Coupler_Release",
+      "position": [
+        0.5379998683929443,
+        -1.315000295639038,
+        2.2599997520446777
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Lift_Barrel": {
+      "parent": "PV10_Slew",
+      "position": [
+        -0.15000000596046448,
+        -1.3199999332427979,
+        2.5850000381469727
+      ],
+      "euler": [
+        -1.1409991979599,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Lift_Piston": {
+      "parent": "PV10_Elevation",
+      "position": [
+        -0.15000000596046448,
+        -0.42086970806121826,
+        2.9971389770507812
+      ],
+      "euler": [
+        1.8522404432296753,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Crowd_Barrel": {
+      "parent": "PV10_Knuckle",
+      "position": [
+        -0.08443925529718399,
+        0.807745099067688,
+        3.895782470703125
+      ],
+      "euler": [
+        -1.8750580549240112,
+        0.0,
+        0.0
+      ]
+    },
+    "PV10_Crowd_Piston": {
+      "parent": "PV10_Upper_Pitch",
+      "position": [
+        0.19770532846450806,
+        -0.15447133779525757,
+        3.580913543701172
+      ],
+      "euler": [
+        1.4828835725784302,
+        0.0,
+        0.0
+      ]
+    },
+    "AxleDatum": {
+      "parent": "Cleaner10",
+      "position": [
+        0.0,
+        0.009999999776482582,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "meshes": {
+    "Seat_Driver": [
+      "Cleaner10",
+      5960
+    ],
+    "Seat_Implement": [
+      "Cleaner10",
+      8836
+    ],
+    "Cabin_Dashboard": [
+      "Cleaner10",
+      8868
+    ],
+    "Cabin_Grip": [
+      "SteeringWheel",
+      4840
+    ],
+    "Cabin_Pointer": [
+      "SpeedNeedle",
+      92
+    ],
+    "Cabin_PV_Terminal": [
+      "Cleaner10",
+      5352
+    ],
+    "Cabin_Overhead": [
+      "Cleaner10",
+      1380
+    ],
+    "Cabin_Trim_FL": [
+      "Door_FL",
+      1328
+    ],
+    "Cabin_Trim_FR": [
+      "Door_FR",
+      1328
+    ],
+    "Cab sole": [
+      "Cleaner10",
+      588
+    ],
+    "Firewall": [
+      "Cleaner10",
+      588
+    ],
+    "Dashboard shelf": [
+      "Cleaner10",
+      588
+    ],
+    "Rear wall": [
+      "Cleaner10",
+      588
+    ],
+    "Rear trim": [
+      "Cleaner10",
+      588
+    ],
+    "Cab glass": [
+      "Cleaner10",
+      588
+    ],
+    "Rear rail": [
+      "Cleaner10",
+      588
+    ],
+    "Rear frame": [
+      "Cleaner10",
+      588
+    ],
+    "Sliding frame": [
+      "Cleaner10",
+      2352
+    ],
+    "Header": [
+      "Cleaner10",
+      1452
+    ],
+    "Liner": [
+      "Cleaner10",
+      588
+    ],
+    "Roof channel": [
+      "Cleaner10",
+      2940
+    ],
+    "Panoramic glass": [
+      "Cleaner10",
+      1152
+    ],
+    "Windshield seal": [
+      "Cleaner10",
+      1320
+    ],
+    "Cab visor": [
+      "Cleaner10",
+      984
+    ],
+    "Blade": [
+      "Cleaner10",
+      576
+    ],
+    "Wiper": [
+      "Cleaner10",
+      144
+    ],
+    "Wiper bolt": [
+      "Cleaner10",
+      144
+    ],
+    "Cab return": [
+      "Cleaner10",
+      1176
+    ],
+    "C pillar": [
+      "Cleaner10",
+      1176
+    ],
+    "Inner pillar": [
+      "Cleaner10",
+      1176
+    ],
+    "Lower return": [
+      "Cleaner10",
+      1176
+    ],
+    "Running stripe": [
+      "Cleaner10",
+      1176
+    ],
+    "Front rubber": [
+      "Cleaner10",
+      816
+    ],
+    "A pillar": [
+      "Cleaner10",
+      816
+    ],
+    "Hinge post": [
+      "Cleaner10",
+      1176
+    ],
+    "Cab chin": [
+      "Cleaner10",
+      1176
+    ],
+    "Corner window": [
+      "Cleaner10",
+      128
+    ],
+    "Corner window outline": [
+      "Cleaner10",
+      72
+    ],
+    "Door metal": [
+      "Door_FL",
+      972
+    ],
+    "Lower cut": [
+      "Door_FL",
+      588
+    ],
+    "Shoulder": [
+      "Door_FL",
+      588
+    ],
+    "Fleet number": [
+      "Door_FL",
+      172
+    ],
+    "Unit": [
+      "Door_FL",
+      1292
+    ],
+    "Sash": [
+      "Door_FL",
+      1176
+    ],
+    "Window seal": [
+      "Door_FL",
+      1176
+    ],
+    "Door crown": [
+      "Door_FL",
+      588
+    ],
+    "Top seal": [
+      "Door_FL",
+      588
+    ],
+    "Main window": [
+      "Door_FL",
+      588
+    ],
+    "Belt rubber": [
+      "Door_FL",
+      24
+    ],
+    "Sliding window": [
+      "Door_FL",
+      588
+    ],
+    "Grip well": [
+      "Door_FL",
+      588
+    ],
+    "Grip": [
+      "Door_FL",
+      588
+    ],
+    "Grip base": [
+      "Door_FL",
+      1176
+    ],
+    "Door hinges": [
+      "Cleaner10",
+      2352
+    ],
+    "Pin": [
+      "Cleaner10",
+      192
+    ],
+    "Mirror rail": [
+      "Cleaner10",
+      1296
+    ],
+    "Wide angle mirror": [
+      "Cleaner10",
+      2352
+    ],
+    "Mirror inset": [
+      "Cleaner10",
+      2352
+    ],
+    "Mirror back": [
+      "Cleaner10",
+      2352
+    ],
+    "Mirror joint": [
+      "Cleaner10",
+      2352
+    ],
+    "Beacon plinth": [
+      "Cleaner10",
+      1176
+    ],
+    "Beacon": [
+      "Cleaner10",
+      160
+    ],
+    "Beacon.001": [
+      "Cleaner10",
+      160
+    ],
+    "Beacon Fresnel rings": [
+      "Cleaner10",
+      960
+    ],
+    "Beacon dome": [
+      "Cleaner10",
+      1152
+    ],
+    "Roof cleat": [
+      "Cleaner10",
+      2352
+    ],
+    "Roof rail": [
+      "Cleaner10",
+      96
+    ],
+    "Door metal.001": [
+      "Door_FR",
+      972
+    ],
+    "Lower cut.001": [
+      "Door_FR",
+      588
+    ],
+    "Shoulder.001": [
+      "Door_FR",
+      588
+    ],
+    "Fleet number.001": [
+      "Door_FR",
+      172
+    ],
+    "Unit.001": [
+      "Door_FR",
+      1292
+    ],
+    "Sash.001": [
+      "Door_FR",
+      1176
+    ],
+    "Window seal.001": [
+      "Door_FR",
+      1176
+    ],
+    "Door crown.001": [
+      "Door_FR",
+      588
+    ],
+    "Top seal.001": [
+      "Door_FR",
+      588
+    ],
+    "Main window.001": [
+      "Door_FR",
+      588
+    ],
+    "Belt rubber.001": [
+      "Door_FR",
+      24
+    ],
+    "Sliding window.001": [
+      "Door_FR",
+      588
+    ],
+    "Grip well.001": [
+      "Door_FR",
+      588
+    ],
+    "Grip.001": [
+      "Door_FR",
+      588
+    ],
+    "Grip base.001": [
+      "Door_FR",
+      1176
+    ],
+    "Bulldog hood": [
+      "Cleaner10",
+      3712
+    ],
+    "Front bulkhead": [
+      "Cleaner10",
+      704
+    ],
+    "Engine bay": [
+      "Cleaner10",
+      588
+    ],
+    "Hood reveal": [
+      "Cleaner10",
+      720
+    ],
+    "Cab shield": [
+      "Cleaner10",
+      588
+    ],
+    "Radiator": [
+      "Cleaner10",
+      588
+    ],
+    "Fins": [
+      "Cleaner10",
+      3888
+    ],
+    "Slats": [
+      "Cleaner10",
+      1764
+    ],
+    "Extruded edge": [
+      "Cleaner10",
+      324
+    ],
+    "Heavy bumper": [
+      "Cleaner10",
+      1452
+    ],
+    "Push frame": [
+      "Cleaner10",
+      588
+    ],
+    "Mount": [
+      "Cleaner10",
+      1176
+    ],
+    "Clevis": [
+      "Cleaner10",
+      144
+    ],
+    "Wheel well": [
+      "Cleaner10",
+      1120
+    ],
+    "Wheel arch": [
+      "Cleaner10",
+      1120
+    ],
+    "Wheel arch.001": [
+      "Cleaner10",
+      1120
+    ],
+    "Arch lip": [
+      "Cleaner10",
+      1704
+    ],
+    "Wing fairing": [
+      "Cleaner10",
+      1280
+    ],
+    "Wing deck": [
+      "Cleaner10",
+      1176
+    ],
+    "Cast edge": [
+      "Cleaner10",
+      1632
+    ],
+    "Side blade": [
+      "Cleaner10",
+      1176
+    ],
+    "Indicator": [
+      "Cleaner10",
+      1176
+    ],
+    "Slotted louvers": [
+      "Cleaner10",
+      192
+    ],
+    "Fender welt": [
+      "Cleaner10",
+      672
+    ],
+    "Inlet": [
+      "Cleaner10",
+      1224
+    ],
+    "Lamp gasket": [
+      "Cleaner10",
+      1176
+    ],
+    "Lamp basin": [
+      "Cleaner10",
+      1176
+    ],
+    "Projectors": [
+      "Cleaner10",
+      352
+    ],
+    "Projectors.001": [
+      "Cleaner10",
+      352
+    ],
+    "Projectors.002": [
+      "Cleaner10",
+      352
+    ],
+    "Projectors.003": [
+      "Cleaner10",
+      352
+    ],
+    "Lamp lens": [
+      "Cleaner10",
+      1176
+    ],
+    "Bumper marker": [
+      "Cleaner10",
+      1176
+    ],
+    "Side work light": [
+      "Cleaner10",
+      1176
+    ],
+    "Work light": [
+      "Cleaner10",
+      192
+    ],
+    "Work light.001": [
+      "Cleaner10",
+      192
+    ],
+    "Work bracket": [
+      "Cleaner10",
+      48
+    ],
+    "Caution": [
+      "Cleaner10",
+      2352
+    ],
+    "PV10_Tyre_FL": [
+      "Wheel_FL",
+      21204
+    ],
+    "PV10_RimHub_FL": [
+      "Wheel_FL",
+      12088
+    ],
+    "PV10_Caliper_FL": [
+      "Knuckle_FL",
+      1204
+    ],
+    "PV10_Tyre_RL": [
+      "Wheel_RL",
+      21204
+    ],
+    "PV10_RimHub_RL": [
+      "Wheel_RL",
+      12088
+    ],
+    "PV10_Caliper_RL": [
+      "Knuckle_RL",
+      1204
+    ],
+    "PV10_Tyre_FR": [
+      "Wheel_FR",
+      21204
+    ],
+    "PV10_RimHub_FR": [
+      "Wheel_FR",
+      12088
+    ],
+    "PV10_Caliper_FR": [
+      "Knuckle_FR",
+      1204
+    ],
+    "PV10_Tyre_RR": [
+      "Wheel_RR",
+      21204
+    ],
+    "PV10_RimHub_RR": [
+      "Wheel_RR",
+      12088
+    ],
+    "PV10_Caliper_RR": [
+      "Knuckle_RR",
+      1204
+    ],
+    "PV10_LadderFrame": [
+      "Cleaner10",
+      4508
+    ],
+    "PV10_PortalAxles_Suspension": [
+      "Cleaner10",
+      17552
+    ],
+    "PV10_Drivetrain": [
+      "Cleaner10",
+      2084
+    ],
+    "PV10_Flatbed_3450x2200": [
+      "Cleaner10",
+      8684
+    ],
+    "PV10_RearArches_SplashGuards": [
+      "Cleaner10",
+      5992
+    ],
+    "PV10_SerratedAccessSteps": [
+      "Cleaner10",
+      4944
+    ],
+    "PV10_SideProtection": [
+      "Cleaner10",
+      2872
+    ],
+    "PV10_AirReceivers_Fuel_Battery": [
+      "Cleaner10",
+      6128
+    ],
+    "PV10_RearBeam_Coupling": [
+      "Cleaner10",
+      3580
+    ],
+    "PV10_TailLights_PV10": [
+      "Cleaner10",
+      2756
+    ],
+    "PV10_Nose_650L": [
+      "PV10_Wash",
+      7304
+    ],
+    "PV10_Rear_Pair_800L": [
+      "PV10_Wash",
+      11392
+    ],
+    "PV10_Pump_Filter_Service": [
+      "PV10_Wash",
+      16728
+    ],
+    "PV10_Traverse_600_Rests": [
+      "PV10_Wash",
+      2828
+    ],
+    "PV10_Hydraulic_Mast": [
+      "PV10_Slide",
+      2216
+    ],
+    "PV10_Slew_Fork": [
+      "PV10_Slew",
+      1196
+    ],
+    "PV10_Lower_Box_Galleries": [
+      "PV10_Elevation",
+      5660
+    ],
+    "PV10_Elbow_Lower_Kingpin": [
+      "PV10_Leveller",
+      744
+    ],
+    "PV10_Elbow_High_Yoke": [
+      "PV10_Knuckle",
+      1056
+    ],
+    "PV10_Upper_Shell": [
+      "PV10_Upper_Pitch",
+      4484
+    ],
+    "PV10_Extension_750": [
+      "PV10_Telescope",
+      2284
+    ],
+    "PV10_Wrist_Rotator": [
+      "PV10_Wrist",
+      568
+    ],
+    "PV10_Wrist_Swivel_230": [
+      "PV10_Wrist_Yaw",
+      376
+    ],
+    "PV10_Quick_Locking_Jaws": [
+      "PV10_Tilt",
+      344
+    ],
+    "PV10_Lift_Cylinder": [
+      "PV10_Lift_Barrel",
+      460
+    ],
+    "PV10_Lift_Ram": [
+      "PV10_Lift_Piston",
+      212
+    ],
+    "PV10_Crowd_Cylinder": [
+      "PV10_Crowd_Barrel",
+      460
+    ],
+    "PV10_Crowd_Ram": [
+      "PV10_Crowd_Piston",
+      212
+    ],
+    "PV10_Spray_39_Head_Frame": [
+      "PV10_Coupler_Release",
+      11036
+    ],
+    "PV10_Blue_Spiral_3200": [
+      "PV10_Brush_Roll",
+      156036
+    ]
+  },
+  "materials": [
+    "Amber_Marker",
+    "Cab_Graphite",
+    "Fleet_Cyan",
+    "Glass_Laminated",
+    "Glass_Side",
+    "Graphite_Alloy",
+    "Intake_Shadow",
+    "Lens_Crystal",
+    "Light_Head_On",
+    "Light_Tail_On",
+    "Liner_Inside",
+    "PV10_Aluminium",
+    "PV10_Aqua",
+    "PV10_Brass",
+    "PV10_Cabin_Alloy",
+    "PV10_Cabin_Amber",
+    "PV10_Cabin_Blue",
+    "PV10_Cabin_Fabric",
+    "PV10_Cabin_Graphite",
+    "PV10_Cabin_Headliner",
+    "PV10_Cabin_Insert",
+    "PV10_Cabin_Ivory",
+    "PV10_Cabin_LCD",
+    "PV10_Cabin_Leather",
+    "PV10_Cabin_Piping",
+    "PV10_Cabin_Readout",
+    "PV10_Cabin_Red",
+    "PV10_Cabin_Rubber",
+    "PV10_Cabin_Shadow",
+    "PV10_Cabin_Slate",
+    "PV10_Cabin_Steel",
+    "PV10_Chassis_Aluminium",
+    "PV10_Chassis_Amber",
+    "PV10_Chassis_Bead",
+    "PV10_Chassis_Black",
+    "PV10_Chassis_Brass",
+    "PV10_Chassis_Caliper",
+    "PV10_Chassis_Clear",
+    "PV10_Chassis_Deck",
+    "PV10_Chassis_Enamel",
+    "PV10_Chassis_Frame",
+    "PV10_Chassis_Garnet",
+    "PV10_Chassis_Guard",
+    "PV10_Chassis_Hose",
+    "PV10_Chassis_Hub",
+    "PV10_Chassis_Iron",
+    "PV10_Chassis_Lug",
+    "PV10_Chassis_Mould",
+    "PV10_Chassis_Plate",
+    "PV10_Chassis_Reflector",
+    "PV10_Chassis_Rim",
+    "PV10_Chassis_Rotor",
+    "PV10_Chassis_Steel",
+    "PV10_Chassis_Wall",
+    "PV10_Chassis_Zinc",
+    "PV10_Graphite",
+    "PV10_HDPE_Ivory",
+    "PV10_LevelGlass",
+    "PV10_Nitrile",
+    "PV10_PileAzure",
+    "PV10_PileBlue",
+    "PV10_PileOcean",
+    "PV10_PileShadow",
+    "PV10_PileTips",
+    "PV10_RedHose",
+    "PV10_ReflexAmber",
+    "PV10_RodChrome",
+    "PV10_SatinSteel",
+    "PV10_Vermilion",
+    "Paint_PearlWhite",
+    "Piano_Graphite",
+    "Reflector_Chrome",
+    "Rubber_Seals",
+    "Silver_Mirror",
+    "Trim_Satin",
+    "Warning_LED"
+  ],
+  "lod": [
+    535681,
+    147998,
+    28593
+  ]
+}
