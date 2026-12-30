@@ -1,0 +1,80 @@
+'use strict';
+// Interpret a fresh gateway snapshot as a single bounded demonstration pulse.
+// The first sample after binding, a sequence reset or a disconnect is a baseline.
+function motionReader(){
+  let seq=null,latestAt=-Infinity;
+  return (data,now=Date.now())=>{
+    const ctrl=data?.control,m=ctrl?.motion;
+    const car=Array.isArray(data?.cars)&&data.cars.find(c=>c?.id==='V02');
+    const svc=Array.isArray(car?.services)&&car.services.find(s=>s?.id==='RepairCar');
+    const f=svc?.fields;
+    if(data?.source!=='cloud'||data.testDevice!==false||ctrl?.vehicle!=='V02'||
+      !Number.isSafeInteger(data.now)||Math.abs(now-data.now)>6000||
+      car?.status!=='fresh'||!f||svc.stale||!Number.isSafeInteger(svc.at)||data.now<svc.at||data.now-svc.at>6000||
+      !Number.isSafeInteger(m?.seq)||m.seq<0||!Number.isSafeInteger(m.at)){
+      seq=null;
+      return {status:'等待 V02 有效云端上报'};
+    }
+    // Ignore old snapshots, even if they arrive just after a sequence reset.
+    if(m.at<latestAt)return {status:'等待 V02 最新上报'};
+    const fresh=seq!==null&&m.seq>seq&&m.at>latestAt;
+    latestAt=m.at;
+    seq=m.seq;
+    if(f['急停标志']===1)return {status:'V02 急停 · 保持停车'};
+    if(!fresh||data.now<m.at||now<m.at||data.now-m.at>=500||now-m.at>=500||
+      !['前进','后退','左转','右转'].includes(m.direction)||
+      f['急停标志']!==0||f['行驶授权状态']!==1||f['运动标志']!==1||
+      ![m.left,m.right].every(Number.isFinite)||f['左轮PWM']!==m.left||f['右轮PWM']!==m.right)
+      return {status:'网关已连接 · 等待新指令'};
+    return {status:'网关已连接',direction:m.direction,seq};
+  };
+}
+function bindGateway(manual,runner){
+  const {ref,watch}=Vue;
+  const status=ref(''),last=ref(''),code=ref(''),locked=ref(false);
+  let token='',generation=0,timer,request;
+  function connect(){
+    const id=++generation,c=manual.value,read=motionReader();
+    clearTimeout(timer);
+    request?.abort();
+    locked.value=false;last.value='';code.value='';
+    if(!c){token='';return}
+    status.value='正在连接只读网关';
+    async function poll(){
+      let delay=180;
+      const controller=request=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),3500);
+      try{
+        const res=await fetch('/api/state',{headers:token?{Authorization:'Bearer '+token}:{},
+          signal:controller.signal,cache:'no-store',redirect:'error',credentials:'omit'});
+        if(id!==generation)return;
+        if([401,403].includes(res.status)){
+          locked.value=true;
+          status.value=token?'配对码无效，请重试':'网关需要配对';
+          token='';return;
+        }
+        if(!res.ok)throw Error();
+        const data=await res.json();
+        if(id!==generation||manual.value!==c)return;
+        const result=read(data);
+        status.value=result.status;
+        if(result.direction){
+          const moved=!document.hidden&&runner.command(c,result.direction);
+          last.value='#'+result.seq+' · '+result.direction+(moved?'':' · 已拦截');
+        }
+      }catch{
+        if(id!==generation)return;
+        read(null);
+        status.value='网关未连接 · 车辆保持停车';
+        delay=3000;
+      }finally{
+        clearTimeout(timeout);
+        if(id===generation&&!locked.value)timer=setTimeout(poll,delay);
+      }
+    }
+    poll();
+  }
+  watch(manual,connect,{immediate:true});
+  return Vue.reactive({status,last,code,locked,pair(){token=code.value.trim();connect()}});
+}
+if(typeof module!=='undefined')module.exports=motionReader;

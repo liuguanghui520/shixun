@@ -1,7 +1,12 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id)
-const site=window.CSP_SITE&&{...window.CSP_SITE,items:window.CSP_SITE.items.map(o=>o.kind==='car'?{...o}:o)}
+let site=window.CSP_SITE&&{...window.CSP_SITE,items:window.CSP_SITE.items.map(o=>o.kind==='car'?{...o}:o)}
+if(site&&new URLSearchParams(location.search).has('fleet')){
+ const units=Patrol.roster(site)
+ site.items=[...site.items.filter(o=>o.kind!=='car'),...units]
+ site.vehicleIds=Object.fromEntries(units.map(o=>[o.id,o.asset]))
+}
 $('scene').insertAdjacentHTML('beforeend','<div id="detailState" hidden></div><button id="armView" hidden>02 货斗特写</button>')
 const paths={menu:'M3 5h18M3 12h18M3 19h18',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',box:'M3 6.5L12 2l9 4.5v11L12 22l-9-4.5zM3 6.5l9 5 9-5M12 11.5V22',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15',close:'M6 6l12 12M6 18L18 6',go:'M5 12h14m-6-6 6 6-6 6',search:'M17.5 10.5a7 7 0 1 0-14 0a7 7 0 1 0 14 0M16 16l5 5',target:'M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0M12 1v5M12 18v5M1 12h5M18 12h5',cross:'M20 6V4H4v16h2M9 20h11V9M8 12h8M12 8v8',home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',plus:'M5 12h14M12 5v14',minus:'M5 12h14',stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',expand:'M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4',
  tower:'M6 21h12M8 21l2-13h4l2 13M8 4h8v4H8zM12 1v3',camera:'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0',
@@ -172,6 +177,7 @@ function planHit(x,y){
    if(X>=a&&X<=c&&Y>=b&&Y<=d2)return o.id
    if(d<dmin){dmin=d;found=o.id}
  }
+ if(found&&get(found)?.kind==='car')return found
  if(layers.mirror)for(let i=0;i<site.mirrors.length;i++){
    const [e,n]=site.mirrors[i],[px,py]=project(e,n)
    const d=Math.hypot(px-x,py-y)
@@ -189,7 +195,7 @@ const test=get('H00000'),edge=get('H25593')
 const sign=o=>({T01:'tower',I01:'bolt',G01:'car',Y01:'bolt'}[o.id]||o.kind)
 const items=arr=>arr.map(o=>'<button class="item" data-id="'+o.id+'">'+icon(sign(o))+o.name+'<small>'+o.id+'</small></button>').join('')
 const group=(name,n,arr)=>'<div class="group"><h3>'+name+'<b>'+n+'</b></h3>'+items(arr)+'</div>'
-$('tree').innerHTML=group('中央厂区',6,plants.slice(0,6))+group('车辆起点',3,cars)+group('定日镜场','25,594',[test,{...edge,name:'外圈镜位'}])+
+$('tree').innerHTML=group('中央厂区',6,plants.slice(0,6))+group('车辆',cars.length,cars)+group('定日镜场','25,594',[test,{...edge,name:'外圈镜位'}])+
  '<details class="group"><summary>升压站设备<b>6</b></summary>'+items(plants.slice(6))+'</details>'
 $('armView').onclick=()=>{if(!space||mode!=='space')return;jump('V02');space.armView();patch()}
 const info=$('info'),matches=$('matches'),query=$('query')
@@ -201,7 +207,7 @@ function select(o,move=false){
  document.querySelectorAll('#tree .item').forEach(el=>el.classList.toggle('active',el.dataset.id===o?.id))
  if(!o){info.replaceChildren();window.CSPBusiness?.selected(null);patch();return}
  layers[o.kind]=true;$('layer-'+o.kind).checked=true
- const extra=o.kind==='mirror'?pair('镜场位置',o.ring?'第 '+o.ring+' 排 · 扇区 '+o.sector:'南侧独立试验位'):
+ const extra=o.kind==='mirror'?pair('镜场位置',o.ring?'第 '+o.ring+' 排 · 扇区 '+(o.sector+1):'南侧独立试验位'):
   o.kind==='car'?pair('模型编号',site.vehicleIds[o.id])+pair('朝向角',o.deg+'°'):''
  info.innerHTML='<div class="row"><span class="badge">'+o.id+'</span><h2>'+o.name+'</h2><button class="plain" id="deselect" aria-label="取消选择">'+icon('close')+'</button></div>'+
   pair('东 E',o.x+' m')+pair('北 N',o.y+' m')+extra+
@@ -269,7 +275,7 @@ document.addEventListener('keydown',e=>{
 const pins=new Map()
 function drawPins(){
  const used=[],visible=new Set()
- const all=chosen?[chosen,...list,test]:[...list,test]
+ const all=window.CSPBusiness?.state.fleetMode?[]:chosen?[chosen,...list,test]:[...list,test]
  for(const o of all){
    if(o.tripHidden||o.tripCar||o.id===$('routeInk')?.dataset.target)continue
    const active=chosen?.id===o.id
@@ -391,11 +397,11 @@ function frameTrip(x,y,span,track=false){
  zone=''
  if(!layers.car){layers.car=true;$('layer-car').checked=true}
  if(!layers.road){layers.road=true;$('layer-road').checked=true}
- if(mode==='space')space?.look(x,y,track?1:0,Math.max(14,span*(track?1.2:1.6)*Math.max(1,height/width)),track?28:0,track?31:70)
+ if(mode==='space')space?.look(x,y,track?1:0,Math.max(14,span*(track?1.2:1.6)*Math.max(1,height/width)),track?28:0,track?61:70)
  else tile(x,y,span*1.38,span*1.38)
  patch()
 }
 window.CSPBusiness?.init({frameTrip,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
-  mode:()=>mode,space:()=>space,selected:()=>chosen,fit,ready:()=>viewReady})
+  mode:()=>mode,distanceTo:o=>mode==='space'?space.distanceTo(o):height/cam.k,space:()=>space,selected:()=>chosen,fit,ready:()=>viewReady})
 boot()
 })()

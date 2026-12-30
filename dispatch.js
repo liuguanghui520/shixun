@@ -1,10 +1,10 @@
 'use strict';
 // Local exercise only. No outbound requests or device commands.
 const Dispatch = (() => {
-  const names = { normal:'正常运行', heat:'设备过热', part:'零件损坏', angle:'角度偏差', other:'其他故障', repair:'维修中', done:'维修完成', help:'待人工处理' };
+  const names = { normal:'正常运行', dust:'镜面积灰', heat:'设备过热', part:'零件损坏', angle:'角度偏差', other:'其他故障', repair:'维修中', done:'维修完成', help:'待人工处理' };
   const stages = { idle:'工作站待命', travel:'前往维修点', repair:'现场维修', verify:'维修复检', back:'返回工作站' };
   const statuses = { pending:'待处理', active:'执行中', help:'待人工处理', done:'已完成', skipped:'已跳过' };
-  const colors = { normal:'#79a8be', heat:'#e94e45', part:'#f29924', angle:'#905ada', other:'#727e8e', repair:'#08b7ca', done:'#14ad85', help:'#c83675' };
+  const colors = { normal:'#79a8be', dust:'#ae6b31', heat:'#e94e45', part:'#f29924', angle:'#905ada', other:'#727e8e', repair:'#08b7ca', done:'#14ad85', help:'#c83675' };
   const idOf = index => 'H'+String(index).padStart(5,'0');
   const home = {x:0,y:-180,deg:-90};
   const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
@@ -22,38 +22,43 @@ const Dispatch = (() => {
   function approach(id,mirrors) {
     if(!id) return [{r:180,a:-Math.PI/2,spoke:-Math.PI/2}];
     if(id==='H00000')return [{r:170.6,a:Math.atan2(-166.65,9.6),spoke:-Math.PI/2}];
-    const [x,y]=mirrors[+id.slice(1)], a=Math.atan2(y,x), step=Math.PI/4;
-    const r=Math.hypot(x,y)+4.85;
+    const point=typeof id==='object';
+    const [x,y]=point?[id.x,id.y]:mirrors[+id.slice(1)], a=Math.atan2(y,x), step=Math.PI/4;
+    const r=Math.hypot(x,y)+(point?0:4.85);
     return [Math.floor(a/step),Math.ceil(a/step)].map(i=>({r,a,spoke:i*step}));
   }
-  function plan(from,to,mirrors,roads) {
+  function plan(from,to,mirrors,roads,estimateOnly=false) {
     const starts=approach(from,mirrors), ends=approach(to,mirrors);
-    let best=Infinity, path;
-    for(const s of starts) for(const t of ends) for(const ring of roads) {
-      const pts=[polar(s.r,s.a)];
-      function arc(r,a,b) {
-        const sweep=delta(b-a), steps=Math.ceil(Math.abs(sweep)*r/7);
-        for(let i=1;i<=steps;i++)pts.push(polar(r,a+sweep*i/steps));
-      }
-      if(Math.abs(s.r-t.r)<.01)arc(s.r,s.a,t.a);
-      else {
-        arc(s.r,s.a,s.spoke);
-        if(Math.abs(delta(s.spoke-t.spoke))>.001){
-          pts.push(polar(ring,s.spoke));
-          arc(ring,s.spoke,t.spoke);
-        }
-        pts.push(polar(t.r,t.spoke));
-        arc(t.r,t.spoke,t.a);
-      }
-      const length=pts.slice(1).reduce((sum,p,i)=>sum+distance(p,pts[i]),0);
-      if(length<best){best=length;path=pts}
+    // Score analytically; only tessellate the winning path.
+    let best=Infinity, choice;
+    for(const s of starts)for(const t of ends)for(const ring of roads){
+      const turn=Math.abs(delta(t.spoke-s.spoke));
+      const cost=Math.abs(s.r-t.r)<.01?s.r*Math.abs(delta(t.a-s.a)):
+        s.r*Math.abs(delta(s.a-s.spoke))+t.r*Math.abs(delta(t.a-t.spoke))+
+        (turn>.001?Math.abs(s.r-ring)+ring*turn+Math.abs(t.r-ring):Math.abs(s.r-t.r));
+      if(cost<best){best=cost;choice={s,t,ring,turn}}
     }
-    return {route:path,length:best};
+    if(estimateOnly)return best;
+    const {s,t,ring,turn}=choice,route=[polar(s.r,s.a)];
+    function arc(r,a,b){
+      const sweep=delta(b-a), steps=Math.ceil(Math.abs(sweep)*r/7);
+      for(let i=1;i<=steps;i++)route.push(polar(r,a+sweep*i/steps));
+    }
+    if(Math.abs(s.r-t.r)<.01)arc(s.r,s.a,t.a);
+    else{
+      arc(s.r,s.a,s.spoke);
+      if(turn>.001){
+        route.push(polar(ring,s.spoke));
+        arc(ring,s.spoke,t.spoke);
+      }
+      route.push(polar(t.r,t.spoke));
+      arc(t.r,t.spoke,t.a);
+    }
+    const length=route.slice(1).reduce((sum,p,i)=>sum+distance(p,route[i]),0);
+    return {route,length};
   }
-  function machine(s,site,changed=()=>{}) {
-    const rings=site.items.filter(i=>i.kind==='ring'&&i.id!=='R00').map(i=>i.r);
+  function orderBook(s,current,changed,dispatch) {
     const queue=()=>s.orders.filter(o=>o.status==='pending').sort(rank);
-    const current=()=>s.orders.find(o=>o.id===s.active);
     function log(message,o=current()){
       const event={message,at:Date.now(),id:o?.id};
       s.events=[event,...s.events.slice(0,249)];
@@ -67,6 +72,19 @@ const Dispatch = (() => {
       s.orders.push(o);log('生成工单 · '+device+' '+issue(o),o);
       return true;
     }
+    function action(o,op){
+      if(op==='pin'&&o.status==='pending'){o.pin=!o.pin;log(o.pin?'人工置顶':'取消置顶',o)}
+      if(op==='skip'&&['pending','help'].includes(o.status)){o.status='skipped';log('人工跳过，保留记录',o)}
+      if(op==='resolve'&&o.status==='help'){o.status='done';log('仿真人工维修确认完成',o)}
+      if(op==='retry'&&o.status==='help'){o.fail=false;o.status='pending';log('解除故障注入，重新排队',o)}
+      dispatch();
+    }
+    return {queue,log,add,action};
+  }
+  function machine(s,site,changed=()=>{}) {
+    const rings=site.items.filter(i=>i.kind==='ring'&&i.id!=='R00').map(i=>i.r);
+    const current=()=>s.orders.find(o=>o.id===s.active);
+    const {queue,log,add,action}=orderBook(s,current,changed,dispatch);
     function start(o){
       s.active=o?.id??null;
       if(o){o.status='active';o.pin=false}
@@ -77,13 +95,6 @@ const Dispatch = (() => {
       if(s.active || s.phase==='back')return;
       const next=s.working&&queue()[0];
       if(next || s.last)start(next);
-    }
-    function action(o,op){
-      if(op==='pin'&&o.status==='pending'){o.pin=!o.pin;log(o.pin?'人工置顶':'取消置顶',o)}
-      if(op==='skip'&&['pending','help'].includes(o.status)){o.status='skipped';log('人工跳过，保留记录',o)}
-      if(op==='resolve'&&o.status==='help'){o.status='done';log('仿真人工维修确认完成',o)}
-      if(op==='retry'&&o.status==='help'){o.fail=false;o.status='pending';log('解除故障注入，重新排队',o)}
-      dispatch();
     }
     function toggle(){
       s.working=!s.working;
@@ -134,15 +145,17 @@ const Dispatch = (() => {
   function progress(s,o){
     if(o.status==='done')return 1;
     if(o.status==='help')return 1;
-    if(o.id!==s.active)return 0;
+    if(s.units)s=s.units.find(c=>c.active===o.id);
+    if(!s||o.id!==s.active)return 0;
     return s.phase==='verify'?1:s.phase==='repair'?s.ratio:0;
   }
   function reading(s,o){
     const k=progress(s,o)*(o.fail&&o.status!=='done' ? .4 : 1);
     if(o.type==='heat')return (o.temperature+(o.target-o.temperature)*k).toFixed(1)+' ℃ → '+o.target+' ℃';
     if(o.type==='angle')return '偏差 '+(o.offset*(1-k)).toFixed(1)+'° → 0°';
+    if(o.type==='dust')return '清洗进度 '+Math.round(k*100)+'%';
     return o.type==='part'?'零件 '+o.part+' · '+Math.round(k*100)+'%':o.note;
   }
-  return {names,stages,statuses,colors,idOf,issue,initial,plan,rank,machine,progress,reading};
+  return {names,stages,statuses,colors,idOf,issue,initial,plan,rank,orderBook,machine,progress,reading};
 })();
 if(typeof module!=='undefined')module.exports=Dispatch;

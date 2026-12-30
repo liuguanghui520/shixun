@@ -24,3 +24,29 @@ body main{height:100vh;height:100dvh;width:100vw}#scene{width:100%;height:100%;f
 #routeInk circle{stroke:white;stroke-width:2;filter:drop-shadow(0 1px 3px #10354999)}
 #routeInk g circle{pointer-events:auto;cursor:pointer}
 #routeInk .beacon{fill:#04747c;stroke-width:3}
+.vehicle-pin{
+  position:absolute;pointer-events:auto;transform:translate(-50%,-50%);
+  width:18px;height:18px;padding:0;border:none;background:none;overflow:visible;
+  --accent:#0066cc;color:#1d1d1f;font-variant-numeric:tabular-nums
+}
+.vehicle-pin:hover{background:transparent}
+.vehicle-pin[hidden]{display:none}
+.vehicle-pin span{
+  position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+  margin:9px;line-height:1.86;padding:0 .65em;border-radius:1em;font-weight:600;
+  background:rgb(250 250 252 / 56%);backdrop-filter:blur(10px) saturate(120%)
+}
+.vehicle-pin::before,.vehicle-pin::after{content:'';position:absolute;left:50%;top:50%;background:var(--accent)}
+.vehicle-pin::before{width:var(--line);height:1px;transform-origin:left;transform:rotate(var(--angle))}
+.vehicle-pin::after{
+  width:8px;height:8px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%)
+}
+.vehicle-pin:is(.active,.manual,.fault,:hover,:focus-visible){z-index:1}
+.vehicle-pin:is(.active,.manual,.fault,:hover,:focus-visible) span{color:var(--accent);background:rgb(250 250 252 / 70%)}
+.vehicle-pin.moving::after{
+  width:14px;height:14px;border:0;transform:translate(-50%,-50%) rotate(var(--bearing));
+  clip-path:polygon(0 0,100% 50%,0 100%,24% 50%)
+}
+.vehicle-pin.compact::before,.vehicle-pin.compact:not(:hover,:focus-visible) span{display:none}
+.vehicle-pin.compact span{left:0!important;top:-20px!important;font-size:11px!important}
+.vehicle-pin.near::after{width:5px;height:5px}

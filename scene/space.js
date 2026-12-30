@@ -221,8 +221,10 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   pixel.putImageData(soft,0,0)
   const footprint=new T.MeshBasicMaterial({map:new T.CanvasTexture(contact),transparent:true,depthWrite:false})
   const gltf=new T.GLTFLoader()
+  const templates=new Map()
   await Promise.all(site.items.filter(o=>o.kind==='car').map(async o=>{
-    const model=(await gltf.parseAsync(await data(o.asset),'')).scene
+    if(!templates.has(o.asset))templates.set(o.asset,data(o.asset).then(buf=>gltf.parseAsync(buf,'')))
+    const model=(await templates.get(o.asset)).scene.clone()
     model.rotation.y=-o.deg*DEG
     model.position.set(o.x,0,-o.y)
     const b=new T.Box3().setFromObject(model,true)
@@ -234,10 +236,11 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }))
   // Each optional L0 package is loaded directly from this folder on first use.
   const waiting=new Map(),pending=new Map(),highCars=new Map(),errors=new Set(),highPanels=[]
-  let armTracks=[]
+  const arms=new Map()
+  let samples
   function bindArm(model){
-    const samples=new Float32Array(Uint8Array.from(atob(window.ARM_TRACKS),c=>c.charCodeAt(0)).buffer)
-    armTracks=Array.from({length:6},(_,i)=>{
+    samples??=new Float32Array(Uint8Array.from(atob(window.ARM_TRACKS),c=>c.charCodeAt(0)).buffer)
+    const armTracks=Array.from({length:6},(_,i)=>{
       const joint=model.getObjectByName(T.PropertyBinding.sanitizeNodeName('Arm | J'+(i+1)))
       return {joint,rest:joint.quaternion.clone(),offset:i*577*4}
     })
@@ -250,7 +253,6 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
       }
     }
   }
-  let animateArm
   window.CSP_DETAIL=(key,encoded)=>{waiting.get(key)?.(encoded)}
   function payload(key){
     return new Promise((resolve,reject)=>{
@@ -281,11 +283,14 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
            if(obj.name.startsWith('Arm')&&obj.name.includes('Base'))arm=true
            if(obj.isMesh)faces+=(obj.geometry.index?.count||obj.geometry.attributes.position.count)/3
         })
-        if(o.id==='V02'&&(!arm||box.max.x-box.min.x>5.5||box.max.z-box.min.z>2.5))throw Error('Unexpected repair geometry')
+        if(key==='Pickup02'&&(!arm||box.max.x-box.min.x>5.5||box.max.z-box.min.z>2.5))throw Error('Unexpected repair geometry')
         model.rotation.y=-o.deg*DEG
         model.userData.faces=faces;model.visible=false
-        if(o.id==='V02')animateArm=bindArm(model)
-        highCars.set(o.id,model);scene.add(model)
+        for(const car of cars.filter(c=>c.o.asset===key)){
+          const instance=model.clone()
+          if(key==='Pickup02')arms.set(car.o.id,bindArm(instance))
+          highCars.set(car.o.id,instance);scene.add(instance)
+        }
       }else geometry[key]=await unpack(key,raw)
       change()
     })().catch(e=>{errors.add(key);console.warn(key,e.message);change()})
@@ -321,8 +326,8 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
       }
     }
   }
-  function armView(){
-    const o=cars.find(x=>x.o.id==='V02').o
+  function armView(id='V02'){
+    const o=cars.find(x=>x.o.id===id).o
     const a=(o.deg+90)*DEG
     look(o.x+1.65*Math.cos(a),o.y+1.65*Math.sin(a),1.32,Math.max(4,3/camera.aspect),116-a/DEG,40)
   }
@@ -426,8 +431,8 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     if(o.kind==='mirror'){
       const n=normal[+o.id.slice(1)],az=Math.atan2(n.x,n.z)/DEG
       look(o.x,o.y,3,16*a,az-14,32)
-    }else if(o.id==='V02')look(o.x,o.y,1,10.5*a,50,38)
-    else if(o.kind==='car')look(o.x,o.y,o.id==='V07'?.55:1.75,(o.id==='V07'?4:16)*a,-48,18)
+    }else if(o.asset==='Pickup02')look(o.x,o.y,1,10.5*a,50,38)
+    else if(o.kind==='car')look(o.x,o.y,o.asset==='Observer07'?.55:1.75,(o.asset==='Observer07'?4:16)*a,-48,18)
     else if(o.id==='T01')look(0,0,118,415,32,17)
     else if(o.kind==='facility'){
       const [x,y,u,v]=site.shapes[o.asset].bbox
@@ -441,7 +446,10 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     const tracking=window.CSPBusiness?.state
     if(tracking){
       tilt(tracking.angles)
-      animateArm?.(tracking.arm)
+      for(const [id,animate] of arms){
+        const unit=tracking.units?.find(c=>c.id===id)
+        animate(unit?.phase==='repair'||unit?.phase==='fix'?unit.ratio:0)
+      }
       sun.intensity=0.75+tracking.light/680*1.35
       lights.intensity=1.25+tracking.light/680*.53
     }
@@ -469,7 +477,7 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     mark.visible=!!selected&&layers[selected.kind]
     if(mark.visible){
       const o=selected
-      const r=o.kind==='mirror'?4.6:o.kind==='car'?({V02:3.3,V10:4.4,V07:.95}[o.id]):Math.max(6,site.shapes[o.asset].bbox[2]*1.26)
+      const r=o.kind==='mirror'?4.6:o.kind==='car'?({V02:3.3,V10:4.4,V07:.95}[o.model||o.id]):Math.max(6,site.shapes[o.asset].bbox[2]*1.26)
       mark.scale.setScalar(r);mark.position.set(o.x,.06,-o.y)
     }
     camera.near=Math.max(.07,Math.min(120,orbit.getDistance()*.031))
@@ -494,6 +502,13 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure('三维图形上下文丢失')})
   resize()
   return {resize,look,preset,draw,project,locate,pick,zoom,north,focus,armView,gpu,fly,snapshot,
+    distanceTo(o){return Math.hypot(camera.position.x-o.x,camera.position.z+o.y,camera.position.y)},
+    panMode(enabled){
+      orbit.mouseButtons.LEFT=enabled?T.MOUSE.PAN:T.MOUSE.ROTATE
+      orbit.mouseButtons.RIGHT=enabled?T.MOUSE.ROTATE:T.MOUSE.PAN
+      orbit.touches.ONE=enabled?T.TOUCH.PAN:T.TOUCH.ROTATE
+      canvas.style.cursor=enabled?'move':'grab'
+    },
     follow(x,y){
       if(flight){flight.end.target.x=x;flight.end.target.z=-y;return}
       const shift=new V(x-orbit.target.x,0,-y-orbit.target.z)

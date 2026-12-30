@@ -326,3 +326,57 @@ dt{max-width:65%}
 @media(prefers-reduced-motion:reduce){
   button,a,.glider,.slider,.panel-open .drawer{transition:none;animation:none}
 }
+
+.vehicle-detail .statline{grid-template-columns:1.15fr 1.05fr .85fr;padding-block:6px;border-block:1px solid var(--line)}
+.vehicle-detail small,.roster small,.vehicle-detail .coords{font-size:12px;color:var(--muted)}
+.vehicle-detail .statline strong{font-size:16px;white-space:nowrap}
+.mapping{color:var(--blue-ink)}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.roster button{align-items:start;flex-direction:column;padding:8px 12px;gap:2px}
+.roster small.red{color:var(--red)}
+.roster small.gold{color:#874100}
+.vehicle-detail .actions input{min-width:100px}
+@media(max-width:480px){
+  .vehicle-detail .statline strong{font-size:13px}
+  .vehicle-detail h2{font-size:15px}
+  .roster button{font-size:13px;padding-inline:8px}
+  .vehicle-detail .actions button{padding-inline:8px}
+}
+@media(max-width:380px){
+  .vehicle-detail .statline{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:760px){
+  .panel-open:has(.vehicle-detail) .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(54dvh,var(--deck));--unit:48px}
+  .panel-open:has(.vehicle-detail) .rail{max-height:100%}
+  iframe:has(~main.panel-open .vehicle-detail){
+    top:var(--bar);
+    height:calc(100dvh - var(--bar) - min(54dvh,100dvh - var(--bar) - 68px - 3 * var(--gap)) - 56px - 2 * var(--gap))
+  }
+}
+
+.dock .pan-toggle[aria-pressed=true]{color:white;background:var(--blue)}
+.dock .pan-toggle .glyph{width:16px}
+.fleet-open :is(.summary,.task){display:none}
+.fleet-open .body{gap:12px}
+.fleet-open .fleet-list{min-height:0;flex:1;overflow:auto;scrollbar-width:thin}
+.fleet-list button{width:100%;justify-content:start;padding:10px 6px;gap:10px;text-align:left}
+.fleet-list button+button{margin-top:4px}
+.fleet-list span{display:grid;gap:2px}
+.fleet-list span:last-child{text-align:right;margin-left:auto}
+.fleet-list small{color:var(--muted);font-size:12px}
+.fleet-open .body i{width:8px;height:8px;border-radius:50%;background:#0066cc;flex:none}
+.fleet-open .body i.work{background:#007d64}
+.fleet-open .body i.fault{background:#bf3528}
+.fleet-open .body i.idle{background:#606976}
+.fleet-open .body i.yield{background:#aa5c00}
+.fleet-open .body i.manual{background:#7446b3}
+@media(min-width:901px){
+  iframe:has(~.fleet-open){width:calc(100vw - clamp(368px,27vw,440px) - 80px - 2 * var(--gap))}
+}
+@media(max-width:900px){
+  .fleet-open .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(50dvh,var(--deck))}
+  .fleet-open .rail{max-height:100%}
+  iframe:has(~.fleet-open){height:calc(50dvh - var(--bar) - 56px - 2 * var(--gap));top:var(--bar)}
+  .fleet-open .fleet-list{flex:none;overflow:visible}
+}

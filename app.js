@@ -126,7 +126,7 @@ createApp({
     const options = new URLSearchParams(location.search);
     const live = options.get('live') === '1';
     const engine=options.get('engine')==='tuanjie';
-    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1';
+    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1'+(live?'':'&fleet=1');
     const scene=ref(null);
     function focusScene(id) {
       if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
