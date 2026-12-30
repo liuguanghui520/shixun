@@ -1,0 +1,174 @@
+/* A paired column keeps both original shot banks in their existing rows. */
+#station-repair,#station-guide {
+  grid-column:2; padding-inline:10px; gap:7px; height:34px;
+  border:0; border-radius:8px; white-space:nowrap; font-weight:600;
+}
+#station-repair { grid-row:1; color:var(--blue); background:var(--soft); border:1px solid var(--line) }
+#station-repair:hover:enabled { background:var(--tint) }
+#station-repair[aria-pressed=true],#station-repair[aria-pressed=true]:hover {
+  background:#0a645e; color:#fff; border-color:transparent
+}
+#station-repair[aria-pressed=true] svg { color:#ffcf84 }
+#station-guide { grid-row:2; flex-direction:row; font-weight:500 }
+@container station (max-width:900px){
+  #station-guide,#station-repair { font-size:12px; padding-inline:5px; gap:4px }
+  #station-guide .switch { transform:scale(.8); margin-inline:-2px }
+}
+@container station (max-width:670px){
+  #station-guide,#station-repair { padding-inline:3px; font-size:11px }
+  #station-guide .switch { margin-inline:-4px }
+}
+@container station (max-width:535px){
+  #station-repair,#station-guide { height:100%; flex-direction:column; gap:5px; padding:3px 4px }
+  #station-repair svg { width:18px; height:18px }
+}
+@media(min-width:2200px){
+  #station-repair,#station-guide { font-size:16px; height:43px }
+}
+
+/* Always outside the measured render surface; capture mode removes this strip. */
+#repair-panel,.repair-wait {
+  flex:none; background:#0b3138; color:#effbf9; border-top:1px solid #416266;
+  font-size:13px; font-variant-numeric:tabular-nums;
+}
+.repair-wait { display:flex; align-items:center; gap:10px; padding:8px 16px }
+.repair-wait button { background:#ffffff13; margin-left:auto; padding:8px 12px }
+.repair-wait button:hover { color:#ffcf84 }
+#repair-panel { container:repair / inline-size }
+.repair-layout {
+  display:grid; align-items:center; padding:10px 14px 12px; gap:14px;
+  grid-template-columns:auto auto minmax(0,1fr) auto auto;
+  grid-template-areas:"target transport sequence cameras close"
+}
+#repair-panel button { color:#c7dfdf; min-width:32px; min-height:34px; border-radius:8px }
+#repair-panel button:enabled:hover { background:#ffffff1c; color:white }
+#repair-panel :is(button,input):focus-visible { outline:2px solid #ffd792; outline-offset:2px }
+#repair-panel button svg { width:17px; height:17px }
+.repair-target { grid-area:target; border-right:1px solid #ffffff23; padding-right:14px; white-space:nowrap }
+.repair-target strong,.repair-signal,#repair-status,.repair-transport,.repair-scrub,.repair-cameras {
+  display:flex; align-items:center
+}
+.repair-target strong { font:600 13px ui-monospace,Consolas,monospace; letter-spacing:.035em; gap:6px }
+.repair-target strong span { font:500 12px system-ui,sans-serif; letter-spacing:0 }
+.repair-target strong svg { width:15px; height:15px; color:#9fd5d3 }
+.repair-signal { gap:12px; margin-top:6px; color:#afcdce; font-size:12px }
+.repair-signal b { display:inline-block; color:white; min-width:48px; font-weight:600 }
+#repair-status { gap:6px }
+#repair-status i { display:block; width:7px; height:7px; border-radius:50%; background:#aac4c3 }
+#repair-panel[data-engaged=true] #repair-status { color:#ffd48e }
+#repair-panel[data-engaged=true] #repair-status i { background:#ffd48e }
+#repair-panel[data-reset=true] #repair-status { color:#74f1b8 }
+#repair-panel[data-reset=true] #repair-status i { background:#69f2ad; box-shadow:0 0 0 4px #58ffb219,0 0 9px #53fdae63 }
+.repair-transport { grid-area:transport; gap:5px }
+#repair-panel #repair-play { width:36px; height:36px; border-radius:50%; color:#132f33; background:#ffcc7b }
+#repair-panel #repair-play:hover:enabled { background:#ffdfa7 }
+#repair-play svg { fill:currentColor }
+.repair-sequence { grid-area:sequence; min-width:0 }
+.repair-scrub { gap:12px }
+#repair-clock { min-width:85px; color:#fff; text-align:right; white-space:nowrap; font:600 13px ui-monospace,Consolas,monospace }
+#repair-clock small { color:#b5cdcf; font-size:12px; font-weight:400 }
+#repair-time {
+  width:100%; flex:1; min-width:0; margin:0; height:26px; touch-action:pan-y; appearance:none;
+  background:linear-gradient(90deg,#61d8c3 var(--elapsed),#49676b var(--elapsed)) center/100% 4px no-repeat;
+  accent-color:#73dfc7
+}
+#repair-time::-webkit-slider-thumb {
+  appearance:none; background:#edfffa; border:2px solid #63debf; border-radius:50%; width:14px; height:14px
+}
+#repair-time::-moz-range-thumb { background:#edfffa; border:2px solid #63debf; border-radius:50%; width:11px; height:11px }
+#repair-stages {
+  display:flex; list-style:none; justify-content:space-between; gap:3px;
+  font-size:12px; padding:0; margin:2px 0 0; color:#a0bec0; line-height:1.4
+}
+#repair-stages li { white-space:nowrap }
+#repair-stages .done { color:#70d9c9 }
+#repair-stages [aria-current] {
+  font-weight:700; color:#ffd28d; text-decoration:underline 2px; text-underline-offset:3px
+}
+.repair-cameras { grid-area:cameras; padding:3px; gap:2px; background:#061d249c; border-radius:10px }
+.repair-cameras button { padding:0 9px; flex:1; white-space:nowrap; font-size:13px }
+#repair-panel .repair-cameras button[aria-pressed=true] { background:#24545b; color:white; font-weight:600 }
+#repair-exit { grid-area:close }
+@container repair (max-width:885px) {
+  .repair-layout { gap:8px; padding-inline:10px }
+  .repair-target { padding-right:6px }
+  .repair-signal { gap:8px }
+  .repair-cameras button { padding-inline:5px; font-size:12px }
+  #repair-stages { font-size:11px }
+}
+@container repair (max-width:745px) {
+  .repair-layout {
+    grid-template-areas:"target cameras close" "transport sequence sequence";
+    grid-template-columns:auto minmax(0,1fr) auto; gap:5px 10px; padding:8px 12px
+  }
+  .repair-target { border:0; padding:0 }
+  .repair-signal { margin-top:4px }
+  .repair-cameras { max-width:275px; justify-self:end; width:100% }
+  .repair-transport { justify-self:start }
+  .repair-sequence { grid-column:1/-1; margin-left:84px }
+  #repair-stages { margin-top:0 }
+}
+@container repair (max-width:428px) {
+  .repair-layout {
+    grid-template-areas:"target target close" "transport cameras cameras" "sequence sequence sequence";
+    grid-template-columns:auto minmax(0,1fr) auto; padding:7px 9px 10px; gap:4px 8px
+  }
+  .repair-target { display:flex; align-items:center; gap:8px; justify-content:space-between }
+  .repair-target strong { font-size:12px; gap:4px }
+  .repair-target strong svg { display:none }
+  .repair-target strong span,.repair-signal { font-size:11px }
+  .repair-signal { gap:7px; margin:0 }
+  .repair-signal b { min-width:37px }
+  .repair-sequence { margin:0 }
+  #repair-time { height:30px }
+  #repair-stages { font-size:11px }
+}
+@container repair (max-width:323px) {
+  .repair-target strong span { display:none }
+  .repair-cameras button { padding-inline:2px }
+}
+@media(max-width:900px){
+  /* The inspection tray and the repair strip may be open together. */
+  .shell:not(.expanded):not(.presenting) .stage[data-scene=field][data-station-view=repair],
+  .tuning.expanded:not(.presenting) .stage[data-scene=field][data-station-view=repair] {
+    height:auto; --repair-screen:clamp(310px,86vw,510px)
+  }
+}
+.shell:not(.presenting) .stage[data-station-view=repair] .stage-screen {
+  min-height:var(--repair-screen,220px)
+}
+.expanded:not(.presenting) .stage[data-station-view=repair] { overflow-y:auto }
+@media(max-height:540px) and (orientation:landscape) {
+  .expanded:not(.presenting) .stage[data-station-view=repair] { --repair-screen:212px }
+  .expanded:not(.presenting) #station-repair,.expanded:not(.presenting) #station-guide { height:28px; flex-direction:row }
+}
+
+/* Keep the toolbar, the real orbit pointer path and the transport active.
+   Only cover the rendering surface. No independent animation clock. */
+#repair-prep {
+  position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;
+  place-items:center;container:repair-prep / size;
+  color:#eff8f8;background:radial-gradient(ellipse at 50% 28%,#203e46,#0e232e 49%,#08151e);
+}
+.repair-prep-body {
+  display:grid;justify-items:center;gap:16px;
+  font-size:clamp(18px,2vw,28px);letter-spacing:.07em;text-align:center
+}
+#repair-prep .repair-prep-body>svg { color:#ffd294;width:36px;height:36px;stroke-width:1.4 }
+.repair-prep-body>div { display:flex;align-items:center;gap:10px }
+#repair-prep button {
+  pointer-events:auto;min-height:42px;padding:0 22px;border-radius:10px;font-size:14px;
+  letter-spacing:normal;font-weight:600;background:#ffd294;color:#342008
+}
+#repair-prep #repair-prep-exit { color:#dff3f5;background:#ffffff16 }
+#repair-prep button:hover { background:#ffe4b2 }
+#repair-prep button:focus-visible { outline:2px solid #bedde0;outline-offset:3px }
+@container repair-prep (max-height:300px) {
+  #repair-prep .repair-prep-body>svg { display:none }
+  .repair-prep-body { gap:8px;font-size:16px }
+  #repair-prep button { min-height:36px;font-size:13px;padding-inline:14px }
+}
+@container repair-prep (max-height:200px) {
+  .repair-prep-body { display:flex;align-items:center;gap:12px;font-size:14px }
+  #repair-prep button { padding-inline:10px;font-size:12px }
+}

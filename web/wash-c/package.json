@@ -1,0 +1,11 @@
+{
+  "name": "car-tower-wash-c",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../node_modules/vite/bin/vite.js --configLoader runner",
+    "build": "node ../node_modules/vite/bin/vite.js build --configLoader runner",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  }
+}
