@@ -1,8 +1,12 @@
-// Static scene only. The authoritative coordinate system is East / North in metres.
+// The authoritative coordinate system is East / North in metres.
 window.createStationSpace = async function(canvas, site, change, failure, frames) {
   const T=window.THREE, V=T.Vector3, mat=T.Matrix4, DEG=Math.PI/180
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(43,1,0.12,13500)
-  const render=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+  const render=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true})
+  const gl=render.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info')
+  const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
+  if(/SwiftShader|llvmpipe|Microsoft Basic Render/i.test(gpu))throw Error('未检测到硬件加速')
+  canvas.dataset.gpu=gpu
   render.setPixelRatio(Math.min(1.65,devicePixelRatio || 1))
   const orbit=new T.OrbitControls(camera,canvas)
   orbit.minPolarAngle=.04; orbit.maxPolarAngle=Math.PI*.492
@@ -162,11 +166,30 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   for(const a of arrays){a.frustumCulled=false;scene.add(a);a.userData.ids=[]}
   // Only update distance-dependent instance batches on a changed view.
   let oldEye=new V(1e6,1e6,1e6),oldSelected='',highId=-1
+  const tilted=new Map()
+  function tilt(angles){
+    for(const idx of new Set([...tilted.keys(),...angles.keys()])){
+      const value=angles.get(idx)||0
+      if(value===(tilted.get(idx)||0))continue
+      const p=positions[idx],m=matrices[idx]
+      nrm.copy(normal[idx]);ax.set(nrm.z,0,-nrm.x).normalize()
+      nrm.applyAxisAngle(ax,value*DEG);axis.crossVectors(ax,nrm)
+      m.makeBasis(ax,nrm,axis).setPosition(p.x-3.5*nrm.x,p.y-3.5*nrm.y,p.z-3.5*nrm.z)
+        if(idx===highId){
+          highPanels[1].matrix.copy(m)
+          highPanels[1].matrixWorldNeedsUpdate=true
+        }
+      shadows.setMatrixAt(idx,new mat().multiplyMatrices(castShade,m))
+      shadows.instanceMatrix.needsUpdate=true
+      if(value)tilted.set(idx,value);else tilted.delete(idx)
+      oldEye.setScalar(1e6)
+    }
+  }
   function field(selected){
     if(camera.position.distanceToSquared(oldEye)<.12 && oldSelected===selected)return
     oldSelected=selected;oldEye.copy(camera.position)
     const screen=camera.position.clone().normalize()
-    
+
     let far=0,mid=0,close=0
     for(let i=0;i<zcount;i++){
       if(i===highId)continue
@@ -211,6 +234,23 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }))
   // Each optional L0 package is loaded directly from this folder on first use.
   const waiting=new Map(),pending=new Map(),highCars=new Map(),errors=new Set(),highPanels=[]
+  let armTracks=[]
+  function bindArm(model){
+    const samples=new Float32Array(Uint8Array.from(atob(window.ARM_TRACKS),c=>c.charCodeAt(0)).buffer)
+    armTracks=Array.from({length:6},(_,i)=>{
+      const joint=model.getObjectByName(T.PropertyBinding.sanitizeNodeName('Arm | J'+(i+1)))
+      return {joint,rest:joint.quaternion.clone(),offset:i*577*4}
+    })
+    const next=new T.Quaternion()
+    return progress=>{
+      const frame=(5+progress*19)*24,index=Math.min(575,Math.floor(frame))
+      for(const {joint,rest,offset} of armTracks){
+        if(progress<=0||progress>=1)joint.quaternion.copy(rest)
+        else joint.quaternion.fromArray(samples,offset+index*4).slerp(next.fromArray(samples,offset+index*4+4),frame-index)
+      }
+    }
+  }
+  let animateArm
   window.CSP_DETAIL=(key,encoded)=>{waiting.get(key)?.(encoded)}
   function payload(key){
     return new Promise((resolve,reject)=>{
@@ -244,6 +284,7 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
         if(o.id==='V02'&&(!arm||box.max.x-box.min.x>5.5||box.max.z-box.min.z>2.5))throw Error('Unexpected repair geometry')
         model.rotation.y=-o.deg*DEG
         model.userData.faces=faces;model.visible=false
+        if(o.id==='V02')animateArm=bindArm(model)
         highCars.set(o.id,model);scene.add(model)
       }else geometry[key]=await unpack(key,raw)
       change()
@@ -282,7 +323,8 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }
   function armView(){
     const o=cars.find(x=>x.o.id==='V02').o
-    look(o.x+1.73,o.y+.109,1.03,Math.max(3.05,2.25/camera.aspect),116,56)
+    const a=(o.deg+90)*DEG
+    look(o.x+1.65*Math.cos(a),o.y+1.65*Math.sin(a),1.32,Math.max(4,3/camera.aspect),116-a/DEG,40)
   }
   // Selection ring in physical space, with an overlaid clickable pin in screen space.
   const mark=new T.Mesh(new T.RingGeometry(.973,1,96),new T.MeshBasicMaterial({color:0xffb42b,transparent:true,opacity:.96,side:T.DoubleSide,depthTest:true,depthWrite:false}))
@@ -341,8 +383,35 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     camera.position.set(x+r*Math.cos(e)*Math.sin(a),y+r*Math.sin(e),-n+r*Math.cos(e)*Math.cos(a))
     orbit.update();change()
   }
+  let flight=null
+  function snapshot(){
+    const v=camera.position.clone().sub(orbit.target)
+    return {target:orbit.target.clone(),radius:v.length(),az:Math.atan2(v.x,v.z),el:Math.asin(v.y/v.length())}
+  }
+  function fly(start){
+    flight=null
+    if(!start||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const end=snapshot(),turn=end.az-start.az
+    flight={start,end,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),time:performance.now()}
+    advance()
+  }
+  function advance(){
+    if(!flight)return
+    const {start,end,turn,time}=flight
+    const t=Math.min(1,(performance.now()-time)/720),k=t*t*(3-2*t)
+    const a=start.az+k*turn,e=start.el+k*(end.el-start.el)
+    const r=start.radius+(end.radius-start.radius)*k
+    orbit.target.lerpVectors(start.target,end.target,k)
+    camera.position.set(r*Math.cos(e)*Math.sin(a),r*Math.sin(e),r*Math.cos(e)*Math.cos(a)).add(orbit.target)
+    orbit.update()
+    if(t===1)flight=null
+    else change()
+  }
+  orbit.addEventListener('start',()=>flight=null)
   function preset(name){
     switch(name){
+      case 'panorama':look(0,0,84,Math.max(553,598/camera.aspect),28,34);break
+      case 'top':look(0,0,0,Math.max(2900,3090/camera.aspect),0,89);break
       case 'center':look(0,5,95,Math.max(510,363/camera.aspect),26,35);break
       case 'south':look(0,-175,1.5,275,0,64);break
       case 'fleet':look(1,-180,1.5,Math.max(27,32/camera.aspect),-21,24);break
@@ -367,7 +436,15 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }
   function draw(selected,layers){
     if(!enabled)return
+    advance()
     layer=layers;plantShade.visible=layers.facility;detail(selected,layers)
+    const tracking=window.CSPBusiness?.state
+    if(tracking){
+      tilt(tracking.angles)
+      animateArm?.(tracking.arm)
+      sun.intensity=0.75+tracking.light/680*1.35
+      lights.intensity=1.25+tracking.light/680*.53
+    }
     const eye=camera.position
     for(const {mesh,o} of facilities){
       mesh.visible=layers.facility
@@ -416,7 +493,12 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   })
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure('三维图形上下文丢失')})
   resize()
-  return {resize,look,preset,draw,project,locate,pick,zoom,north,focus,armView,
+  return {resize,look,preset,draw,project,locate,pick,zoom,north,focus,armView,gpu,fly,snapshot,
+    follow(x,y){
+      if(flight){flight.end.target.x=x;flight.end.target.z=-y;return}
+      const shift=new V(x-orbit.target.x,0,-y-orbit.target.z)
+      camera.position.add(shift);orbit.target.add(shift);orbit.update();change()
+    },
     setActive(value){enabled=orbit.enabled=value},
     center:()=>[orbit.target.x,-orbit.target.z,orbit.getDistance()*.8]}
 }

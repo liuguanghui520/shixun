@@ -44,10 +44,10 @@ const fields = car => car.services.flatMap(s => Object.entries(s.fields).map(([k
     display, value, stale:s.stale, number:!status && numericValue(value)};
 }));
 function prepareCars(data,preview){
-  return data.cars.filter(c=>Object.hasOwn(fleet,c.id)).map(c=>{
-    const services=c.services.filter(s=>Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields)
+  return data.cars.filter(c=>c&&Object.hasOwn(fleet,c.id)).map(c=>{
+    const services=(Array.isArray(c.services)?c.services:[]).filter(s=>s&&typeof s.id==='string'&&Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields&&typeof s.fields==='object'&&!Array.isArray(s.fields))
       .map(s=>({...s,stale:s.stale || data.now-s.at>6000}));
-    const car={...c,services,preview};
+    const car={...c,services,preview,status:Object.hasOwn(labels,c.status)?c.status:'waiting'};
     if(car.id!=='V02' || preview || car.status!=='fresh') return car;
     const repair=services.find(s=>s.id==='RepairCar');
     if(!repair) return car;
@@ -125,11 +125,14 @@ createApp({
   setup() {
     const options = new URLSearchParams(location.search);
     const live = options.get('live') === '1';
-    const sceneUrl = options.get('engine') === 'tuanjie' ? './tuanjie/index.html' : './scene/index.html?lite=1';
-    const scene=ref(null),expanded=ref(false);
-    function focusScene(id) { scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin) }
+    const engine=options.get('engine')==='tuanjie';
+    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1';
+    const scene=ref(null);
+    function focusScene(id) {
+      if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
+      else screen.camera('object',id);
+    }
     function onSceneLoad() { if(chosen.value) focusScene(chosen.value) }
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')expanded.value=false});
     const testDevice=ref(false),source=ref(''),ready=ref(false),state=ref([]),error=ref(''),needCode=ref(false),code=ref(''),paired=ref(false),busy=ref(false);
     const tick=ref(Date.now()),query=ref(''),chosen=ref(''),choice=ref(''),history=ref(new Map());
     const control=ref(null);
@@ -148,8 +151,8 @@ createApp({
       if(!m||data.testDevice!==false||!Number.isSafeInteger(m.seq)||m.seq<0||
         ![m.x,m.y,m.heading,m.at].every(Number.isFinite)||Math.abs(m.x)>5000||Math.abs(m.y)>5000||
         !['','前进','后退','左转','右转'].includes(m.direction)) {resetJog();return}
-      if(car.status!=='fresh'||svc?.stale!==false||!Number.isFinite(svc.at)||data.now-svc.at>6000||data.now<svc.at){
-        haltPreview();jog.value=null;return;
+      if(car?.status!=='fresh'||!svc||car.services.some(s=>s.stale)||!Number.isFinite(svc.at)||data.now-svc.at>6000||data.now<svc.at){
+        resetJog();return;
       }
       if(ctrl.busy||f['行驶授权状态']===1)jogFastUntil=Date.now()+2400;
       if(jogSequence!==null&&m.seq<jogSequence)resetJog();
@@ -173,9 +176,9 @@ createApp({
       const [u,v]=xy(m);
       jog.value={...m,u,v,moving,path:points.map(p=>xy(p).join(',')).join(' '),px:+m.x.toFixed(2),py:+m.y.toFixed(2)};
     }
-    const receipt=computed(()=>control.value && commandReceipt(control.value.latest,tick.value,!!error.value));
+    const receipt=computed(()=>control.value && commandReceipt(control.value.latest,tick.value,!!error.value||cars.value[0].viewStatus!=='fresh'));
     let offset=0,secret='',epoch=0,abort,boardSession=false;
-    const sourceText=computed(()=>source.value==='can'?'本地 CAN · 未接云':source.value==='demo'?'模拟数据':source.value==='cloud'?(testDevice.value?'华为云 · 测试设备模拟数据':'华为云 IoTDA · 实板'):live?'等待数据':'静态浏览');
+    const sourceText=computed(()=>source.value==='can'?(testDevice.value?'本地 CAN · 测试设备':'本地 CAN · 未接云'):source.value==='demo'?'模拟数据':source.value==='cloud'?(testDevice.value?'华为云 · 测试设备模拟数据':'华为云 IoTDA · 实板'):live?'等待数据':'静态浏览');
     const clockText=computed(()=>format(tick.value)),dateText=computed(()=>parts(tick.value).slice(0,10));
     const cars=computed(()=>Object.entries(fleet).map(([id,name])=>{
       const obj=state.value.find(c=>c.id===id) || {services:[],status:'waiting'};
@@ -201,10 +204,11 @@ createApp({
     const chart=computed(()=>graph(history.value.get(metric.value?.token)||[],tick.value));
     const filtered=computed(()=>entries.value.filter(r=>(r.key+' '+r.service).toLowerCase().includes(query.value.toLowerCase())));
     const blocks=computed(()=>active.value.services.map(s=>({...s,items:filtered.value.filter(e=>e.service===s.id)})).filter(s=>s.items.length));
-    function select(id){chosen.value=id;choice.value='';query.value='';focusScene(id)}
-    function clear(){resetJog();expanded.value=false;control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
+    Vue.watch(()=>cars.value[0].viewStatus,status=>{if(status!=='fresh')resetJog()});
+    function select(id,move=true){chosen.value=id;choice.value='';query.value='';if(move)focusScene(id)}
+    function clear(){resetJog();control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
     function receive(data) {
-      if(!['demo','cloud','can'].includes(data.source)||!Number.isFinite(data.now)||!Array.isArray(data.cars)) throw Error();
+      if(!['demo','cloud','can'].includes(data.source)||!Number.isSafeInteger(data.now)||data.now<=0||data.now>=8640000000000000-28800000||!Array.isArray(data.cars)) throw Error();
       // Offline launchers remain usable in a new page, but never replace an active board session.
       const preview=data.source==='demo' || !!data.testDevice;
       if(boardSession && preview){
@@ -212,9 +216,14 @@ createApp({
       }
       if(!preview) boardSession=true;
       if(data.source!==source.value || testDevice.value!==!!data.testDevice) clear();
-      offset=data.now-Date.now();tick.value=data.now;
+      // A cached snapshot must age out even if the server keeps returning HTTP 200.
+      const now=ready.value?Math.max(data.now,Date.now()+offset):data.now;
+      offset=now-Date.now();tick.value=now;
       source.value=data.source;testDevice.value=!!data.testDevice;
       const incoming=prepareCars(data,preview);
+      for(const car of incoming)for(const service of car.services){
+        if(now-service.at>6000)service.stale=true;
+      }
       const current=new Set();
       for (const car of incoming) for (const row of fields(car)) {
         if(!row.number) continue;
@@ -226,7 +235,7 @@ createApp({
       // Remove stale or unavailable series even when the field vanished from the new response.
       for (const token of history.value.keys()) if(!current.has(token)) history.value.delete(token);
       control.value=data.source==='cloud' && !data.testDevice && data.control?.vehicle==='V02' ? data.control : null;
-      updateJog(data);
+      updateJog({...data,now,cars:incoming});
       state.value=incoming;
       ready.value=true;paired.value=!!secret;error.value='';needCode.value=false;
     }
@@ -262,9 +271,9 @@ createApp({
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});
+    const screen=workspace({scene,live,engine,cars,select,active});
     poll();
-    return {live,sceneUrl,scene,expanded,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
+    return {...screen,live,sceneUrl,scene,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
       metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
   }
-}).mount('#app');
-
+}).component('glyph',{props:['name'],template:'<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true" v-html="paths[name]"></svg>',setup:()=>({paths:icons})}).mount('#app');

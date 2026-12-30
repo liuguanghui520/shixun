@@ -312,8 +312,8 @@ function paint(){
  $('armView').hidden=mode!=='space'
  if(mode!=='space')$('detailState').hidden=true
  drawPins();readout()
- window.CSPBusiness?.paint(layers,(o,z=4.5)=>mode==='space'?space.project(o.x,o.y,z):project(o.x,o.y),width,height,chosen)
  $('north').style.transform='rotate('+angle+'rad)'
+ window.CSPBusiness?.paint(layers,(o,z=4.5)=>mode==='space'?space.project(o.x,o.y,z):project(o.x,o.y),width,height,chosen)
  $('hint').textContent=mode==='plan'?'拖动平移　滚轮缩放　双击聚焦':'左键旋转　右键平移　滚轮缩放　双击聚焦'
  $('state').textContent=failed?'二维模式':'25,594 个镜位'
  for(const btn of $('quick').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.view===zone)
@@ -395,6 +395,7 @@ function frameTrip(x,y,span,track=false){
  else tile(x,y,span*1.38,span*1.38)
  patch()
 }
-window.CSPBusiness?.init({frameTrip,get,jump,drawer,patch,notify,icon,selected:()=>chosen,clear:()=>select(null)})
+window.CSPBusiness?.init({frameTrip,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
+  mode:()=>mode,space:()=>space,selected:()=>chosen,fit,ready:()=>viewReady})
 boot()
 })()

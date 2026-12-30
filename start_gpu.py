@@ -1,0 +1,103 @@
+"""Serve the dashboard on loopback, optionally relaying its single read-only endpoint."""
+import argparse
+import http.client
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+GPU_FLAGS = ["--force_high_performance_gpu", "--force-high-performance-gpu",
+             "--use-angle=d3d11", "--enable-gpu"]
+
+
+def gateway_origin(value):
+    url = urlsplit(value)
+    if (url.scheme not in ("http", "https") or not url.hostname or url.username is not None
+            or url.path not in ("", "/", "/api/state") or url.query or url.fragment or url.port == 0):
+        raise argparse.ArgumentTypeError("Expected a gateway origin, e.g. http://127.0.0.1:9000")
+    return url
+
+
+class Dashboard(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def list_directory(self, path):
+        self.send_error(404)
+
+    def do_GET(self):
+        if urlsplit(self.path).path != "/api/state":
+            return super().do_GET()
+        origin = self.server.gateway
+        if not origin:
+            self.send_error(503, "Start with --gateway to enable live mode")
+            return
+        connection = (http.client.HTTPSConnection if origin.scheme == "https"
+                      else http.client.HTTPConnection)(origin.hostname, origin.port, timeout=3)
+        headers = {"Accept": "application/json", "Cache-Control": "no-cache"}
+        auth = self.headers.get("Authorization", "")
+        if auth.startswith("Bearer "):
+            headers["Authorization"] = auth
+        try:
+            connection.request("GET", "/api/state", headers=headers)
+            response = connection.getresponse()
+            status = response.status if response.status in (200, 401, 403) else 502
+            data = response.read(4194305) if status == 200 else b"{}"
+            if len(data) > 4194304:
+                status, data = 502, b"{}"
+        except (OSError, http.client.HTTPException):
+            status, data = 502, b"{}"
+        finally:
+            connection.close()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def launch(url):
+    roots = [Path(os.environ[key]) for key in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA")
+             if key in os.environ]
+    browsers = [base / exe for exe in ("Microsoft/Edge/Application/msedge.exe",
+                                       "Google/Chrome/Application/chrome.exe") for base in roots]
+    browser = next((p for p in browsers if p.is_file()), None) or shutil.which("msedge") or shutil.which("chrome")
+    if not browser:
+        print("Edge or Chrome not found. Open the URL above in a WebGL 2 browser.")
+        return
+    profile = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "HeliosTwin" / "GPU"
+    subprocess.Popen([str(browser), f"--user-data-dir={profile}", "--no-first-run",
+                      "--no-default-browser-check", *GPU_FLAGS, "--new-window", url])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gateway", type=gateway_origin, help="Existing HTTP(S) gateway origin")
+    parser.add_argument("--port", type=int, help="Loopback port (default 8080 or an available port)")
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 8080 if args.port is None else args.port), Dashboard)
+    except OSError:
+        if args.port is not None:
+            raise
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Dashboard)
+    with server:
+        server.gateway = args.gateway
+        url = f"http://127.0.0.1:{server.server_port}/" + ("?live=1" if args.gateway else "")
+        print(f"HELIOS TWIN  {url}   [Ctrl+C to stop]", flush=True)
+        if not args.no_browser:
+            launch(url)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()
