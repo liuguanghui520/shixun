@@ -1,5 +1,6 @@
 'use strict';
-// The dashboard and its iframe use the same roster. Live mode keeps the three authored cars.
+// The dashboard and its iframe use the same generated roster. Cloud data is
+// reserved for telemetry and the V02 manual-control bridge.
 const Patrol = (() => {
   const roles={V02:'维修车',V07:'巡检车',V10:'清洗车'};
   const rad=Math.PI/180;

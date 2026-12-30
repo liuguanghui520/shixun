@@ -29,29 +29,32 @@ function motionReader(){
     return {status:'网关已连接',direction:m.direction,seq};
   };
 }
-function bindGateway(manual,runner){
+function bindGateway(manual,runner,auth={}){
   const {ref,watch}=Vue;
   const status=ref(''),last=ref(''),code=ref(''),locked=ref(false);
   let token='',generation=0,timer,request;
+  const readToken=()=>typeof auth.get==='function'?auth.get():token;
+  const writeToken=value=>{if(typeof auth.set==='function')auth.set(value);else token=value};
   function connect(){
     const id=++generation,c=manual.value,read=motionReader();
     clearTimeout(timer);
     request?.abort();
     locked.value=false;last.value='';code.value='';
-    if(!c){token='';return}
+    if(!c){if(typeof auth.get!=='function')writeToken('');return}
     status.value='正在连接只读网关';
     async function poll(){
       let delay=180;
       const controller=request=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),3500);
       try{
-        const res=await fetch('/api/state',{headers:token?{Authorization:'Bearer '+token}:{},
+        const currentToken=readToken();
+        const res=await fetch('/api/state',{headers:currentToken?{Authorization:'Bearer '+currentToken}:{},
           signal:controller.signal,cache:'no-store',redirect:'error',credentials:'omit'});
         if(id!==generation)return;
         if([401,403].includes(res.status)){
           locked.value=true;
-          status.value=token?'配对码无效，请重试':'网关需要配对';
-          token='';return;
+          status.value=currentToken?'配对码无效，请重试':'网关需要配对';
+          writeToken('');return;
         }
         if(!res.ok)throw Error();
         const data=await res.json();
@@ -75,6 +78,6 @@ function bindGateway(manual,runner){
     poll();
   }
   watch(manual,connect,{immediate:true});
-  return Vue.reactive({status,last,code,locked,pair(){token=code.value.trim();connect()}});
+  return Vue.reactive({status,last,code,locked,pair(){writeToken(code.value.trim());connect()}});
 }
 if(typeof module!=='undefined')module.exports=motionReader;

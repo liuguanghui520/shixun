@@ -45,9 +45,9 @@ const fields = car => car.services.flatMap(s => Object.entries(s.fields).map(([k
 }));
 function prepareCars(data,preview){
   return data.cars.filter(c=>c&&Object.hasOwn(fleet,c.id)).map(c=>{
-    const services=(Array.isArray(c.services)?c.services:[]).filter(s=>s&&typeof s.id==='string'&&Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields&&typeof s.fields==='object'&&!Array.isArray(s.fields))
+    const services=(Array.isArray(c.services)?c.services:[]).filter(s=>s&&Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields)
       .map(s=>({...s,stale:s.stale || data.now-s.at>6000}));
-    const car={...c,services,preview,status:Object.hasOwn(labels,c.status)?c.status:'waiting'};
+    const car={...c,services,preview};
     if(car.id!=='V02' || preview || car.status!=='fresh') return car;
     const repair=services.find(s=>s.id==='RepairCar');
     if(!repair) return car;
@@ -126,7 +126,9 @@ createApp({
     const options = new URLSearchParams(location.search);
     const live = options.get('live') === '1';
     const engine=options.get('engine')==='tuanjie';
-    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1'+(live?'':'&fleet=1');
+    // Both local and live views render the generated fleet. Live telemetry is
+    // layered on top and is only used by the V02 manual-control bridge.
+    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1&fleet=1';
     const scene=ref(null);
     function focusScene(id) {
       if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
@@ -151,8 +153,8 @@ createApp({
       if(!m||data.testDevice!==false||!Number.isSafeInteger(m.seq)||m.seq<0||
         ![m.x,m.y,m.heading,m.at].every(Number.isFinite)||Math.abs(m.x)>5000||Math.abs(m.y)>5000||
         !['','前进','后退','左转','右转'].includes(m.direction)) {resetJog();return}
-      if(car?.status!=='fresh'||!svc||car.services.some(s=>s.stale)||!Number.isFinite(svc.at)||data.now-svc.at>6000||data.now<svc.at){
-        resetJog();return;
+      if(car.status!=='fresh'||svc?.stale!==false||!Number.isFinite(svc.at)||data.now-svc.at>6000||data.now<svc.at){
+        haltPreview();jog.value=null;return;
       }
       if(ctrl.busy||f['行驶授权状态']===1)jogFastUntil=Date.now()+2400;
       if(jogSequence!==null&&m.seq<jogSequence)resetJog();
@@ -208,7 +210,7 @@ createApp({
     function select(id,move=true){chosen.value=id;choice.value='';query.value='';if(move)focusScene(id)}
     function clear(){resetJog();control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
     function receive(data) {
-      if(!['demo','cloud','can'].includes(data.source)||!Number.isSafeInteger(data.now)||data.now<=0||data.now>=8640000000000000-28800000||!Array.isArray(data.cars)) throw Error();
+      if(!['demo','cloud','can'].includes(data.source)||!Number.isFinite(data.now)||!Array.isArray(data.cars)) throw Error();
       // Offline launchers remain usable in a new page, but never replace an active board session.
       const preview=data.source==='demo' || !!data.testDevice;
       if(boardSession && preview){
@@ -271,7 +273,7 @@ createApp({
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});
-    const screen=workspace({scene,live,engine,cars,select,active});
+    const screen=workspace({scene,live,engine,cars,select,active,auth:{get:()=>secret,set:value=>{secret=value}}});
     poll();
     return {...screen,live,sceneUrl,scene,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
       metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};

@@ -27,7 +27,7 @@
     <strong>HELIOS TWIN</strong><span>光热电站数字孪生平台</span>
   </div>
   <template v-if="!needCode">
-    <button class="source" :class="{'source-live':!local}" @click="open('settings')">{{local?'本地仿真':sourceText}}</button>
+    <button class="source" :class="{'source-live':live}" @click="open('settings')">{{live?sourceText:'车队仿真'}}</button>
     <template v-if="local">
       <div class="dispatch"><span>巡检车队</span><strong>{{sim.paused?'已暂停':running+' / '+sim.units.length+' 作业'}}</strong><b v-if="manual">{{manual.id}} 已接管</b><button @click="runner.toggle" :class="{danger:sim.working}">{{sim.working?'切换为待命':'切换为工作'}}</button></div>
       <button class="reset" title="仿真复位" aria-label="仿真复位" @click="resetDialog.showModal()"><glyph name="reset"></glyph><span>仿真复位</span></button>
@@ -159,7 +159,7 @@
         <p v-if="!orders.length">暂无符合条件的工单</p>
       </template>
       <template v-if="!local&&(panel==='vehicle'||panel==='monitor'&&live)">
-        <button class="line car" v-for="c in cars" :key="c.id" :class="{on:active.id===c.id}" @click="selected=c.id;select(c.id)">
+        <button class="line car" v-for="c in cars" :key="c.id" :class="{on:active.id===c.id}" @click="pick(c.id)">
           <strong>{{c.id}} · {{c.name}}</strong>
           <span v-if="!live">预设车位</span>
           <span v-else :class="c.viewStatus">{{c.main?c.main.display+' '+c.main.unit+' · ':''}}{{labels[c.viewStatus]}}</span>
@@ -176,6 +176,18 @@
           <button v-if="active.id==='V07'&&mapped.includes(inspection)" @click="pick(inspection)">定位巡检镜位 {{inspection}}</button>
           <button v-if="active.id==='V02'&&canFault" @click="open('diagnostics')">查看 CAN 故障 · {{canFault.device??canFault.raw??'—'}}</button>
           <button v-if="panel==='vehicle'" class="primary" @click="open('monitor')">查看上报趋势</button>
+          <div class="box" v-if="unit">
+            <div class="line"><b>仿真车位 · {{unit.id}}</b><span :class="{gold:unit.manual}">{{Patrol.status(unit)}}</span></div>
+            <p>仿真位置 E {{unit.pose.x.toFixed(1)}}　N {{unit.pose.y.toFixed(1)}} m</p>
+            <button class="primary" @click="takeover">{{unit.manual?'恢复自动':'手动接管这辆车'}}</button>
+            <template v-if="unit.manual">
+              <p role="status">{{gateway.status}}<br v-if="gateway.last">{{gateway.last}}</p>
+              <form v-if="gateway.locked" class="actions" @submit.prevent="gateway.pair">
+                <input type="password" aria-label="网关配对码" v-model="gateway.code" placeholder="网关配对码" maxlength="120">
+                <button :disabled="!gateway.code.trim()">连接</button>
+              </form>
+            </template>
+          </div>
           <div class="box" v-if="jog&&active.id==='V02'">
             <div class="line"><b>点动估算 · 非定位</b><span>{{jog.direction||'待命'}} · {{jog.seq}}</span></div>
             <svg class="jog" viewBox="0 0 168 92">
@@ -332,7 +344,7 @@
 
       </template>
       <template v-if="panel==='diagnostics'">
-        <h3>{{local?'本地仿真':sourceText}}</h3>
+        <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
         <template v-if="live">
           <div class="line"><span>{{error|| (ready?'网关已连接':'连接中')}} · {{fresh}} / 3 上报</span><button :disabled="busy" @click="poll">刷新</button></div>
           <div class="box" v-if="receipt"><h3>02 安卓指令</h3>
@@ -349,11 +361,11 @@
           <button v-if="paired" @click="forget">断开配对</button>
         </template>
         <div class="box" v-if="!engine"><h3>{{gpu?'WebGL 2 · 高性能模式':gpu===null?'正在加载':'二维模式'}}</h3><p>{{gpu|| (gpu===null?'':'未获得硬件加速，请检查浏览器或显卡设置')}}</p></div>
-        <a class="primary" :href="modeUrl">{{local?'进入网关只读监测':'进入本地仿真'}}</a>
+        <a class="primary" :href="modeUrl">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
       </template>
       <template v-if="panel==='settings'">
-        <h3>{{local?'本地仿真':sourceText}}</h3>
-        <a :href="modeUrl" class="primary">{{local?'进入网关只读监测':'进入本地仿真'}}</a>
+        <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
+        <a :href="modeUrl" class="primary">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
         <label class="check"><input type="checkbox" v-model="overview">场区概览</label>
         <template v-if="local">
           <label class="check"><input type="checkbox" v-model="legend">展开状态筛选</label>
@@ -374,7 +386,7 @@
     <nav class="dock"  aria-label="视角控制" ref="dock">
       <div class="glider" aria-hidden="true"></div>
       <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?(live?'02 车位':'跟随 '+unit.id):label}}</button>
-      <button v-if="local&&unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
+      <button v-if="simulated&&unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
       <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" :title="pan?'拖动平移，点击切换为旋转':'拖动旋转，点击切换为平移'" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
       <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
       <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
