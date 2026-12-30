@@ -1,6 +1,5 @@
 'use strict';
-// The dashboard and its iframe use the same generated roster. Cloud data is
-// reserved for telemetry and the V02 manual-control bridge.
+// The dashboard and its iframe use the same generated roster and model IDs.
 const Patrol = (() => {
   const roles={V02:'维修车',V07:'巡检车',V10:'清洗车'};
   const rad=Math.PI/180;

@@ -214,6 +214,7 @@ label input,label select{margin-top:6px}
 .assets{grid-template-columns:repeat(2,minmax(0,1fr))}
 .assets button,.grid button{font-size:13px;padding:4px}
 .car,.order{padding:12px;text-align:left}
+.order-state{display:flex;align-items:center;justify-content:end;gap:6px;flex-wrap:wrap}
 .event{display:flex;gap:12px;align-items:baseline}
 .event time{font-size:13px;color:var(--blue-ink)}
 progress{width:100%;height:8px}
@@ -327,6 +328,25 @@ dt{max-width:65%}
   button,a,.glider,.slider,.panel-open .drawer{transition:none;animation:none}
 }
 
+.vehicle-wheel{
+  display:grid;grid-template-columns:30% 40% 30%;align-items:center;
+  margin:-6px;overflow:hidden;container-type:inline-size
+}
+.vehicle-wheel h2{justify-content:center;font-size:clamp(14px,5.8cqw,18px)}
+.vehicle-wheel span{white-space:nowrap;pointer-events:none}
+.body .vehicle-wheel button:not(.active,.primary,.danger){
+  background:transparent;padding:0;min-width:0;font-size:min(13px,4.35cqw);color:#6b6b72
+}
+@media(prefers-reduced-motion:no-preference){
+  .vehicle-wheel span{animation:wheel-in .25s ease-out}
+  .vehicle-wheel h2 span{--start-scale:.74}
+  .vehicle-wheel button:first-child{--start-scale:calc(1 + var(--turn) * .32)}
+  .vehicle-wheel button:last-child{--start-scale:calc(1 - var(--turn) * .32)}
+}
+@keyframes wheel-in{from{transform:translateX(calc(var(--turn) * 35cqw)) scale(var(--start-scale))}}
+.vehicle-detail .line>b,.telemetry span:last-child{flex:none}
+.telemetry span:last-child{display:flex;align-items:center;color:var(--blue-ink)}
+.telemetry .glyph{width:15px}
 .vehicle-detail .statline{grid-template-columns:1.15fr 1.05fr .85fr;padding-block:6px;border-block:1px solid var(--line)}
 .vehicle-detail small,.roster small,.vehicle-detail .coords{font-size:12px;color:var(--muted)}
 .vehicle-detail .statline strong{font-size:16px;white-space:nowrap}

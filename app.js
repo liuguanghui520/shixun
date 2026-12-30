@@ -129,15 +129,14 @@ createApp({
     const options = new URLSearchParams(location.search);
     const live = options.get('live') === '1';
     const engine=options.get('engine')==='tuanjie';
-    // Both local and live views render the generated fleet. Live telemetry is
-    // layered on top and is only used by the V02 manual-control bridge.
+    // Only the separate engine view uses fixed vehicle positions.
     const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1&fleet=1';
     const scene=ref(null);
     function focusScene(id) {
       if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
       else screen.camera('object',id);
     }
-    function onSceneLoad() { if(chosen.value) focusScene(chosen.value) }
+    function onSceneLoad() { if(engine&&chosen.value) focusScene(chosen.value) }
     const testDevice=ref(false),source=ref(''),ready=ref(false),state=ref([]),error=ref(''),needCode=ref(false),code=ref(''),paired=ref(false),busy=ref(false);
     const tick=ref(Date.now()),query=ref(''),chosen=ref(''),choice=ref(''),history=ref(new Map());
     const control=ref(null);
@@ -168,7 +167,7 @@ createApp({
         trail.value=[...trail.value.slice(-18),{x:m.x,y:m.y}];
         jogSequence=m.seq;
       }
-      if(changed&&moving&&m.left===16&&m.right===16&&(chosen.value||'V02')==='V02'){
+      if(engine&&changed&&moving&&m.left===16&&m.right===16&&(chosen.value||'V02')==='V02'){
         scene.value?.contentWindow?.postMessage({type:'jog02',speed:9,ms:Math.min(420,500-(data.now-m.at))},location.origin);
         previewing=true;
       }

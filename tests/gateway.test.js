@@ -46,3 +46,30 @@ test('only fresh, authorized, matching V02 motion can animate the selected car',
     assert.equal(read(d,now).direction,undefined,String(mutate));
   }
 });
+
+test('each model reads its own cloud reports and ignores control from other models',()=>{
+  const snapshot=seq=>{
+    const data=report(seq,now+seq);
+    const cleaner=structuredClone(data.cars[0]);
+    cleaner.id='V10';
+    cleaner.services[0].id='CleanVehicle';
+    data.cars.push(cleaner,{id:'V07',status:'unconfigured',services:[]});
+    return data;
+  };
+  const clean=motionReader('V10'),inspect=motionReader('V07');
+  for(const seq of [1,2]){
+    const data=snapshot(seq);
+    assert.match(clean(data,data.now).status,/V10.*只读/);
+    assert.match(inspect(data,data.now).status,/V07.*未绑定/);
+  }
+  for(const seq of [3,4]){
+    const data=snapshot(seq);
+    data.control.vehicle='V10';
+    assert.equal(clean(data,data.now).direction,seq===3?undefined:'前进');
+    assert.equal(inspect(data,data.now).direction,undefined);
+  }
+  const data=snapshot(5);
+  data.control.vehicle='V10';
+  data.cars[1].services[0].fields['急停标志']=1;
+  assert.match(clean(data,data.now).status,/V10.*急停/);
+});

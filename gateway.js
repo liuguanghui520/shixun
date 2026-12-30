@@ -1,26 +1,31 @@
 'use strict';
 // Interpret a fresh gateway snapshot as a single bounded demonstration pulse.
 // The first sample after binding, a sequence reset or a disconnect is a baseline.
-function motionReader(){
+function motionReader(model='V02'){
   let seq=null,latestAt=-Infinity;
+  const service={V02:'RepairCar',V10:'CleanVehicle'}[model];
   return (data,now=Date.now())=>{
     const ctrl=data?.control,m=ctrl?.motion;
-    const car=Array.isArray(data?.cars)&&data.cars.find(c=>c?.id==='V02');
-    const svc=Array.isArray(car?.services)&&car.services.find(s=>s?.id==='RepairCar');
+    const car=Array.isArray(data?.cars)&&data.cars.find(c=>c?.id===model);
+    // V07 has no service configured on the bundled two-car gateway.
+    const svc=Array.isArray(car?.services)&&car.services.find(s=>service?s?.id===service:model==='V07'&&s?.fields?.['行驶授权状态']!=null);
     const f=svc?.fields;
-    if(data?.source!=='cloud'||data.testDevice!==false||ctrl?.vehicle!=='V02'||
-      !Number.isSafeInteger(data.now)||Math.abs(now-data.now)>6000||
-      car?.status!=='fresh'||!f||svc.stale||!Number.isSafeInteger(svc.at)||data.now<svc.at||data.now-svc.at>6000||
-      !Number.isSafeInteger(m?.seq)||m.seq<0||!Number.isSafeInteger(m.at)){
+    const cloud=data?.source==='cloud'&&data.testDevice===false&&
+      Number.isSafeInteger(data.now)&&Math.abs(now-data.now)<=6000;
+    const valid=cloud&&car?.status==='fresh'&&f&&!svc.stale&&Number.isSafeInteger(svc.at)&&data.now>=svc.at&&data.now-svc.at<=6000;
+    if(!valid||ctrl?.vehicle!==model||!Number.isSafeInteger(m?.seq)||m.seq<0||!Number.isSafeInteger(m.at)){
       seq=null;
-      return {status:'等待 V02 有效云端上报'};
+      if(cloud&&car?.status==='unconfigured')return {status:model+' 未绑定',slow:true};
+      if(valid&&f['急停标志']===1)return {status:model+' 急停 · 保持停车'};
+      if(valid&&(!ctrl||ctrl.vehicle!==model))return {status:model+' 已上报 · 只读',slow:true};
+      return {status:'等待 '+model+' 有效云端上报',slow:!!data?.readOnly};
     }
     // Ignore old snapshots, even if they arrive just after a sequence reset.
-    if(m.at<latestAt)return {status:'等待 V02 最新上报'};
+    if(m.at<latestAt)return {status:'等待 '+model+' 最新上报'};
     const fresh=seq!==null&&m.seq>seq&&m.at>latestAt;
     latestAt=m.at;
     seq=m.seq;
-    if(f['急停标志']===1)return {status:'V02 急停 · 保持停车'};
+    if(f['急停标志']===1)return {status:model+' 急停 · 保持停车'};
     if(!fresh||data.now<m.at||now<m.at||data.now-m.at>=500||now-m.at>=500||
       !['前进','后退','左转','右转'].includes(m.direction)||
       f['急停标志']!==0||f['行驶授权状态']!==1||f['运动标志']!==1||
@@ -36,11 +41,12 @@ function bindGateway(manual,runner,auth={}){
   const readToken=()=>typeof auth.get==='function'?auth.get():token;
   const writeToken=value=>{if(typeof auth.set==='function')auth.set(value);else token=value};
   function connect(){
-    const id=++generation,c=manual.value,read=motionReader();
+    const id=++generation,c=manual.value;
     clearTimeout(timer);
     request?.abort();
     locked.value=false;last.value='';code.value='';
     if(!c){if(typeof auth.get!=='function')writeToken('');return}
+    const read=motionReader(c.model);
     status.value='正在连接只读网关';
     async function poll(){
       let delay=180;
@@ -60,6 +66,7 @@ function bindGateway(manual,runner,auth={}){
         const data=await res.json();
         if(id!==generation||manual.value!==c)return;
         const result=read(data);
+        if(result.slow)delay=2000;
         status.value=result.status;
         if(result.direction){
           const moved=!document.hidden&&runner.command(c,result.direction);
