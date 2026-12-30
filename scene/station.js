@@ -40,21 +40,31 @@ const canvas=$('map'),ctx=canvas.getContext('2d'),world=$('world'),view=$('viewp
 let mode='space',space=null,chosen=null,zone='all',dirty=false,failed=false
 let width=1,height=1,scale=1,toastTimer,range=0,viewReady=false
 const cam={x:0,y:0,k:.3}
-const project=(x,y)=>[width/2+(x-cam.x)*cam.k,height/2-(y-cam.y)*cam.k]
-const locate=(x,y)=>[cam.x+(x-width/2)/cam.k,cam.y-(y-height/2)/cam.k]
+let bounds=null
+const centerX=()=>(bounds?.width??width)/2
+const centerY=()=>bounds?bounds.top+bounds.height/2:height/2
+const project=(x,y)=>[centerX()+(x-cam.x)*cam.k,centerY()-(y-cam.y)*cam.k]
+const locate=(x,y)=>[cam.x+(x-centerX())/cam.k,cam.y-(y-centerY())/cam.k]
 const clamp=(x,min,max)=>Math.min(Math.max(x,min),max)
 const readpoint=(x,y)=>mode==='plan'?locate(x,y):space?.locate(x,y)
 function patch(){if(!dirty){dirty=true;requestAnimationFrame(paint)}}
 function notify(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3300)}
+function setFrame(next){
+ if(!bounds&&!next)return
+ bounds=next
+ if(mode==='space')space?.setFrame(bounds)
+ if(zone&&viewReady)show(zone,false)
+ patch()
+}
 function resize(){
  width=view.clientWidth;height=view.clientHeight;scale=Math.min(devicePixelRatio||1,2)
  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale)
- if(space&&mode==='space')space.resize()
+ if(space&&mode==='space')space.resize(bounds)
  if(zone&&viewReady)show(zone,false)
  patch()
 }
 function fit(x,y,k){cam.x=clamp(x,-1300,1300);cam.y=clamp(y,-1300,1300);cam.k=clamp(k,.057,90);patch()}
-function tile(x,y,w,h){fit(x,y,Math.min(width/w,height/h))}
+function tile(x,y,w,h){fit(x,y,Math.min((bounds?.width??width)/w,(bounds?.height??height)/h))}
 function show(key,clear=true){
  if(clear)select(null)
  zone=key
@@ -76,7 +86,7 @@ function focus(o){
  }
  patch()
 }
-function zoom(factor,px=width/2,py=height/2){
+function zoom(factor,px=centerX(),py=centerY()){
  zone=''
  if(mode==='space')space?.zoom(1/factor)
  else {
@@ -94,7 +104,7 @@ function switchView(next){
  canvas.hidden=mode!=='plan';world.hidden=!canvas.hidden
  space?.setActive(mode==='space')
  for(const key of ['space','plan'])$(key).setAttribute('aria-pressed',String(mode===key))
- if(mode==='space')space.resize()
+ if(mode==='space')space.resize(bounds)
  if(chosen)focus(chosen)
  else if(zone)show(zone,false)
  else if(mode==='plan')fit(center[0],center[1],height/center[2])
@@ -401,7 +411,7 @@ function frameTrip(x,y,span,track=false){
  else tile(x,y,span*1.38,span*1.38)
  patch()
 }
-window.CSPBusiness?.init({frameTrip,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
+window.CSPBusiness?.init({setFrame,frameTrip,get,jump,patch,notify,select,show,focus,zoom,switchView,layers,
   mode:()=>mode,distanceTo:o=>mode==='space'?space.distanceTo(o):height/cam.k,space:()=>space,selected:()=>chosen,fit,ready:()=>viewReady})
 boot()
 })()

@@ -71,8 +71,8 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   const toast=ref(''),detailId=ref(null),resetDialog=ref(null);
   const layerNames={mirror:'定日镜',facility:'厂区与设备',car:'车辆',road:'道路',pin:'名称标注'};
   const layers=reactive(Object.fromEntries(Object.keys(layerNames).map(k=>[k,true])));
-  const tools={device:'设备管理',fault:'故障设置',orders:'工单中心',vehicle:'车辆管理',fleet:'车队动态',environment:'场区环境',monitor:'数据监控',lab:'仿真实验',diagnostics:'通信诊断',settings:'系统设置'};
-  const visibleTools=computed(()=>Object.keys(tools).filter(k=>local||['device','vehicle','fleet','diagnostics','settings'].includes(k)||live&&['environment','monitor'].includes(k)));
+  const tools={device:'设备管理',fault:'故障设置',orders:'工单中心',vehicle:'车辆管理',environment:'场区环境',monitor:'数据监控',lab:'仿真实验',diagnostics:'通信诊断',settings:'系统设置'};
+  const visibleTools=computed(()=>Object.keys(tools).filter(k=>local||['device','vehicle','diagnostics','settings'].includes(k)||live&&['environment','monitor'].includes(k)));
   const views={panorama:'全景',all:'全站',top:'俯视',tower:'吸热塔',fleet:'车队',follow:'跟随小车',arm:'机械臂',map:'二维图'};
   const dock=ref(null),pan=ref(false),planView=ref(false);
   watch(pan,value=>bridge()?.panMode(value));
@@ -90,6 +90,20 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   watch(dock,bar=>{observer.disconnect();if(bar)observer.observe(bar)});
   watch([view,()=>unit.value?.phase],alignDock,{flush:'post'});
   const bridge=()=>scene.value?.contentWindow?.CSPBusiness;
+  // Keep the scene full bleed, with the camera aimed at the unobstructed area.
+  function frameScene(){
+    const api=bridge(),overlay=document.querySelector('.toolset');
+    if(!api?.setFrame||!overlay)return;
+    const side=getComputedStyle(overlay).getPropertyValue('--overlay').trim();
+    if(!side)return api.setFrame(null);
+    const {left,top}=overlay.getBoundingClientRect();
+    const header=document.querySelector('header').offsetHeight;
+    api.setFrame(side==='right'
+      ? {width:left,height:innerHeight,top:0}
+      : {width:innerWidth,height:Math.max(1,top-header),top:header});
+  }
+  watch([panel,gpu],frameScene,{flush:'post'});
+  window.addEventListener('resize',frameScene);
   let timer;
   function message(text){toast.value=text;clearTimeout(timer);timer=setTimeout(()=>toast.value='',3000)}
   function open(name){

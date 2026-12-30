@@ -376,10 +376,18 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     }
     return idx<0?null:'H'+String(idx).padStart(5,'0')
   }
-  function resize(){
+  function setFrame(bounds){
+    // Extend the projection behind the drawer without cropping the canvas.
+    if(bounds)camera.setViewOffset(bounds.width,bounds.height,0,-bounds.top,w,h)
+    else{
+      camera.aspect=w/h
+      camera.clearViewOffset()
+    }
+  }
+  function resize(bounds){
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
-    camera.aspect=w/h;camera.updateProjectionMatrix()
+    setFrame(bounds)
     render.setSize(w,h,false)
   }
   function look(x,n,y,r,angle=0,el=43){
@@ -501,7 +509,7 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   })
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure('三维图形上下文丢失')})
   resize()
-  return {resize,look,preset,draw,project,locate,pick,zoom,north,focus,armView,gpu,fly,snapshot,
+  return {resize,setFrame,look,preset,draw,project,locate,pick,zoom,north,focus,armView,gpu,fly,snapshot,
     distanceTo(o){return Math.hypot(camera.position.x-o.x,camera.position.z+o.y,camera.position.y)},
     panMode(enabled){
       orbit.mouseButtons.LEFT=enabled?T.MOUSE.PAN:T.MOUSE.ROTATE

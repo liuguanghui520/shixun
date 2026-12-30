@@ -349,10 +349,7 @@ dt{max-width:65%}
 @media(max-width:760px){
   .panel-open:has(.vehicle-detail) .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(54dvh,var(--deck));--unit:48px}
   .panel-open:has(.vehicle-detail) .rail{max-height:100%}
-  iframe:has(~main.panel-open .vehicle-detail){
-    top:var(--bar);
-    height:calc(100dvh - var(--bar) - min(54dvh,100dvh - var(--bar) - 68px - 3 * var(--gap)) - 56px - 2 * var(--gap))
-  }
+  .panel-open:has(.vehicle-detail) .toolset{--overlay:bottom}
 }
 
 .dock .pan-toggle[aria-pressed=true]{color:white;background:var(--blue)}
@@ -372,11 +369,11 @@ dt{max-width:65%}
 .fleet-open .body i.yield{background:#aa5c00}
 .fleet-open .body i.manual{background:#7446b3}
 @media(min-width:901px){
-  iframe:has(~.fleet-open){width:calc(100vw - clamp(368px,27vw,440px) - 80px - 2 * var(--gap))}
+  .fleet-open .toolset{--overlay:right}
 }
 @media(max-width:900px){
   .fleet-open .toolset{top:auto;bottom:var(--dock-space);transform:none;height:min(50dvh,var(--deck))}
   .fleet-open .rail{max-height:100%}
-  iframe:has(~.fleet-open){height:calc(50dvh - var(--bar) - 56px - 2 * var(--gap));top:var(--bar)}
+  .fleet-open .toolset{--overlay:bottom}
   .fleet-open .fleet-list{flex:none;overflow:visible}
 }

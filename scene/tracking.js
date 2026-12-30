@@ -215,6 +215,7 @@
     send('init');
   }
   window.CSPBusiness={state,init,paint,update,camera,
+    setFrame:bounds=>api.setFrame(bounds),
     selected(o){
       if(quiet)return;
       follow=false;view='free';send('view',view);send('selected',o?.id||'');
