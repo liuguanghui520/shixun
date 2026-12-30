@@ -1,0 +1,897 @@
+{
+  "trace": "9414b7eb49d01fe14313c7f4f13aa84e867e15810717081017af144342af6803",
+  "entryMs": 22301.2,
+  "mainEndMs": 354358.4,
+  "transfers": [
+    {
+      "target": "CAR_002",
+      "fromMs": 129522.2,
+      "acceptedMs": 129932.3,
+      "appliedMs": 129920.0,
+      "revealedMs": 130241.9
+    },
+    {
+      "target": "CAR_001",
+      "fromMs": 208169.2,
+      "acceptedMs": 208655.9,
+      "appliedMs": 208638.2,
+      "revealedMs": 208976.9
+    }
+  ],
+  "atLeast50": 19,
+  "atLeast100": 11,
+  "matchedNative": 19,
+  "shotOverlap": 0,
+  "longTaskOverlap": 1,
+  "handoffOverlap": 2,
+  "repairFirst3": [
+    {
+      "atMs": 183514.3,
+      "dt": 2018.4,
+      "step": "repair",
+      "unity": {
+        "endMs": 185532.4,
+        "dt": 2018,
+        "frame": 29082
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 183429.1,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29067,
+        "phase": "arrival",
+        "progress": 0.073208,
+        "car": {
+          "x": 32.6287,
+          "z": -342.55,
+          "speed": 10.7673,
+          "yaw": 270,
+          "metres": 372.0586
+        }
+      },
+      "after": {
+        "at": 185531.6,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29082,
+        "phase": "arrival",
+        "progress": 0.080875,
+        "car": {
+          "x": 32.0572,
+          "z": -342.55,
+          "speed": 11.3553,
+          "yaw": 270,
+          "metres": 372.6301
+        }
+      }
+    }
+  ],
+  "allGaps": [
+    {
+      "atMs": 731.6,
+      "dt": 74.8,
+      "step": "intro",
+      "unity": {
+        "endMs": 806.0,
+        "dt": 75,
+        "frame": 235
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 719.5,
+        "step": "intro",
+        "id": "CAR_003",
+        "frame": 232,
+        "phase": "",
+        "progress": 0.453125,
+        "car": {
+          "x": 6.95,
+          "z": -27,
+          "speed": 0,
+          "yaw": 181.2327,
+          "metres": 0
+        }
+      },
+      "after": {
+        "at": 822.5,
+        "step": "intro",
+        "id": "CAR_003",
+        "frame": 238,
+        "phase": "",
+        "progress": 0.5175,
+        "car": {
+          "x": 6.95,
+          "z": -27,
+          "speed": 0,
+          "yaw": 181.2327,
+          "metres": 0
+        }
+      }
+    },
+    {
+      "atMs": 1610.7,
+      "dt": 80.7,
+      "step": "patrol",
+      "unity": {
+        "endMs": 1691.3,
+        "dt": 81,
+        "frame": 349
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 1598.8,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 346,
+        "phase": "",
+        "progress": 0,
+        "car": {
+          "x": 6.95,
+          "z": -27,
+          "speed": 0,
+          "yaw": 181.2327,
+          "metres": 0
+        }
+      },
+      "after": {
+        "at": 1701.3,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 351,
+        "phase": "",
+        "progress": 0.001098,
+        "car": {
+          "x": 6.95,
+          "z": -27.0001,
+          "speed": 0.015,
+          "yaw": 181.2327,
+          "metres": 0.0001
+        }
+      }
+    },
+    {
+      "atMs": 26779.9,
+      "dt": 194.5,
+      "step": "patrol",
+      "unity": {
+        "endMs": 26974.0,
+        "dt": 194,
+        "frame": 4430
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 26741.5,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 4423,
+        "phase": "",
+        "progress": 0.268,
+        "car": {
+          "x": 4.7989,
+          "z": -126.9705,
+          "speed": 16,
+          "yaw": 181.2327,
+          "metres": 99.9936
+        }
+      },
+      "after": {
+        "at": 26973.6,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 4430,
+        "phase": "",
+        "progress": 0.269471,
+        "car": {
+          "x": 4.7857,
+          "z": -127.5837,
+          "speed": 16,
+          "yaw": 181.2327,
+          "metres": 100.6069
+        }
+      }
+    },
+    {
+      "atMs": 59065.8,
+      "dt": 51.2,
+      "step": "patrol",
+      "unity": {
+        "endMs": 59116.4,
+        "dt": 51,
+        "frame": 9686
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 59011.2,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 9676,
+        "phase": "",
+        "progress": 0.610965,
+        "car": {
+          "x": 1.7226,
+          "z": -269.9418,
+          "speed": 16,
+          "yaw": 181.2327,
+          "metres": 242.9981
+        }
+      },
+      "after": {
+        "at": 59116.4,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 9686,
+        "phase": "",
+        "progress": 0.612084,
+        "car": {
+          "x": 1.7126,
+          "z": -270.4084,
+          "speed": 16,
+          "yaw": 181.2327,
+          "metres": 243.4647
+        }
+      }
+    },
+    {
+      "atMs": 85382.1,
+      "dt": 491.9,
+      "step": "patrol",
+      "unity": {
+        "endMs": 85873.6,
+        "dt": 491,
+        "frame": 13996
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 85362.0,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 13992,
+        "phase": "",
+        "progress": 0.891798,
+        "car": {
+          "x": 4.666,
+          "z": -350,
+          "speed": 12.0864,
+          "yaw": 90,
+          "metres": 327.7408
+        }
+      },
+      "after": {
+        "at": 85872.9,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 13996,
+        "phase": "",
+        "progress": 0.893066,
+        "car": {
+          "x": 5.0734,
+          "z": -350,
+          "speed": 12.562,
+          "yaw": 90,
+          "metres": 328.1482
+        }
+      }
+    },
+    {
+      "atMs": 85885.9,
+      "dt": 421.1,
+      "step": "patrol",
+      "unity": {
+        "endMs": 86306.6,
+        "dt": 420,
+        "frame": 13999
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 85872.9,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 13996,
+        "phase": "",
+        "progress": 0.893066,
+        "car": {
+          "x": 5.0734,
+          "z": -350,
+          "speed": 12.562,
+          "yaw": 90,
+          "metres": 328.1482
+        }
+      },
+      "after": {
+        "at": 86305.8,
+        "step": "patrol",
+        "id": "CAR_003",
+        "frame": 13999,
+        "phase": "",
+        "progress": 0.89427,
+        "car": {
+          "x": 5.4746,
+          "z": -350,
+          "speed": 12.9925,
+          "yaw": 90,
+          "metres": 328.5493
+        }
+      }
+    },
+    {
+      "atMs": 155890.2,
+      "dt": 757.2,
+      "step": "repair_trip",
+      "unity": {
+        "endMs": 156647.2,
+        "dt": 756,
+        "frame": 24792
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 155884.9,
+        "step": "repair_trip",
+        "id": "CAR_002",
+        "frame": 24790,
+        "phase": "",
+        "progress": 0.866594,
+        "car": {
+          "x": 0.1446,
+          "z": -340.0606,
+          "speed": 24.8663,
+          "yaw": 180.8337,
+          "metres": 313.0937
+        }
+      },
+      "after": {
+        "at": 156646.8,
+        "step": "repair_trip",
+        "id": "CAR_002",
+        "frame": 24792,
+        "phase": "",
+        "progress": 0.8701,
+        "car": {
+          "x": 0.1343,
+          "z": -340.7704,
+          "speed": 23.8131,
+          "yaw": 180.8337,
+          "metres": 313.8036
+        }
+      }
+    },
+    {
+      "atMs": 163429.4,
+      "dt": 770.1,
+      "step": "repair_align",
+      "unity": {
+        "endMs": 164199.2,
+        "dt": 769,
+        "frame": 25904
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 163429.2,
+        "step": "repair_align",
+        "id": "CAR_002",
+        "frame": 25903,
+        "phase": "align",
+        "progress": 0.14112,
+        "car": {
+          "x": -0.0583,
+          "z": -353.9991,
+          "speed": -0.1901,
+          "yaw": 180.8367,
+          "metres": 327.0347
+        }
+      },
+      "after": {
+        "at": 164198.9,
+        "step": "repair_align",
+        "id": "CAR_002",
+        "frame": 25904,
+        "phase": "align",
+        "progress": 0.146008,
+        "car": {
+          "x": -0.0613,
+          "z": -353.9788,
+          "speed": -1.2701,
+          "yaw": 180.9711,
+          "metres": 327.0549
+        }
+      }
+    },
+    {
+      "atMs": 183514.3,
+      "dt": 2018.4,
+      "step": "repair",
+      "unity": {
+        "endMs": 185532.4,
+        "dt": 2018,
+        "frame": 29082
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 183429.1,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29067,
+        "phase": "arrival",
+        "progress": 0.073208,
+        "car": {
+          "x": 32.6287,
+          "z": -342.55,
+          "speed": 10.7673,
+          "yaw": 270,
+          "metres": 372.0586
+        }
+      },
+      "after": {
+        "at": 185531.6,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29082,
+        "phase": "arrival",
+        "progress": 0.080875,
+        "car": {
+          "x": 32.0572,
+          "z": -342.55,
+          "speed": 11.3553,
+          "yaw": 270,
+          "metres": 372.6301
+        }
+      }
+    },
+    {
+      "atMs": 188038.1,
+      "dt": 178.5,
+      "step": "repair",
+      "unity": {
+        "endMs": 188216.1,
+        "dt": 178,
+        "frame": 29471
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 187941.5,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29454,
+        "phase": "arrival",
+        "progress": 0.181292,
+        "car": {
+          "x": 26.6002,
+          "z": -342.55,
+          "speed": 0.7754,
+          "yaw": 270,
+          "metres": 378.087
+        }
+      },
+      "after": {
+        "at": 188216.2,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 29471,
+        "phase": "arrival",
+        "progress": 0.189501,
+        "car": {
+          "x": 26.5809,
+          "z": -342.55,
+          "speed": 0.2009,
+          "yaw": 270,
+          "metres": 378.1064
+        }
+      }
+    },
+    {
+      "atMs": 193361.6,
+      "dt": 76.3,
+      "step": "repair",
+      "unity": {
+        "endMs": 193437.4,
+        "dt": 76,
+        "frame": 30298
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 193264.5,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 30281,
+        "phase": "reach",
+        "progress": 0.399831,
+        "car": {
+          "x": 26.58,
+          "z": -342.55,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 378.1073
+        }
+      },
+      "after": {
+        "at": 193437.2,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 30298,
+        "phase": "reach",
+        "progress": 0.407039,
+        "car": {
+          "x": 26.58,
+          "z": -342.55,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 378.1073
+        }
+      }
+    },
+    {
+      "atMs": 208552.8,
+      "dt": 89.9,
+      "step": "repair",
+      "unity": {
+        "endMs": 208642.3,
+        "dt": 88,
+        "frame": 32770
+      },
+      "longTaskMs": [
+        82
+      ],
+      "screenshot": [],
+      "handoff": [
+        "CAR_001"
+      ],
+      "before": {
+        "at": 208478.5,
+        "step": "repair",
+        "id": "CAR_002",
+        "frame": 32757,
+        "phase": "",
+        "progress": 1,
+        "car": {
+          "x": 26.58,
+          "z": -342.55,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 378.1073
+        }
+      },
+      "after": {
+        "at": 208655.9,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 32771,
+        "phase": "",
+        "progress": 0,
+        "car": {
+          "x": -5.35,
+          "z": -27,
+          "speed": 0,
+          "yaw": 179.0511,
+          "metres": 0
+        }
+      }
+    },
+    {
+      "atMs": 208657.2,
+      "dt": 112.8,
+      "step": "wash_trip",
+      "unity": {
+        "endMs": 208769.5,
+        "dt": 112,
+        "frame": 32773
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [
+        "CAR_001"
+      ],
+      "before": {
+        "at": 208655.9,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 32771,
+        "phase": "",
+        "progress": 0,
+        "car": {
+          "x": -5.35,
+          "z": -27,
+          "speed": 0,
+          "yaw": 179.0511,
+          "metres": 0
+        }
+      },
+      "after": {
+        "at": 208769.2,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 32773,
+        "phase": "",
+        "progress": 0.002648,
+        "car": {
+          "x": -5.35,
+          "z": -27.0001,
+          "speed": 0.0097,
+          "yaw": 179.0511,
+          "metres": 0.0001
+        }
+      }
+    },
+    {
+      "atMs": 224399.2,
+      "dt": 188.0,
+      "step": "wash_trip",
+      "unity": {
+        "endMs": 224586.6,
+        "dt": 187,
+        "frame": 35341
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 224320.3,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 35327,
+        "phase": "",
+        "progress": 0.394838,
+        "car": {
+          "x": -3.4423,
+          "z": -142.1745,
+          "speed": 40,
+          "yaw": 179.0511,
+          "metres": 115.1903
+        }
+      },
+      "after": {
+        "at": 224586.8,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 35341,
+        "phase": "",
+        "progress": 0.399352,
+        "car": {
+          "x": -3.4094,
+          "z": -144.1631,
+          "speed": 40,
+          "yaw": 179.0511,
+          "metres": 117.1792
+        }
+      }
+    },
+    {
+      "atMs": 242904.9,
+      "dt": 55.6,
+      "step": "wash_trip",
+      "unity": {
+        "endMs": 242959.8,
+        "dt": 55,
+        "frame": 38292
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 242844.1,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 38281,
+        "phase": "",
+        "progress": 0.859811,
+        "car": {
+          "x": -0.2026,
+          "z": -337.7653,
+          "speed": 21.6013,
+          "yaw": 179.0511,
+          "metres": 310.8079
+        }
+      },
+      "after": {
+        "at": 242959.9,
+        "step": "wash_trip",
+        "id": "CAR_001",
+        "frame": 38292,
+        "phase": "",
+        "progress": 0.862711,
+        "car": {
+          "x": -0.1914,
+          "z": -338.4444,
+          "speed": 20.9196,
+          "yaw": 179.0511,
+          "metres": 311.4871
+        }
+      }
+    },
+    {
+      "atMs": 268411.1,
+      "dt": 64.1,
+      "step": "wash",
+      "unity": {
+        "endMs": 268474.7,
+        "dt": 63,
+        "frame": 42440
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 268380.6,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 42434,
+        "phase": "extendL",
+        "progress": 0.103458,
+        "car": {
+          "x": 13,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 352.1162
+        }
+      },
+      "after": {
+        "at": 268481.0,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 42441,
+        "phase": "extendL",
+        "progress": 0.104996,
+        "car": {
+          "x": 13,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 352.1162
+        }
+      }
+    },
+    {
+      "atMs": 271702.0,
+      "dt": 132.3,
+      "step": "wash",
+      "unity": {
+        "endMs": 271834.0,
+        "dt": 131,
+        "frame": 42963
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 271671.7,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 42957,
+        "phase": "rotateL",
+        "progress": 0.153572,
+        "car": {
+          "x": 13,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 352.1162
+        }
+      },
+      "after": {
+        "at": 271833.8,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 42963,
+        "phase": "rotateL",
+        "progress": 0.155567,
+        "car": {
+          "x": 13,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 352.1162
+        }
+      }
+    },
+    {
+      "atMs": 301010.2,
+      "dt": 189.7,
+      "step": "wash",
+      "unity": {
+        "endMs": 301199.2,
+        "dt": 189,
+        "frame": 47721
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 300979.5,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 47715,
+        "phase": "raiseR",
+        "progress": 0.599528,
+        "car": {
+          "x": 15.9,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 355.0162
+        }
+      },
+      "after": {
+        "at": 301199.5,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 47721,
+        "phase": "raiseR",
+        "progress": 0.601523,
+        "car": {
+          "x": 15.9,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 355.0162
+        }
+      }
+    },
+    {
+      "atMs": 309537.2,
+      "dt": 51.2,
+      "step": "wash",
+      "unity": {
+        "endMs": 309587.7,
+        "dt": 50,
+        "frame": 49080
+      },
+      "longTaskMs": [],
+      "screenshot": [],
+      "handoff": [],
+      "before": {
+        "at": 309537.0,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 49079,
+        "phase": "down",
+        "progress": 0.72853,
+        "car": {
+          "x": 15.9,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 355.0162
+        }
+      },
+      "after": {
+        "at": 309643.0,
+        "step": "wash",
+        "id": "CAR_001",
+        "frame": 49088,
+        "phase": "down",
+        "progress": 0.730129,
+        "car": {
+          "x": 15.9,
+          "z": -349.226,
+          "speed": 0,
+          "yaw": 270,
+          "metres": 355.0162
+        }
+      }
+    }
+  ]
+}

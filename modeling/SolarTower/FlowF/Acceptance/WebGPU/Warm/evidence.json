@@ -1,0 +1,1644 @@
+{
+  "run": "check-hhxfgjuk",
+  "start": "2026-12-30T15:29:43.828+08:00",
+  "end": "2026-12-30T15:35:48.099+08:00",
+  "summarySHA256": "cc7cab8e2837880fd52958598dbcd5fd29e6e34fed513d0947e9ea830e71143f",
+  "manifest": {
+    "edition": "wash-c",
+    "schema": 1,
+    "api": "WebGPU",
+    "sha256": {
+      "Build/webgpu.loader.js": "cfc2836909bfc6f6169e549f8217805b3e7b7a9b3d8df3eb142e38e75fdd9000",
+      "Build/webgpu.data": "3db2dc771008e360ef74f7b3211f8985748fa336bb36f4d7a9fb4bfb9fedd666",
+      "Build/webgpu.framework.js": "33243a3e95f614cedff7b55cb8269ac2d4db0b029e56a9acd2ae4d4b2245ce30",
+      "Build/webgpu.wasm": "a0da9a268a834fce1b756651082d61b431bb525be347f4e0d6b8512073d04c15"
+    },
+    "webSha256": {
+      "assets/index-6r4mnaiE.js": "c4b9178ce82f2b73c9b3f99617d18134482c6d2a06a98f29fafdbdddb2214daf",
+      "assets/index-CzCdtqaH.css": "0b74ca41bbeda06916a5beab1537db0330f1f95eb4931d3063bf4e63d6ec4a61",
+      "assets/studio-CEPO3gu7.js": "1d7445369c81f398866c5e0ac34ab7dc3182c4da694f27934bdaa375e2ce99c4",
+      "index.html": "2c1aa41bf272b33e964be9662d418477f0c34809d2efa290f0fa408400910eb6",
+      "mark.svg": "e505b4d61ded1a22e42f47ae000ce6bf132638900ca2d6511accc8c3f719614f"
+    },
+    "buildId": "7b8c009b30eb2be8",
+    "streamingAssetsUrl": "/unity-webgpu/7b8c009b30eb2be8/StreamingAssets",
+    "loaderUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.loader.js",
+    "dataUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.data",
+    "frameworkUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.framework.js",
+    "codeUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.wasm"
+  },
+  "manifestSHA256": "6cb021799cf8d40572f47b55bd952efdb9d6375f516e3e100dd78efc89e077a9",
+  "startPageSHA256": "033fc328ae6782aa0da936abd4b7d09056f578e4ea029a2b9c4ec69b12992879",
+  "scriptHashes": {
+    "accept.py": "d5dacd5b7ba0bd1806d5d910c1e97553703e05c7446f0d778d4a9328ca4ca596",
+    "evidence.py": "7ef30f31e4cb0972fb23d52e26df530e05f29b6fb60fa094c682bcc21d630a56",
+    "hosting.py": "4507f041fa6c1b6d00650183a7083cddc5d451209594b7d8ee76476cec31eb16",
+    "intervals.py": "5d88e41649770de892400c82a26219c7c0f0853bb52c01ab70660d05c3a9f35e",
+    "memory.py": "b7c4823b1b466a2660d55da43cffeab8eb5c3dbd70c3092bae9e38c296e37ce8",
+    "observe.js": "1d837b34697165afe298302d9292b9d3f8da1506ed2ff61cd4345e15976a186c",
+    "routes.py": "84e594e7d5591b10985f8afac9c9f901f3db1aef2ba5d47a37bd8d3d46d9755a"
+  },
+  "edge": "159.0.4402.78",
+  "nvml": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "device": {
+    "canvas": "car-canvas-1",
+    "vendor": "nvidia",
+    "architecture": "lovelace",
+    "description": "",
+    "device": "",
+    "fallback": false,
+    "format": "bgra8unorm"
+  },
+  "adapter": {
+    "mode": "sim",
+    "replay": null,
+    "ingestAuth": "disabled"
+  },
+  "retained": "CAR_003",
+  "checks": [
+    "Both orders completed and displayed",
+    "Reset tasks on replay",
+    "Pause while frames continue",
+    "Retain vehicle on exit",
+    "No runtime, network or device errors",
+    "Own simulator and Edge closed, existing pointer unchanged",
+    "Actual canvas reports NVIDIA and explicit non-fallback",
+    "Preparation clicks, exactly one automated start, replay, pause, resume, exit",
+    "Preparation reached pickup bed with no lock or reset",
+    "Real vehicle switch before main flow",
+    "No early task completion",
+    "Preparation cover removed",
+    "Whole first run, all 14 steps in order, continuous",
+    "Cinema quality reported across playback",
+    "Fault then dirt, verified repair precedes cleaning",
+    "Stationary east scan at expected location",
+    "Projected east pin before dispatch",
+    "Stationary west scan at expected location",
+    "Projected west pin before dispatch",
+    "CAR_002 activated via real ApplyState and spawned at gate",
+    "CAR_002 covered until bound",
+    "Rover gives way at X -20",
+    "CAR_001 activated via real ApplyState and spawned at gate",
+    "CAR_001 covered until bound",
+    "Engaged at zero, 90 degrees, full 24 s service",
+    "Physical wet sweep up",
+    "Physical wet sweep down",
+    "Washed to 100% coverage and stowed"
+  ],
+  "issues": [],
+  "shots": {
+    "01-rover": {
+      "sha256": "2bab2c8843f3018aac365a3d1893bd58c11d10ee046e7c7c6fe951c93b34abdc",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        4373.4,
+        4590.0
+      ],
+      "firstStep": "patrol",
+      "lastStep": "patrol"
+    },
+    "02-inspect": {
+      "sha256": "b63b719b03ec157e4ece6a2d6550cd12c3dd743948cc906f416fbbe0dac79fdd",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        97689.6,
+        97943.9
+      ],
+      "firstStep": "inspect_east",
+      "lastStep": "inspect_east"
+    },
+    "03-fault": {
+      "sha256": "a6e61f11e9976cb81bd40ce8c8c9143f7374b9de6448e4e6667dc9d113994c67",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        99461.3,
+        99707.6
+      ],
+      "firstStep": "to_west",
+      "lastStep": "to_west"
+    },
+    "04-dirt": {
+      "sha256": "e76c1e246a2ed6c13fb00c1c1a85fae50d223d28584704204b619faebe1c10bb",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        114184.1,
+        114422.3
+      ],
+      "firstStep": "clear",
+      "lastStep": "clear"
+    },
+    "05-pickup": {
+      "sha256": "1c292af478c3ffe3ca5ba85d4b86ef511268548d4652bbd4d0b85f32a0c296fd",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        131826.9,
+        132045.0
+      ],
+      "firstStep": "repair_trip",
+      "lastStep": "repair_trip"
+    },
+    "06-axis": {
+      "sha256": "981abe4dd676a96fb4e4678244a0dbb324e8421b28ce3556873c1130b9f7dbff",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        191819.0,
+        192036.9
+      ],
+      "firstStep": "repair",
+      "lastStep": "repair"
+    },
+    "07-lock": {
+      "sha256": "20fbd238c6c7c29079b049ee436550f650bdab7060aa948c6413d72161623c47",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        199827.7,
+        200046.7
+      ],
+      "firstStep": "repair",
+      "lastStep": "repair"
+    },
+    "08-washer": {
+      "sha256": "a7b3fe01cd2130a7b57d2eaab216d2ccc1ad23350ff04d9e2ed312f9379b6b26",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        211093.1,
+        211311.6
+      ],
+      "firstStep": "wash_trip",
+      "lastStep": "wash_trip"
+    },
+    "09-up": {
+      "sha256": "b37fd1799b20f994f89769161956e670000a25cbc72208022440b119042ac2ed",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        274742.5,
+        274937.9
+      ],
+      "firstStep": "wash",
+      "lastStep": "wash"
+    },
+    "10-shift": {
+      "sha256": "55e17b8a66a5b0cc84a1c13586f2345bcf286a6e6e92e0d5556f8bdc4ea18a75",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        292349.2,
+        292551.0
+      ],
+      "firstStep": "wash",
+      "lastStep": "wash"
+    },
+    "11-down": {
+      "sha256": "f94c59a41e1005bee6256927adeec862861c9750702fc1d2a763e627b00ab5cc",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        306877.0,
+        307078.3
+      ],
+      "firstStep": "wash",
+      "lastStep": "wash"
+    },
+    "12-finish": {
+      "sha256": "3f1a2e383a1d4aa4720310588ec5a25b41e4515cde1c24cdb4f75b4849a3f82f",
+      "size": [
+        960,
+        576
+      ],
+      "capture": [
+        332245.6,
+        332446.1
+      ],
+      "firstStep": "done",
+      "lastStep": "done"
+    }
+  },
+  "proceduralPass": true,
+  "sourceFiles": {
+    "trace.jsonl": "9414b7eb49d01fe14313c7f4f13aa84e867e15810717081017af144342af6803",
+    "memory.jsonl": "98b562b5d00314ac0663ddc728a8cb9966380f3b2566ab7aecb72f3af16d0b5c",
+    "console.jsonl": "778234d573192dda3be2f81f3f7fa14a576b5f29665ea5528dac3b2587b19191"
+  },
+  "http": {
+    "requests": 54,
+    "method": {
+      "GET": 54
+    },
+    "status": {
+      "200": 54
+    },
+    "adapterRequests": 7,
+    "blocked": [],
+    "api": [
+      [
+        "2026-12-30T15:29:44.981+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:29:44.988+08:00",
+        "/api/events",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:29:47.986+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:30:01.760+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:30:02.996+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:30:06.603+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:30:06.616+08:00",
+        "/api/events",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:30:06.664+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:30:07.173+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:30:09.612+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:30:24.617+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:30:39.624+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:30:54.632+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:31:09.642+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:31:24.650+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:31:39.669+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:31:54.695+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:32:09.711+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:32:17.089+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:32:17.102+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:32:17.102+08:00",
+        "/api/events",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:32:20.098+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:32:35.104+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:32:50.116+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:33:05.124+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:33:20.132+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:33:35.143+08:00",
+        "/api/state",
+        "vehicleId=CAR_002"
+      ],
+      [
+        "2026-12-30T15:33:35.733+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:33:35.820+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:33:35.821+08:00",
+        "/api/events",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:33:38.741+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:33:53.751+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:34:08.757+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:34:23.766+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:34:38.773+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:34:53.785+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:35:08.808+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:35:23.820+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:35:38.829+08:00",
+        "/api/state",
+        "vehicleId=CAR_001"
+      ],
+      [
+        "2026-12-30T15:35:40.806+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:35:40.815+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:35:40.828+08:00",
+        "/api/adapter",
+        ""
+      ],
+      [
+        "2026-12-30T15:35:40.828+08:00",
+        "/api/events",
+        "vehicleId=CAR_003"
+      ],
+      [
+        "2026-12-30T15:35:43.820+08:00",
+        "/api/state",
+        "vehicleId=CAR_003"
+      ]
+    ]
+  },
+  "runtime": {
+    "closed": true,
+    "serverClosed": true,
+    "usageAfter": {
+      "edgeCount": 0,
+      "edgePrivate": 0,
+      "edgeRssSum": 0,
+      "allPrivate": 75104256
+    },
+    "errors": [],
+    "faults": [],
+    "warnings": [
+      "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+    ],
+    "downloads": [],
+    "beforePointer": "0b17372878916dcc6b2fe62f75cabea908c1fcbb380085f8a335ede6ac63eb9f",
+    "afterPointer": "0b17372878916dcc6b2fe62f75cabea908c1fcbb380085f8a335ede6ac63eb9f"
+  },
+  "clicks": [
+    [
+      16837.2,
+      "click",
+      "station-repair",
+      false
+    ],
+    [
+      21699.8,
+      "click",
+      "repair-exit",
+      false
+    ],
+    [
+      21711.6,
+      "click",
+      "vehicle-CAR_003",
+      false
+    ],
+    [
+      21751.7,
+      "click",
+      "drive-open",
+      false
+    ],
+    [
+      21908.2,
+      "click",
+      "station-flow",
+      false
+    ],
+    [
+      355542.3,
+      "click",
+      "flow-replay",
+      true
+    ],
+    [
+      360292.5,
+      "click",
+      "flow-pause",
+      true
+    ],
+    [
+      361532,
+      "click",
+      "flow-pause",
+      true
+    ],
+    [
+      361797.6,
+      "click",
+      "flow-exit",
+      true
+    ]
+  ],
+  "preparation": {
+    "events": [
+      [
+        100.2,
+        "warm",
+        {
+          "phase": "loading",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在加载电站与模拟车辆\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": null,
+          "mode": null,
+          "clock": null,
+          "normal": false,
+          "applied": null,
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        6521.2,
+        "warm",
+        {
+          "phase": "loading",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在加载电站与模拟车辆\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "normal",
+          "mode": null,
+          "clock": null,
+          "normal": true,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        16837.7,
+        "warm",
+        {
+          "phase": "repair",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在准备六轴检修镜头\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "normal",
+          "mode": null,
+          "clock": null,
+          "normal": true,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        16839.3,
+        "warm",
+        {
+          "phase": "repair",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在准备六轴检修镜头\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "repair",
+          "mode": null,
+          "clock": null,
+          "normal": false,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21700,
+        "warm",
+        {
+          "phase": "return",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在返回基地\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "repair",
+          "mode": null,
+          "clock": 0.007000000216066837,
+          "normal": false,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21702.2,
+        "warm",
+        {
+          "phase": "return",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在返回基地\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "normal",
+          "mode": null,
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21712.3,
+        "warm",
+        {
+          "phase": "switch",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在接入无人巡检车\n  转为手动操作\n",
+          "car": "CAR_002",
+          "view": "normal",
+          "mode": null,
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21713.4,
+        "warm",
+        {
+          "phase": "switch",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在接入无人巡检车\n  转为手动操作\n",
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": null,
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_002",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21751.9,
+        "warm",
+        {
+          "phase": "drive",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在确认巡检路线\n  转为手动操作\n",
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": null,
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_003",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21801.7,
+        "warm",
+        {
+          "phase": "drive",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  正在确认巡检路线\n  转为手动操作\n",
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": "manual",
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_003",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21908.8,
+        "warm",
+        {
+          "phase": "flow",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  开始全流程展示\n  转为手动操作\n",
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": "manual",
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_003",
+          "visible": true,
+          "active": false,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        21910.3,
+        "warm",
+        {
+          "phase": "flow",
+          "msg": "\n  \n  塔式熔盐光热电站\n  无人巡检　·　六轴检修　·　双道清洗\n  开始全流程展示\n  转为手动操作\n",
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": "manual",
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_003",
+          "visible": true,
+          "active": true,
+          "title": "光热电站 · 全流程展示"
+        }
+      ],
+      [
+        22010.1,
+        "warm",
+        {
+          "phase": "",
+          "msg": null,
+          "car": "CAR_003",
+          "view": "normal",
+          "mode": "manual",
+          "clock": 0.007000000216066837,
+          "normal": true,
+          "applied": "CAR_003",
+          "visible": false,
+          "active": true,
+          "title": "光热电站 · 全流程展示"
+        }
+      ]
+    ],
+    "clockBounds": [
+      0,
+      6.65
+    ],
+    "receipts": 11,
+    "startMs": 21908.2,
+    "repairTexture": {
+      "frames": 66,
+      "ms": 4815.2,
+      "fps": 13.499,
+      "p95": 48.8,
+      "p99": 120.7,
+      "max": 4093.4,
+      "atLeast50ms": 4
+    },
+    "routes": [
+      "CAR_002",
+      "CAR_003"
+    ]
+  },
+  "phases": [
+    "intro",
+    "patrol",
+    "inspect_east",
+    "to_west",
+    "inspect_west",
+    "clear",
+    "repair_trip",
+    "repair_align",
+    "repair",
+    "wash_trip",
+    "wash_align",
+    "wash",
+    "finish",
+    "done"
+  ],
+  "timesMs": {
+    "firstFrame": 2092.3,
+    "entryClick": 21908.2,
+    "toFlow": 393.0,
+    "toDone": 332450.2,
+    "mainDuration": 332057.2,
+    "vehicleSamples": 3194,
+    "uiChanges": 52
+  },
+  "steps": {
+    "intro": {
+      "startMs": 0.0,
+      "durationMs": 1598.8,
+      "samples": 16,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 6.95,
+        "z": -27,
+        "speed": 0,
+        "yaw": 181.2327,
+        "metres": 0
+      },
+      "last": {
+        "x": 6.95,
+        "z": -27,
+        "speed": 0,
+        "yaw": 181.2327,
+        "metres": 0
+      },
+      "orders": [
+        "unknown/unknown"
+      ],
+      "flowProgress": [
+        0,
+        0.987501
+      ],
+      "textures": {
+        "frames": 219,
+        "ms": 1590.4,
+        "fps": 137.072,
+        "p95": 7.1,
+        "p99": 37.7,
+        "max": 74.8,
+        "atLeast50ms": 1
+      }
+    },
+    "patrol": {
+      "startMs": 1598.8,
+      "durationMs": 94632.1,
+      "samples": 911,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 6.95,
+        "z": -27,
+        "speed": 0,
+        "yaw": 181.2327,
+        "metres": 0
+      },
+      "last": {
+        "x": 28,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0.0256,
+        "metres": 351.0748
+      },
+      "orders": [
+        "unknown/unknown"
+      ],
+      "flowProgress": [
+        0,
+        0.999303
+      ],
+      "textures": {
+        "frames": 15116,
+        "ms": 94625.0,
+        "fps": 159.736,
+        "p95": 6.9,
+        "p99": 8.7,
+        "max": 491.9,
+        "atLeast50ms": 5
+      }
+    },
+    "inspect_east": {
+      "startMs": 96230.9,
+      "durationMs": 3002.1,
+      "samples": 30,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 28,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 351.0748
+      },
+      "last": {
+        "x": 28,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 351.0748
+      },
+      "orders": [
+        "unknown/unknown"
+      ],
+      "flowProgress": [
+        0,
+        0.992334
+      ],
+      "textures": {
+        "frames": 431,
+        "ms": 2995.0,
+        "fps": 143.573,
+        "p95": 8.3,
+        "p99": 10.3,
+        "max": 23.1,
+        "atLeast50ms": 0
+      }
+    },
+    "to_west": {
+      "startMs": 99233.0,
+      "durationMs": 11784.3,
+      "samples": 115,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 28,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 351.0748
+      },
+      "last": {
+        "x": 16,
+        "z": -350,
+        "speed": 0,
+        "yaw": 359.9981,
+        "metres": 363.0748
+      },
+      "orders": [
+        "pending/unknown"
+      ],
+      "flowProgress": [
+        0,
+        0.997675
+      ],
+      "textures": {
+        "frames": 1758,
+        "ms": 11772.0,
+        "fps": 149.252,
+        "p95": 8.2,
+        "p99": 9.5,
+        "max": 22.2,
+        "atLeast50ms": 0
+      }
+    },
+    "inspect_west": {
+      "startMs": 111017.3,
+      "durationMs": 3003.3,
+      "samples": 30,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 16,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 363.0748
+      },
+      "last": {
+        "x": 16,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 363.0748
+      },
+      "orders": [
+        "pending/unknown"
+      ],
+      "flowProgress": [
+        0,
+        0.993999
+      ],
+      "textures": {
+        "frames": 438,
+        "ms": 2997.1,
+        "fps": 145.808,
+        "p95": 7.9,
+        "p99": 8.4,
+        "max": 15.5,
+        "atLeast50ms": 0
+      }
+    },
+    "clear": {
+      "startMs": 114020.6,
+      "durationMs": 15911.7,
+      "samples": 155,
+      "vehicleId": "CAR_003",
+      "first": {
+        "x": 16,
+        "z": -350,
+        "speed": 0,
+        "yaw": 0,
+        "metres": 363.0748
+      },
+      "last": {
+        "x": -20,
+        "z": -350,
+        "speed": 0,
+        "yaw": 270,
+        "metres": 399.0748
+      },
+      "orders": [
+        "pending/pending"
+      ],
+      "flowProgress": [
+        0,
+        1
+      ],
+      "textures": {
+        "frames": 2446,
+        "ms": 15908.6,
+        "fps": 153.69,
+        "p95": 8.2,
+        "p99": 11.9,
+        "max": 21.8,
+        "atLeast50ms": 0
+      }
+    },
+    "repair_trip": {
+      "startMs": 129932.3,
+      "durationMs": 30611.8,
+      "samples": 291,
+      "vehicleId": "CAR_002",
+      "first": {
+        "x": 4.7,
+        "z": -27,
+        "speed": 0,
+        "yaw": 180.8337,
+        "metres": 0
+      },
+      "last": {
+        "x": 0.0,
+        "z": -349.9999,
+        "speed": 0.0138,
+        "yaw": 180.8337,
+        "metres": 323.0341
+      },
+      "orders": [
+        "pending/pending"
+      ],
+      "flowProgress": [
+        0,
+        0.997142
+      ],
+      "textures": {
+        "frames": 4897,
+        "ms": 30601.7,
+        "fps": 159.991,
+        "p95": 6.5,
+        "p99": 7.2,
+        "max": 757.2,
+        "atLeast50ms": 1
+      }
+    },
+    "repair_align": {
+      "startMs": 160544.1,
+      "durationMs": 21134.3,
+      "samples": 199,
+      "vehicleId": "CAR_002",
+      "first": {
+        "x": 0,
+        "z": -350,
+        "speed": 0,
+        "yaw": 180.8337,
+        "metres": 323.0342
+      },
+      "last": {
+        "x": 34.98,
+        "z": -342.55,
+        "speed": 0,
+        "yaw": 270,
+        "metres": 369.7073
+      },
+      "orders": [
+        "pending/pending"
+      ],
+      "flowProgress": [
+        0,
+        0.997471
+      ],
+      "textures": {
+        "frames": 3346,
+        "ms": 21127.8,
+        "fps": 158.322,
+        "p95": 6.5,
+        "p99": 7.1,
+        "max": 770.1,
+        "atLeast50ms": 1
+      }
+    },
+    "repair": {
+      "startMs": 181678.4,
+      "durationMs": 26977.5,
+      "samples": 239,
+      "vehicleId": "CAR_002",
+      "first": {
+        "x": 34.98,
+        "z": -342.55,
+        "speed": 0.0001,
+        "yaw": 270,
+        "metres": 369.7073
+      },
+      "last": {
+        "x": 26.58,
+        "z": -342.55,
+        "speed": 0,
+        "yaw": 270,
+        "metres": 378.1073
+      },
+      "orders": [
+        "active/pending",
+        "done/pending"
+      ],
+      "flowProgress": [
+        0.00025,
+        1
+      ],
+      "textures": {
+        "frames": 3994,
+        "ms": 26973.7,
+        "fps": 148.033,
+        "p95": 6.6,
+        "p99": 9.4,
+        "max": 2018.4,
+        "atLeast50ms": 4
+      }
+    },
+    "wash_trip": {
+      "startMs": 208655.9,
+      "durationMs": 39747.1,
+      "samples": 384,
+      "vehicleId": "CAR_001",
+      "first": {
+        "x": -5.35,
+        "z": -27,
+        "speed": 0,
+        "yaw": 179.0511,
+        "metres": 0
+      },
+      "last": {
+        "x": -0.0,
+        "z": -349.9999,
+        "speed": 0.0073,
+        "yaw": 179.0511,
+        "metres": 323.0443
+      },
+      "orders": [
+        "done/pending"
+      ],
+      "flowProgress": [
+        0,
+        0.997712
+      ],
+      "textures": {
+        "frames": 6411,
+        "ms": 39739.8,
+        "fps": 161.299,
+        "p95": 6.7,
+        "p99": 10.0,
+        "max": 188.0,
+        "atLeast50ms": 3
+      }
+    },
+    "wash_align": {
+      "startMs": 248403.0,
+      "durationMs": 13192.2,
+      "samples": 128,
+      "vehicleId": "CAR_001",
+      "first": {
+        "x": 0,
+        "z": -350,
+        "speed": 0,
+        "yaw": 179.0511,
+        "metres": 323.0443
+      },
+      "last": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 349.8322
+      },
+      "orders": [
+        "done/pending"
+      ],
+      "flowProgress": [
+        0,
+        0.993156
+      ],
+      "textures": {
+        "frames": 2149,
+        "ms": 13184.9,
+        "fps": 162.914,
+        "p95": 6.7,
+        "p99": 7.9,
+        "max": 15.5,
+        "atLeast50ms": 0
+      }
+    },
+    "wash": {
+      "startMs": 261595.2,
+      "durationMs": 67860.1,
+      "samples": 658,
+      "vehicleId": "CAR_001",
+      "first": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0.0187,
+        "yaw": 267.8767,
+        "metres": 349.8322
+      },
+      "last": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 360.2003
+      },
+      "orders": [
+        "done/active"
+      ],
+      "flowProgress": [
+        9.1e-05,
+        1
+      ],
+      "textures": {
+        "frames": 10988,
+        "ms": 67853.8,
+        "fps": 161.922,
+        "p95": 6.7,
+        "p99": 8.6,
+        "max": 189.7,
+        "atLeast50ms": 4
+      }
+    },
+    "finish": {
+      "startMs": 329455.3,
+      "durationMs": 2601.9,
+      "samples": 26,
+      "vehicleId": "CAR_001",
+      "first": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 360.2003
+      },
+      "last": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 360.2003
+      },
+      "orders": [
+        "done/done"
+      ],
+      "flowProgress": [
+        0,
+        0.988849
+      ],
+      "textures": {
+        "frames": 427,
+        "ms": 2595.3,
+        "fps": 164.143,
+        "p95": 6.4,
+        "p99": 7.5,
+        "max": 15.1,
+        "atLeast50ms": 0
+      }
+    },
+    "done": {
+      "startMs": 332057.2,
+      "durationMs": 1183.9,
+      "samples": 12,
+      "vehicleId": "CAR_001",
+      "first": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 360.2003
+      },
+      "last": {
+        "x": 12.8985,
+        "z": -349.2796,
+        "speed": 0,
+        "yaw": 267.8767,
+        "metres": 360.2003
+      },
+      "orders": [
+        "done/done"
+      ],
+      "flowProgress": [
+        1,
+        1
+      ],
+      "textures": {
+        "frames": 0
+      }
+    }
+  },
+  "textures": {
+    "frames": 52620,
+    "ms": 332048.9,
+    "fps": 158.468,
+    "p95": 7.0,
+    "p99": 9.0,
+    "max": 2018.4,
+    "atLeast50ms": 19
+  },
+  "over100ms": [
+    {
+      "at": 26779.9,
+      "duration": 194.5,
+      "step": "patrol"
+    },
+    {
+      "at": 85382.1,
+      "duration": 491.9,
+      "step": "patrol"
+    },
+    {
+      "at": 85885.9,
+      "duration": 421.1,
+      "step": "patrol"
+    },
+    {
+      "at": 155890.2,
+      "duration": 757.2,
+      "step": "repair_trip"
+    },
+    {
+      "at": 163429.4,
+      "duration": 770.1,
+      "step": "repair_align"
+    },
+    {
+      "at": 183514.3,
+      "duration": 2018.4,
+      "step": "repair"
+    },
+    {
+      "at": 188038.1,
+      "duration": 178.5,
+      "step": "repair"
+    },
+    {
+      "at": 208657.2,
+      "duration": 112.8,
+      "step": "wash_trip"
+    },
+    {
+      "at": 224399.2,
+      "duration": 188.0,
+      "step": "wash_trip"
+    },
+    {
+      "at": 271702.0,
+      "duration": 132.3,
+      "step": "wash"
+    },
+    {
+      "at": 301010.2,
+      "duration": 189.7,
+      "step": "wash"
+    }
+  ],
+  "longTasks": [
+    [
+      230952.7,
+      [
+        230857.69999998808,
+        82
+      ]
+    ]
+  ],
+  "metrics": {
+    "reportedFps": [
+      21.973288,
+      165.834167
+    ],
+    "dimensions": {
+      "2160x1296": 331
+    },
+    "drawCalls": [
+      9,
+      149
+    ],
+    "renderSamples": 331
+  },
+  "reportedOrders": [
+    "unknown/unknown",
+    "pending/unknown",
+    "pending/pending",
+    "active/pending",
+    "done/pending",
+    "done/active",
+    "done/done"
+  ],
+  "eastMarker": {
+    "first": {
+      "visible": true,
+      "cover": "",
+      "orders": [
+        "pending",
+        "unknown"
+      ],
+      "shown": [
+        "flow-east"
+      ],
+      "paused": "false",
+      "text": "前往西镜",
+      "vehicle": "07无人巡检车",
+      "step": "to_west",
+      "id": "CAR_003",
+      "next": "",
+      "frame": 15893
+    },
+    "last": {
+      "visible": true,
+      "cover": "",
+      "orders": [
+        "done",
+        "done"
+      ],
+      "shown": [
+        "flow-west",
+        "flow-east"
+      ],
+      "paused": null,
+      "text": "两项工单已完成",
+      "vehicle": "10镜面清洗车",
+      "step": "done",
+      "id": "CAR_001",
+      "next": "",
+      "frame": 52747
+    }
+  },
+  "westMarker": {
+    "first": {
+      "visible": true,
+      "cover": "",
+      "orders": [
+        "pending",
+        "pending"
+      ],
+      "shown": [
+        "flow-west",
+        "flow-east"
+      ],
+      "paused": "false",
+      "text": "巡检车驶离工位",
+      "vehicle": "07无人巡检车",
+      "step": "clear",
+      "id": "CAR_003",
+      "next": "",
+      "frame": 18089
+    },
+    "last": {
+      "visible": true,
+      "cover": "",
+      "orders": [
+        "done",
+        "done"
+      ],
+      "shown": [
+        "flow-west",
+        "flow-east"
+      ],
+      "paused": null,
+      "text": "两项工单已完成",
+      "vehicle": "10镜面清洗车",
+      "step": "done",
+      "id": "CAR_001",
+      "next": "",
+      "frame": 52747
+    }
+  },
+  "transfers": [
+    {
+      "target": "CAR_002",
+      "waitMs": 410.1,
+      "sent": 20467,
+      "accepted": 20534,
+      "outgoing": {
+        "x": -20,
+        "z": -350,
+        "speed": 0,
+        "yaw": 270,
+        "metres": 399.0748
+      },
+      "incoming": {
+        "x": 4.7,
+        "z": -27,
+        "speed": 0,
+        "yaw": 180.8337,
+        "metres": 0
+      },
+      "cover": [
+        151826.3,
+        152234.2
+      ],
+      "uncovered": 152543.1
+    },
+    {
+      "target": "CAR_001",
+      "waitMs": 486.7,
+      "sent": 32706,
+      "accepted": 32771,
+      "outgoing": {
+        "x": 26.58,
+        "z": -342.55,
+        "speed": 0,
+        "yaw": 270,
+        "metres": 378.1073
+      },
+      "incoming": {
+        "x": -5.35,
+        "z": -27,
+        "speed": 0,
+        "yaw": 179.0511,
+        "metres": 0
+      },
+      "cover": [
+        230475.4,
+        230957.7
+      ],
+      "uncovered": 231278.1
+    }
+  ],
+  "repair": {
+    "samples": 269,
+    "engaged": 22,
+    "times": [
+      0.006,
+      24
+    ],
+    "angles": [
+      0,
+      90
+    ],
+    "errorMM": [
+      0.030577,
+      0.030577
+    ]
+  },
+  "washing": {
+    "phases": [
+      "dock",
+      "extendL",
+      "rotateL",
+      "lowerL",
+      "seatL",
+      "up",
+      "unseatL",
+      "stowL",
+      "shift",
+      "extendR",
+      "rotateR",
+      "raiseR",
+      "seatR",
+      "down",
+      "unseatR",
+      "stowR",
+      "home",
+      "done"
+    ],
+    "samples": 538,
+    "coverage": [
+      0,
+      1
+    ],
+    "up": {
+      "count": 59,
+      "rpm": [
+        100,
+        100
+      ],
+      "distanceM": [
+        0.496001,
+        0.49602
+      ],
+      "coverage": [
+        0.006245,
+        0.524323
+      ]
+    },
+    "down": {
+      "count": 59,
+      "rpm": [
+        100,
+        100
+      ],
+      "distanceM": [
+        0.496001,
+        0.496024
+      ],
+      "coverage": [
+        0.529989,
+        1
+      ]
+    }
+  },
+  "memoryMiB": {
+    "edgePrivate": 5601.5,
+    "allPrivate": 5782.3,
+    "commitFree": 1171.9,
+    "physicalFree": 2532.2,
+    "diskC": 16553.3,
+    "diskD": 128339.9,
+    "gpuUsed": 2310.7,
+    "gpuFree": 5877.3
+  },
+  "memorySamples": 357,
+  "passed": true
+}
