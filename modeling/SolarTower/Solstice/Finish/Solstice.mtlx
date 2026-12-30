@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materialx version="1.38">
+  <texcoord name="S34_Powder_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Powder_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Powder_UVmetres" />
+    <input name="in2" type="float" value="3.6363636363636362" />
+  </multiply>
+  <image name="S34_Powder_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Powder/Powder_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Powder_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Powder_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Powder/Powder_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Powder_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Powder_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Powder/Powder_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Powder_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Powder_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Powder_Normal" />
+  </normalmap>
+  <extract name="S34_Powder_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Powder_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Powder_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Powder_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Powder_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Powder_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Powder_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Powder_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Powder_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Powder_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Powder_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Powder_Bump" />
+    <input name="coat" type="float" value="0.4" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Powder_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Powder_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Pearl_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Pearl_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Pearl_UVmetres" />
+    <input name="in2" type="float" value="6.4935064935064934" />
+  </multiply>
+  <image name="S34_Pearl_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Pearl/Pearl_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Pearl_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Pearl_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Pearl/Pearl_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Pearl_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Pearl_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Pearl/Pearl_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Pearl_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Pearl_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Pearl_Normal" />
+  </normalmap>
+  <extract name="S34_Pearl_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Pearl_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Pearl_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Pearl_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Pearl_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Pearl_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Pearl_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Pearl_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Pearl_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Pearl_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Pearl_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Pearl_Bump" />
+    <input name="coat" type="float" value="0.58" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Pearl_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Pearl_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Brush_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Brush_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Brush_UVmetres" />
+    <input name="in2" type="float" value="3.048780487804878" />
+  </multiply>
+  <image name="S34_Brush_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Brush/Brush_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Brush_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Brush_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Brush/Brush_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Brush_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Brush_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Brush/Brush_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Brush_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Brush_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Brush_Normal" />
+  </normalmap>
+  <extract name="S34_Brush_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Brush_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Brush_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Brush_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Brush_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Brush_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Brush_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Brush_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Brush_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Brush_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Brush_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Brush_Bump" />
+    <input name="coat" type="float" value="0.0" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Brush_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Brush_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Spangle_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Spangle_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Spangle_UVmetres" />
+    <input name="in2" type="float" value="2.032520325203252" />
+  </multiply>
+  <image name="S34_Spangle_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Spangle/Spangle_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Spangle_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Spangle_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Spangle/Spangle_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Spangle_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Spangle_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Spangle/Spangle_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Spangle_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Spangle_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Spangle_Normal" />
+  </normalmap>
+  <extract name="S34_Spangle_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Spangle_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Spangle_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Spangle_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Spangle_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Spangle_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Spangle_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Spangle_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Spangle_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Spangle_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Spangle_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Spangle_Bump" />
+    <input name="coat" type="float" value="0.0" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Spangle_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Spangle_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Jacket_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Jacket_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Jacket_UVmetres" />
+    <input name="in2" type="float" value="1.0822510822510822" />
+  </multiply>
+  <image name="S34_Jacket_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Jacket/Jacket_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Jacket_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Jacket_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Jacket/Jacket_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Jacket_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Jacket_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Jacket/Jacket_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Jacket_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Jacket_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Jacket_Normal" />
+  </normalmap>
+  <extract name="S34_Jacket_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Jacket_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Jacket_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Jacket_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Jacket_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Jacket_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Jacket_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Jacket_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Jacket_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Jacket_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Jacket_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Jacket_Bump" />
+    <input name="coat" type="float" value="0.0" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Jacket_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Jacket_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Cement_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Cement_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Cement_UVmetres" />
+    <input name="in2" type="float" value="1.1049723756906078" />
+  </multiply>
+  <image name="S34_Cement_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Cement/Cement_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Cement_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Cement_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Cement/Cement_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Cement_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Cement_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Cement/Cement_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Cement_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Cement_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Cement_Normal" />
+  </normalmap>
+  <extract name="S34_Cement_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Cement_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Cement_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Cement_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Cement_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Cement_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Cement_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Cement_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Cement_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Cement_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Cement_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Cement_Bump" />
+    <input name="coat" type="float" value="0.0" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Cement_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Cement_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Glazing_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Glazing_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Glazing_UVmetres" />
+    <input name="in2" type="float" value="0.7299270072992701" />
+  </multiply>
+  <image name="S34_Glazing_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Glazing/Glazing_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Glazing_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Glazing_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Glazing/Glazing_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Glazing_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Glazing_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Glazing/Glazing_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Glazing_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Glazing_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Glazing_Normal" />
+  </normalmap>
+  <extract name="S34_Glazing_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Glazing_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Glazing_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Glazing_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Glazing_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Glazing_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Glazing_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Glazing_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Glazing_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Glazing_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Glazing_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Glazing_Bump" />
+    <input name="coat" type="float" value="0.25" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Glazing_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Glazing_Surface" />
+  </surfacematerial>
+  <texcoord name="S34_Runoff_UVmetres" type="vector2">
+    <input name="index" type="integer" value="0" />
+  </texcoord>
+  <multiply name="S34_Runoff_UV" type="vector2">
+    <input name="in1" type="vector2" nodename="S34_Runoff_UVmetres" />
+    <input name="in2" type="float" value="0.44052863436123346" />
+  </multiply>
+  <image name="S34_Runoff_BaseColor" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="Textures/Runoff/Runoff_BaseColor.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Runoff_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Runoff_Normal" type="vector3">
+    <input name="file" type="filename" value="Textures/Runoff/Runoff_Normal.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Runoff_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <image name="S34_Runoff_ORM" type="vector3">
+    <input name="file" type="filename" value="Textures/Runoff/Runoff_ORM.png" />
+    <input name="texcoord" type="vector2" nodename="S34_Runoff_UV" />
+    <input name="uaddressmode" type="string" value="periodic" />
+    <input name="vaddressmode" type="string" value="periodic" />
+  </image>
+  <normalmap name="S34_Runoff_Bump" type="vector3">
+    <input name="in" type="vector3" nodename="S34_Runoff_Normal" />
+  </normalmap>
+  <extract name="S34_Runoff_Cavity" type="float">
+    <input name="in" type="vector3" nodename="S34_Runoff_ORM" />
+    <input name="index" type="integer" value="0" />
+  </extract>
+  <extract name="S34_Runoff_Roughness" type="float">
+    <input name="in" type="vector3" nodename="S34_Runoff_ORM" />
+    <input name="index" type="integer" value="1" />
+  </extract>
+  <extract name="S34_Runoff_Metalness" type="float">
+    <input name="in" type="vector3" nodename="S34_Runoff_ORM" />
+    <input name="index" type="integer" value="2" />
+  </extract>
+  <standard_surface name="S34_Runoff_Surface" type="surfaceshader">
+    <input name="base" type="float" nodename="S34_Runoff_Cavity" />
+    <input name="base_color" type="color3" nodename="S34_Runoff_BaseColor" />
+    <input name="specular_roughness" type="float" nodename="S34_Runoff_Roughness" />
+    <input name="metalness" type="float" nodename="S34_Runoff_Metalness" />
+    <input name="normal" type="vector3" nodename="S34_Runoff_Bump" />
+    <input name="coat" type="float" value="0.0" />
+    <input name="coat_roughness" type="float" value="0.208" />
+  </standard_surface>
+  <surfacematerial name="S34_Runoff_Material" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="S34_Runoff_Surface" />
+  </surfacematerial>
+</materialx>

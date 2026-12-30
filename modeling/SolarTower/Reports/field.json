@@ -1,0 +1,7 @@
+{
+  "count": 25594,
+  "minimumCentreDistance": 9.710140696948157,
+  "minimumPivotToRoadEdge": 4.6,
+  "sweptRadiusBudget": 4.05,
+  "inspectionArea": 204
+}

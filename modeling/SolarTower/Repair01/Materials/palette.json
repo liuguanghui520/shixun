@@ -1,0 +1,132 @@
+{
+  "periodMetres": 0.25,
+  "channels": [
+    "tintSRGB",
+    "metallic",
+    "roughness",
+    "texture",
+    "normalScale"
+  ],
+  "emission": {
+    "screen": 0.55,
+    "light": 2.3,
+    "green": 1.6
+  },
+  "materials": {
+    "ivory": [
+      "#F1F1EA",
+      0.0,
+      0.343,
+      "pearl",
+      0.47
+    ],
+    "graphite": [
+      "#384552",
+      0.62,
+      0.473,
+      "anodized",
+      0.62
+    ],
+    "rubber": [
+      "#23292F",
+      0.0,
+      0.798,
+      "nitrile",
+      0.71
+    ],
+    "black": [
+      "#171F27",
+      0.08,
+      0.41,
+      "anodized",
+      0.42
+    ],
+    "steel": [
+      "#C6CDD2",
+      0.995,
+      0.32,
+      "brush",
+      0.62
+    ],
+    "alloy": [
+      "#DBE0E2",
+      0.968,
+      0.404,
+      "satin",
+      0.54
+    ],
+    "amber": [
+      "#FF981B",
+      0.0,
+      0.324,
+      "pearl",
+      0.39
+    ],
+    "teal": [
+      "#108793",
+      0.0,
+      0.382,
+      "pearl",
+      0.36
+    ],
+    "lens": [
+      "#0C3447",
+      0.24,
+      0.098,
+      null,
+      0.0
+    ],
+    "screen": [
+      "#43D2DC",
+      0.0,
+      0.196,
+      null,
+      0.0
+    ],
+    "light": [
+      "#9DEEFF",
+      0.0,
+      0.15,
+      null,
+      0.0
+    ],
+    "red": [
+      "#D53424",
+      0.0,
+      0.342,
+      "pearl",
+      0.4
+    ],
+    "green": [
+      "#56F894",
+      0.0,
+      0.185,
+      null,
+      0.0
+    ],
+    "copper": [
+      "#EFA475",
+      0.987,
+      0.326,
+      "brush",
+      0.55
+    ]
+  },
+  "sha256": {
+    "anodized_BaseColor.png": "97bf4d1f63b533e7a9c90499410ea4c06936a1052927bb5d62437081a61ef596",
+    "anodized_Normal.png": "f0547657e933abe55104794dbde6a82f4fbbb5306b7cf97cb8edc0e21dde3294",
+    "anodized_ORM.png": "86822cce87ff6f395a91eb55740645d9d9873c00e67493b3599b56e74f0cb8c3",
+    "brush_BaseColor.png": "2b07c91a92f9bb540ee907b6e3a2083a89d2724d847c297c35f34455f93dbb4f",
+    "brush_Normal.png": "656e9baa1ffef52fd6a4f990b688587179474c17ef2da47ce25c6b117e1ac366",
+    "brush_ORM.png": "bb49d18cbf74702e9cf87b3afba5e1b79d3ad17c30bfa56db156ee419e349c15",
+    "nitrile_BaseColor.png": "7724a9ea2ca4681a091b9b2cd7055294d8e855d2fc044eb6f227e65e286bd3a6",
+    "nitrile_Normal.png": "80d1b7ee451cb439c353a8798677db768a809bbc6b183f6701e2c2b50b184989",
+    "nitrile_ORM.png": "4f863ee134144adb0f5b38f152105664d020f25ece262a2c2bf919208ec68d77",
+    "pearl_BaseColor.png": "2c858a993e8cee5f66e4917f3209bd88b96a86789707be29fbdd8cf1042a8c2e",
+    "pearl_Normal.png": "827f9ce18a7e14deae052223611be86ddfd7bb94fd6e5cadc1d6a46cf1fee7fa",
+    "pearl_ORM.png": "7dc03f9b2f8a1d4932615a2f7b74f1d7b8dc3eedd8e0cc07993a03004614e816",
+    "satin_BaseColor.png": "f6aa587c5dbef329eb93a38da515c3f5d334341ebbadbdac4a8a3c111ca95d6f",
+    "satin_Normal.png": "4963758f7019fc84df69c9eac9adadfb6bf5dd20bc447eb5122f2ed047afbca6",
+    "satin_ORM.png": "1597a3b20350e0d620bac54ca027bf809322dbafc6fd1880894ff7d31fc13658"
+  }
+}

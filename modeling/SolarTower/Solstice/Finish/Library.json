@@ -1,0 +1,104 @@
+{
+  "format": "SFT1",
+  "tile": 640,
+  "layers": [
+    {
+      "layer": 0,
+      "name": "Powder",
+      "side": 4096,
+      "repeat_m": 0.275,
+      "srgb": "E9E9E5",
+      "rough": 0.413,
+      "metal": 0.0,
+      "slopeRange": 0.128,
+      "seed": 403211,
+      "heightRMS_um": 17.4292
+    },
+    {
+      "layer": 1,
+      "name": "Pearl",
+      "side": 4096,
+      "repeat_m": 0.154,
+      "srgb": "F1F1EA",
+      "rough": 0.343,
+      "metal": 0.0,
+      "slopeRange": 0.112,
+      "seed": 411130,
+      "heightRMS_um": 8.0273
+    },
+    {
+      "layer": 2,
+      "name": "Brush",
+      "side": 2048,
+      "repeat_m": 0.328,
+      "srgb": "C5C9CD",
+      "rough": 0.338,
+      "metal": 0.98,
+      "slopeRange": 0.158,
+      "seed": 419049,
+      "heightRMS_um": 7.8628
+    },
+    {
+      "layer": 3,
+      "name": "Spangle",
+      "side": 2048,
+      "repeat_m": 0.492,
+      "srgb": "B8BEC0",
+      "rough": 0.504,
+      "metal": 0.88,
+      "slopeRange": 0.183,
+      "seed": 426968,
+      "heightRMS_um": 24.664
+    },
+    {
+      "layer": 4,
+      "name": "Jacket",
+      "side": 4096,
+      "repeat_m": 0.924,
+      "srgb": "D9DEDD",
+      "rough": 0.38,
+      "metal": 0.68,
+      "slopeRange": 0.122,
+      "seed": 434887,
+      "heightRMS_um": 191.4254
+    },
+    {
+      "layer": 5,
+      "name": "Cement",
+      "side": 2048,
+      "repeat_m": 0.905,
+      "srgb": "BDBAB2",
+      "rough": 0.846,
+      "metal": 0.0,
+      "slopeRange": 0.31,
+      "seed": 442806,
+      "heightRMS_um": 205.5934
+    },
+    {
+      "layer": 6,
+      "name": "Glazing",
+      "side": 2048,
+      "repeat_m": 1.37,
+      "srgb": "1A354E",
+      "rough": 0.151,
+      "metal": 0.31,
+      "slopeRange": 0.061,
+      "seed": 450725,
+      "heightRMS_um": 100.4924
+    },
+    {
+      "layer": 7,
+      "name": "Runoff",
+      "side": 2048,
+      "repeat_m": 2.27,
+      "srgb": "B5A58B",
+      "rough": 0.602,
+      "metal": 0.0,
+      "slopeRange": 0.164,
+      "seed": 458644,
+      "heightRMS_um": 15.6477
+    }
+  ],
+  "bytes": 17476176,
+  "sha256": "32fbe5eec0c893002fa078f066953dba5c3cfec4d56e5f9af8fa4d9287d7d51b"
+}
