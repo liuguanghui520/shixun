@@ -1,0 +1,42 @@
+{
+  "library": "Observer07_PBR.blend",
+  "materials": [
+    "Amber_Marker",
+    "Graphite_Alloy",
+    "Intake_Shadow",
+    "Light_Head_On",
+    "Light_Tail_On",
+    "Observer_AR_Coating",
+    "Observer_AllTerrain_Compound",
+    "Observer_Amber_Prism",
+    "Observer_Anodised_Rails",
+    "Observer_Brushed_Nickel",
+    "Observer_Contact_Gold",
+    "Observer_Cyan_Pinstripe",
+    "Observer_Fastener_Zinc",
+    "Observer_Germanium",
+    "Observer_Lens_Barrel",
+    "Observer_Lens_FrontGlass",
+    "Observer_Moulded_Sidewall",
+    "Observer_Optical_Black",
+    "Observer_Optical_Blue",
+    "Observer_Reflective_ID",
+    "Observer_Sensor_Ceramic",
+    "Observer_Smoked_Visor",
+    "Observer_Status_LED",
+    "Observer_StopRed",
+    "Observer_TPE_Loom",
+    "Observer_Tread_Blocks",
+    "Observer_Tread_Sand",
+    "Observer_Wheel_Powdercoat",
+    "Paint_PearlWhite",
+    "Piano_Graphite",
+    "Rubber_Seals",
+    "Trim_Satin"
+  ],
+  "packed": [
+    "PearlWhite_Normal.png",
+    "PearlWhite_ORM.png"
+  ],
+  "appended_in_empty_scene": true
+}

@@ -1,0 +1,964 @@
+{
+  "vehicle": "Observer07",
+  "coordinate": "mm, +X right +Y forward +Z up, default GLB pose",
+  "reference": {
+    "y": [
+      256,
+      -256
+    ],
+    "track": [
+      566,
+      566
+    ],
+    "r": 168,
+    "lwh": [
+      990,
+      698,
+      1074
+    ],
+    "lod": [
+      180000,
+      50000,
+      10000
+    ]
+  },
+  "files": [
+    {
+      "file": "Observer07.glb",
+      "bytes": 5259236,
+      "sha256": "23ad59d1038c3de7123f0f6ed38abe6cdbfd85d6ad155eaa2fffbd932fd14be0",
+      "nodes": 145,
+      "meshes": 108,
+      "mesh_instances": 134,
+      "primitives": 134,
+      "triangles": 157738,
+      "vertex_records": 159440,
+      "materials": 32,
+      "used_materials": 32,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 134,
+      "indices_checked": 473214,
+      "envelope": {
+        "min_xyz_mm": [
+          -349.0,
+          -495.0,
+          0.0
+        ],
+        "max_xyz_mm": [
+          349.0,
+          495.0,
+          1074.0
+        ],
+        "lwh_mm": [
+          990.0,
+          698.0,
+          1074.0
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -349.0,
+            88.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -225.85,
+            424.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            225.85,
+            88.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            349.0,
+            424.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -349.0,
+            -424.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -225.85,
+            -88.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            225.85,
+            -424.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            349.0,
+            -88.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        }
+      },
+      "wheelbase_mm": 512.0,
+      "track_front_rear_mm": [
+        566.0,
+        566.0
+      ],
+      "pivots_mm": {
+        "CameraPan": [
+          0.0,
+          382.0,
+          604.0
+        ],
+        "CameraTilt": [
+          0.0,
+          382.0,
+          754.0001
+        ]
+      },
+      "animations": [],
+      "warnings": [],
+      "material_names": [
+        "Observer_AR_Coating",
+        "Observer_Lens_Barrel",
+        "Intake_Shadow",
+        "Observer_Sensor_Ceramic",
+        "Piano_Graphite",
+        "Observer_Lens_FrontGlass",
+        "Observer_Contact_Gold",
+        "Observer_Germanium",
+        "Observer_Optical_Black",
+        "Observer_Status_LED",
+        "Observer_Optical_Blue",
+        "Observer_Anodised_Rails",
+        "Rubber_Seals",
+        "Graphite_Alloy",
+        "Trim_Satin",
+        "Paint_PearlWhite",
+        "Amber_Marker",
+        "Observer_Cyan_Pinstripe",
+        "Observer_Fastener_Zinc",
+        "Observer_Reflective_ID",
+        "Observer_Brushed_Nickel",
+        "Observer_Amber_Prism",
+        "Observer_StopRed",
+        "Observer_Smoked_Visor",
+        "Observer_TPE_Loom",
+        "Light_Head_On",
+        "Light_Tail_On",
+        "Observer_Tread_Blocks",
+        "Observer_Moulded_Sidewall",
+        "Observer_Wheel_Powdercoat",
+        "Observer_Tread_Sand",
+        "Observer_AllTerrain_Compound"
+      ],
+      "node_parents": {
+        "Observer07": null,
+        "CameraPan": "Observer07",
+        "CameraTilt": "CameraPan",
+        "O7_Imager_ar": "CameraTilt",
+        "O7_Imager_barrel": "CameraTilt",
+        "O7_Imager_black": "CameraTilt",
+        "O7_Imager_ceramic": "CameraTilt",
+        "O7_Imager_fascia": "CameraTilt",
+        "O7_Imager_glass": "CameraTilt",
+        "O7_Imager_gold": "CameraTilt",
+        "O7_Imager_ir": "CameraTilt",
+        "O7_Imager_iris": "CameraTilt",
+        "O7_Imager_led": "CameraTilt",
+        "O7_Imager_optic": "CameraTilt",
+        "O7_Imager_rail": "CameraTilt",
+        "O7_Imager_rubber": "CameraTilt",
+        "O7_Imager_steel": "CameraTilt",
+        "O7_Imager_trim": "CameraTilt",
+        "O7_Imager_white": "CameraTilt",
+        "OpticalAxis_RGB": "CameraTilt",
+        "OpticalAxis_Thermal": "CameraTilt",
+        "O7_PanYoke_ceramic": "CameraPan",
+        "O7_PanYoke_steel": "CameraPan",
+        "O7_PanYoke_trim": "CameraPan",
+        "O7_PanYoke_white": "CameraPan",
+        "GNSS_L": "Observer07",
+        "GNSS_R": "Observer07",
+        "O7_Enclosure_amber": "Observer07",
+        "O7_Enclosure_ar": "Observer07",
+        "O7_Enclosure_barrel": "Observer07",
+        "O7_Enclosure_black": "Observer07",
+        "O7_Enclosure_cyan": "Observer07",
+        "O7_Enclosure_fascia": "Observer07",
+        "O7_Enclosure_glass": "Observer07",
+        "O7_Enclosure_gold": "Observer07",
+        "O7_Enclosure_insert": "Observer07",
+        "O7_Enclosure_iris": "Observer07",
+        "O7_Enclosure_label": "Observer07",
+        "O7_Enclosure_led": "Observer07",
+        "O7_Enclosure_nickel": "Observer07",
+        "O7_Enclosure_optic": "Observer07",
+        "O7_Enclosure_rail": "Observer07",
+        "O7_Enclosure_rubber": "Observer07",
+        "O7_Enclosure_signal": "Observer07",
+        "O7_Enclosure_steel": "Observer07",
+        "O7_Enclosure_stop": "Observer07",
+        "O7_Enclosure_trim": "Observer07",
+        "O7_Enclosure_white": "Observer07",
+        "O7_Enclosure_window": "Observer07",
+        "O7_Enclosure_wire": "Observer07",
+        "O7_PanFoot_black": "Observer07",
+        "O7_PanFoot_ceramic": "Observer07",
+        "O7_PanFoot_insert": "Observer07",
+        "O7_PanFoot_led": "Observer07",
+        "O7_PanFoot_rail": "Observer07",
+        "O7_PanFoot_rubber": "Observer07",
+        "O7_PanFoot_steel": "Observer07",
+        "O7_PanFoot_trim": "Observer07",
+        "O7_RunningGear_black": "Observer07",
+        "O7_RunningGear_head": "Observer07",
+        "O7_RunningGear_insert": "Observer07",
+        "O7_RunningGear_rail": "Observer07",
+        "O7_RunningGear_rubber": "Observer07",
+        "O7_RunningGear_steel": "Observer07",
+        "O7_RunningGear_tail": "Observer07",
+        "O7_RunningGear_trim": "Observer07",
+        "O7_RunningGear_white": "Observer07",
+        "O7_SurveyArch_amber": "Observer07",
+        "O7_SurveyArch_ar": "Observer07",
+        "O7_SurveyArch_barrel": "Observer07",
+        "O7_SurveyArch_black": "Observer07",
+        "O7_SurveyArch_ceramic": "Observer07",
+        "O7_SurveyArch_fascia": "Observer07",
+        "O7_SurveyArch_glass": "Observer07",
+        "O7_SurveyArch_gold": "Observer07",
+        "O7_SurveyArch_insert": "Observer07",
+        "O7_SurveyArch_iris": "Observer07",
+        "O7_SurveyArch_led": "Observer07",
+        "O7_SurveyArch_nickel": "Observer07",
+        "O7_SurveyArch_optic": "Observer07",
+        "O7_SurveyArch_rail": "Observer07",
+        "O7_SurveyArch_rubber": "Observer07",
+        "O7_SurveyArch_steel": "Observer07",
+        "O7_SurveyArch_stop": "Observer07",
+        "O7_SurveyArch_tail": "Observer07",
+        "O7_SurveyArch_trim": "Observer07",
+        "O7_SurveyArch_white": "Observer07",
+        "O7_SurveyArch_window": "Observer07",
+        "O7_SurveyArch_wire": "Observer07",
+        "Wheel_FL": "Observer07",
+        "O7_Port_black": "Wheel_FL",
+        "O7_Port_gold": "Wheel_FL",
+        "O7_Port_insert": "Wheel_FL",
+        "O7_Port_lug": "Wheel_FL",
+        "O7_Port_nickel": "Wheel_FL",
+        "O7_Port_rail": "Wheel_FL",
+        "O7_Port_rib": "Wheel_FL",
+        "O7_Port_rim": "Wheel_FL",
+        "O7_Port_rubber": "Wheel_FL",
+        "O7_Port_soil": "Wheel_FL",
+        "O7_Port_steel": "Wheel_FL",
+        "O7_Port_tire": "Wheel_FL",
+        "O7_Port_trim": "Wheel_FL",
+        "Wheel_FR": "Observer07",
+        "O7_Starboard_black": "Wheel_FR",
+        "O7_Starboard_gold": "Wheel_FR",
+        "O7_Starboard_insert": "Wheel_FR",
+        "O7_Starboard_lug": "Wheel_FR",
+        "O7_Starboard_nickel": "Wheel_FR",
+        "O7_Starboard_rail": "Wheel_FR",
+        "O7_Starboard_rib": "Wheel_FR",
+        "O7_Starboard_rim": "Wheel_FR",
+        "O7_Starboard_rubber": "Wheel_FR",
+        "O7_Starboard_soil": "Wheel_FR",
+        "O7_Starboard_steel": "Wheel_FR",
+        "O7_Starboard_tire": "Wheel_FR",
+        "O7_Starboard_trim": "Wheel_FR",
+        "Wheel_RL": "Observer07",
+        "O7_Rear_Port_black": "Wheel_RL",
+        "O7_Rear_Port_gold": "Wheel_RL",
+        "O7_Rear_Port_insert": "Wheel_RL",
+        "O7_Rear_Port_lug": "Wheel_RL",
+        "O7_Rear_Port_nickel": "Wheel_RL",
+        "O7_Rear_Port_rail": "Wheel_RL",
+        "O7_Rear_Port_rib": "Wheel_RL",
+        "O7_Rear_Port_rim": "Wheel_RL",
+        "O7_Rear_Port_rubber": "Wheel_RL",
+        "O7_Rear_Port_soil": "Wheel_RL",
+        "O7_Rear_Port_steel": "Wheel_RL",
+        "O7_Rear_Port_tire": "Wheel_RL",
+        "O7_Rear_Port_trim": "Wheel_RL",
+        "Wheel_RR": "Observer07",
+        "O7_Rear_Starboard_black": "Wheel_RR",
+        "O7_Rear_Starboard_gold": "Wheel_RR",
+        "O7_Rear_Starboard_insert": "Wheel_RR",
+        "O7_Rear_Starboard_lug": "Wheel_RR",
+        "O7_Rear_Starboard_nickel": "Wheel_RR",
+        "O7_Rear_Starboard_rail": "Wheel_RR",
+        "O7_Rear_Starboard_rib": "Wheel_RR",
+        "O7_Rear_Starboard_rim": "Wheel_RR",
+        "O7_Rear_Starboard_rubber": "Wheel_RR",
+        "O7_Rear_Starboard_soil": "Wheel_RR",
+        "O7_Rear_Starboard_steel": "Wheel_RR",
+        "O7_Rear_Starboard_tire": "Wheel_RR",
+        "O7_Rear_Starboard_trim": "Wheel_RR"
+      },
+      "body_envelope": {
+        "min_xyz_mm": [
+          -349.0,
+          -495.0,
+          0.0
+        ],
+        "max_xyz_mm": [
+          349.0,
+          495.0,
+          1074.0
+        ],
+        "lwh_mm": [
+          990.0,
+          698.0,
+          1074.0
+        ]
+      },
+      "body_basis": "Complete rover including antennae."
+    },
+    {
+      "file": "Observer07_LOD0.glb",
+      "bytes": 6239640,
+      "sha256": "6dd3fc9a16c54e269b346fd9622c342ae7e79762cff66e65f569c1903899facc",
+      "nodes": 18,
+      "meshes": 7,
+      "mesh_instances": 7,
+      "primitives": 98,
+      "triangles": 157738,
+      "vertex_records": 159440,
+      "materials": 32,
+      "used_materials": 32,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 98,
+      "indices_checked": 473214,
+      "envelope": {
+        "min_xyz_mm": [
+          -349.0,
+          -495.0,
+          0.0
+        ],
+        "max_xyz_mm": [
+          349.0,
+          495.0,
+          1074.0
+        ],
+        "lwh_mm": [
+          990.0,
+          698.0,
+          1074.0
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -349.0,
+            88.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -225.85,
+            424.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            225.85,
+            88.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            349.0,
+            424.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -349.0,
+            -424.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -225.85,
+            -88.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            225.85,
+            -424.0,
+            0.0
+          ],
+          "max_xyz_mm": [
+            349.0,
+            -88.0,
+            336.0
+          ],
+          "lwh_mm": [
+            336.0,
+            123.15,
+            336.0
+          ]
+        }
+      },
+      "wheelbase_mm": 512.0,
+      "track_front_rear_mm": [
+        566.0,
+        566.0
+      ],
+      "pivots_mm": {
+        "CameraPan": [
+          0.0,
+          382.0,
+          604.0
+        ],
+        "CameraTilt": [
+          0.0,
+          382.0,
+          754.0001
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    },
+    {
+      "file": "Observer07_LOD1.glb",
+      "bytes": 2267272,
+      "sha256": "f964b3a8581f16a0764c9d94949bb00d1bfae363557935e10053f478cfefb439",
+      "nodes": 18,
+      "meshes": 7,
+      "mesh_instances": 7,
+      "primitives": 98,
+      "triangles": 48571,
+      "vertex_records": 51292,
+      "materials": 32,
+      "used_materials": 32,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 98,
+      "indices_checked": 145713,
+      "envelope": {
+        "min_xyz_mm": [
+          -348.8594,
+          -494.7667,
+          -0.2266
+        ],
+        "max_xyz_mm": [
+          348.9003,
+          495.0033,
+          1074.0675
+        ],
+        "lwh_mm": [
+          989.77,
+          697.7597,
+          1074.2941
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            256,
+            168
+          ],
+          "ground_mm": -0.2266,
+          "min_xyz_mm": [
+            -348.8594,
+            87.7734,
+            -0.2266
+          ],
+          "max_xyz_mm": [
+            -225.8428,
+            424.2267,
+            336.2267
+          ],
+          "lwh_mm": [
+            336.4533,
+            123.0166,
+            336.4533
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            256,
+            168
+          ],
+          "ground_mm": -0.2266,
+          "min_xyz_mm": [
+            225.8405,
+            87.7734,
+            -0.2266
+          ],
+          "max_xyz_mm": [
+            348.9003,
+            424.2267,
+            336.2267
+          ],
+          "lwh_mm": [
+            336.4533,
+            123.0598,
+            336.4533
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            -256,
+            168
+          ],
+          "ground_mm": -0.2266,
+          "min_xyz_mm": [
+            -348.8594,
+            -424.2267,
+            -0.2266
+          ],
+          "max_xyz_mm": [
+            -225.8428,
+            -87.7734,
+            336.2267
+          ],
+          "lwh_mm": [
+            336.4533,
+            123.0166,
+            336.4533
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            -256,
+            168
+          ],
+          "ground_mm": -0.2266,
+          "min_xyz_mm": [
+            225.8405,
+            -424.2267,
+            -0.2266
+          ],
+          "max_xyz_mm": [
+            348.9003,
+            -87.7734,
+            336.2267
+          ],
+          "lwh_mm": [
+            336.4533,
+            123.0598,
+            336.4533
+          ]
+        }
+      },
+      "wheelbase_mm": 512.0,
+      "track_front_rear_mm": [
+        566.0,
+        566.0
+      ],
+      "pivots_mm": {
+        "CameraPan": [
+          0.0,
+          382.0,
+          604.0
+        ],
+        "CameraTilt": [
+          0.0,
+          382.0,
+          754.0001
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    },
+    {
+      "file": "Observer07_LOD2.glb",
+      "bytes": 774012,
+      "sha256": "f866d6aa4b3499519bd1b041eb76d473eff2618b59416447199cada1e8ddd909",
+      "nodes": 18,
+      "meshes": 7,
+      "mesh_instances": 7,
+      "primitives": 98,
+      "triangles": 7645,
+      "vertex_records": 10703,
+      "materials": 32,
+      "used_materials": 32,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 98,
+      "indices_checked": 22935,
+      "envelope": {
+        "min_xyz_mm": [
+          -351.12,
+          -494.9642,
+          3.3214
+        ],
+        "max_xyz_mm": [
+          351.12,
+          495.7809,
+          1075.4929
+        ],
+        "lwh_mm": [
+          990.7451,
+          702.24,
+          1072.1715
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            256,
+            168
+          ],
+          "ground_mm": 3.3214,
+          "min_xyz_mm": [
+            -351.12,
+            91.3214,
+            3.3214
+          ],
+          "max_xyz_mm": [
+            -224.7101,
+            420.6786,
+            332.6786
+          ],
+          "lwh_mm": [
+            329.3572,
+            126.4099,
+            329.3572
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            283.0,
+            256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            256,
+            168
+          ],
+          "ground_mm": 3.3214,
+          "min_xyz_mm": [
+            227.4163,
+            89.8575,
+            3.3214
+          ],
+          "max_xyz_mm": [
+            351.12,
+            420.6786,
+            334.1426
+          ],
+          "lwh_mm": [
+            330.8211,
+            123.7037,
+            330.8212
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            -283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 3.3214,
+          "min_xyz_mm": [
+            -351.12,
+            -420.6786,
+            3.3214
+          ],
+          "max_xyz_mm": [
+            -224.7101,
+            -91.3214,
+            332.6786
+          ],
+          "lwh_mm": [
+            329.3572,
+            126.4099,
+            329.3572
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            283.0,
+            -256.0,
+            168.0
+          ],
+          "reference_xyz_mm": [
+            283.0,
+            -256,
+            168
+          ],
+          "ground_mm": 3.3214,
+          "min_xyz_mm": [
+            227.4163,
+            -422.1426,
+            3.3214
+          ],
+          "max_xyz_mm": [
+            351.12,
+            -91.3214,
+            334.1426
+          ],
+          "lwh_mm": [
+            330.8212,
+            123.7037,
+            330.8212
+          ]
+        }
+      },
+      "wheelbase_mm": 512.0,
+      "track_front_rear_mm": [
+        566.0,
+        566.0
+      ],
+      "pivots_mm": {
+        "CameraPan": [
+          0.0,
+          382.0,
+          604.0
+        ],
+        "CameraTilt": [
+          0.0,
+          382.0,
+          754.0001
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}
