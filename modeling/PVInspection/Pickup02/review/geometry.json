@@ -1,0 +1,1189 @@
+{
+  "vehicle": "Pickup02",
+  "coordinate": "mm, +X right +Y forward +Z up, default GLB pose",
+  "reference": {
+    "y": [
+      1667.5,
+      -1417.5
+    ],
+    "track": [
+      1535,
+      1550
+    ],
+    "r": 388.15,
+    "lwh": [
+      5325,
+      1855,
+      1865
+    ],
+    "lod": [
+      400000,
+      120000,
+      25000
+    ]
+  },
+  "files": [
+    {
+      "file": "Pickup02.glb",
+      "bytes": 15299356,
+      "sha256": "c919016c49ca77f95ec81e5bdb6607a339159e5d084d62e231d65abda1aa2f00",
+      "nodes": 229,
+      "meshes": 204,
+      "mesh_instances": 212,
+      "primitives": 380,
+      "triangles": 493695,
+      "vertex_records": 474168,
+      "materials": 56,
+      "used_materials": 56,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 380,
+      "indices_checked": 1481085,
+      "envelope": {
+        "min_xyz_mm": [
+          -1137.8057,
+          -2662.5001,
+          0.0
+        ],
+        "max_xyz_mm": [
+          1137.8057,
+          2662.5002,
+          1865.0
+        ],
+        "lwh_mm": [
+          5325.0003,
+          2275.6114,
+          1865.0
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -900.0,
+            1279.35,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -635.0,
+            2055.65,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            635.0,
+            1279.35,
+            0.0
+          ],
+          "max_xyz_mm": [
+            900.0,
+            2055.65,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -907.5,
+            -1805.65,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -642.5,
+            -1029.35,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            642.5,
+            -1805.65,
+            0.0
+          ],
+          "max_xyz_mm": [
+            907.5,
+            -1029.35,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        }
+      },
+      "wheelbase_mm": 3085.0,
+      "track_front_rear_mm": [
+        1535.0,
+        1550.0
+      ],
+      "pivots_mm": {
+        "SteeringWheel": [
+          -404.0,
+          577.5,
+          1076.0
+        ],
+        "SpeedNeedle": [
+          -304.0,
+          725.4999,
+          1124.0
+        ],
+        "Door_FL": [
+          -916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_FR": [
+          916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_RL": [
+          -916.0,
+          -113.5,
+          720.0
+        ],
+        "Door_RR": [
+          916.0,
+          -113.5,
+          720.0
+        ],
+        "Tailgate": [
+          0.0,
+          -2500.5,
+          810.0
+        ]
+      },
+      "animations": [],
+      "warnings": [],
+      "material_names": [
+        "Paint_PearlWhite",
+        "Rubber_Seals",
+        "Graphite_Alloy",
+        "Trim_Satin",
+        "Reflector_Chrome",
+        "Glass_Side",
+        "Cabin_Floor_Liner",
+        "Cabin_Grained_ABS",
+        "Cabin_Dark_Metal",
+        "Cabin_Elastomer",
+        "Cabin_Deep_Weave",
+        "Cabin_Satin_Alloy",
+        "Piano_Graphite",
+        "Cabin_Graphite_Leather",
+        "Cabin_Light_Ash",
+        "Cabin_Obsidian",
+        "Display_On",
+        "Cabin_Turquoise_Thread",
+        "Cabin_Vermilion",
+        "Cabin_Screen_Substrate",
+        "Intake_Shadow",
+        "Cabin_Slate_Cloth",
+        "Silver_Mirror",
+        "Lens_Crystal",
+        "Steel_Hub",
+        "Brake_Cast",
+        "Steel_Lug",
+        "Steel_TurnedRotor",
+        "Alloy_Groove",
+        "Alloy_FaceCut",
+        "Alloy_SatinGraphite",
+        "Rubber_Tyre",
+        "Rubber_AT_Groove",
+        "Rubber_AT_Lugs",
+        "Rubber_AT_Typography",
+        "Glass_Laminated",
+        "Light_Head_On",
+        "Bed_FenderGuard",
+        "Bed_GrainedPE",
+        "Bed_Epdm",
+        "Bed_Phosphate",
+        "Bed_Burnished",
+        "Bed_Shadow",
+        "Bed_Steel",
+        "Bed_BlackSatin",
+        "Bed_Titanium",
+        "Bed_RubyLens",
+        "Bed_ClearLens",
+        "Bed_Brightwork",
+        "Bed_PlateReflector",
+        "Light_Tail_On",
+        "Liner_Inside",
+        "Bed_SmokedRuby",
+        "Bed_Prism",
+        "Bed_AmberLens",
+        "Amber_Marker"
+      ],
+      "node_parents": {
+        "Pickup02": null,
+        "A pillar": "Pickup02",
+        "A pillar foot": "Pickup02",
+        "A pillar weatherstrip": "Pickup02",
+        "Air blade": "Pickup02",
+        "Anti-slip": "Pickup02",
+        "Anti-slip.001": "Pickup02",
+        "Apron": "Pickup02",
+        "Arch pinch": "Pickup02",
+        "Axle": "Pickup02",
+        "AxleDatum": "Pickup02",
+        "B post": "Pickup02",
+        "Bonnet fold": "Pickup02",
+        "Bonnet nose": "Pickup02",
+        "Bonnet pressing": "Pickup02",
+        "Brushed bridge": "Pickup02",
+        "Bumper corner": "Pickup02",
+        "Bumper plate": "Pickup02",
+        "C pillar return": "Pickup02",
+        "Cab floor": "Pickup02",
+        "Cab rear glazing": "Pickup02",
+        "Cabin_Floor_Trim": "Pickup02",
+        "Centre badge": "Pickup02",
+        "Centre bezel": "Pickup02",
+        "Centre_Console": "Pickup02",
+        "Chrome underline": "Pickup02",
+        "Cockpit_Dashboard": "Pickup02",
+        "Coils": "Pickup02",
+        "Corners": "Pickup02",
+        "Cross brace": "Pickup02",
+        "Crown press": "Pickup02",
+        "Damper": "Pickup02",
+        "Dashboard cowl": "Pickup02",
+        "Demister": "Pickup02",
+        "Differential": "Pickup02",
+        "Diffuser": "Pickup02",
+        "Door_FL": "Pickup02",
+        "Belt seal.001": "Door_FL",
+        "Door gap.001": "Door_FL",
+        "Door handle.001": "Door_FL",
+        "Door inside.001": "Door_FL",
+        "Door return.001": "Door_FL",
+        "Door sash.001": "Door_FL",
+        "DoorCard_FL": "Door_FL",
+        "Handle trim.001": "Door_FL",
+        "Jamb.001": "Door_FL",
+        "Mirror arm": "Door_FL",
+        "Mirror cap": "Door_FL",
+        "Mirror glass": "Door_FL",
+        "Mirror lower": "Door_FL",
+        "Mirror pedestal": "Door_FL",
+        "Mirror pedestal outline": "Door_FL",
+        "Pull pocket.001": "Door_FL",
+        "Repeater": "Door_FL",
+        "Sash.002": "Door_FL",
+        "Sash.003": "Door_FL",
+        "Shut lines.001": "Door_FL",
+        "Side seal.001": "Door_FL",
+        "Side window.001": "Door_FL",
+        "Stamped door.001": "Door_FL",
+        "Upper seal.001": "Door_FL",
+        "Door_FR": "Pickup02",
+        "Belt seal.003": "Door_FR",
+        "Door gap.003": "Door_FR",
+        "Door handle.003": "Door_FR",
+        "Door inside.003": "Door_FR",
+        "Door return.003": "Door_FR",
+        "Door sash.003": "Door_FR",
+        "DoorCard_FR": "Door_FR",
+        "Handle trim.003": "Door_FR",
+        "Jamb.003": "Door_FR",
+        "Mirror arm.001": "Door_FR",
+        "Mirror cap.001": "Door_FR",
+        "Mirror glass.001": "Door_FR",
+        "Mirror lower.001": "Door_FR",
+        "Mirror pedestal outline.001": "Door_FR",
+        "Mirror pedestal.001": "Door_FR",
+        "Pull pocket.003": "Door_FR",
+        "Repeater.001": "Door_FR",
+        "Sash.006": "Door_FR",
+        "Sash.007": "Door_FR",
+        "Shut lines.003": "Door_FR",
+        "Side seal.003": "Door_FR",
+        "Side window.003": "Door_FR",
+        "Stamped door.003": "Door_FR",
+        "Upper seal.003": "Door_FR",
+        "Door_RL": "Pickup02",
+        "Belt seal": "Door_RL",
+        "Door gap": "Door_RL",
+        "Door handle": "Door_RL",
+        "Door inside": "Door_RL",
+        "Door return": "Door_RL",
+        "Door sash": "Door_RL",
+        "DoorCard_RL": "Door_RL",
+        "Handle trim": "Door_RL",
+        "Jamb": "Door_RL",
+        "Pull pocket": "Door_RL",
+        "Quarter light": "Door_RL",
+        "Sash": "Door_RL",
+        "Sash.001": "Door_RL",
+        "Shut lines": "Door_RL",
+        "Side seal": "Door_RL",
+        "Side window": "Door_RL",
+        "Stamped door": "Door_RL",
+        "Upper seal": "Door_RL",
+        "Door_RR": "Pickup02",
+        "Belt seal.002": "Door_RR",
+        "Door gap.002": "Door_RR",
+        "Door handle.002": "Door_RR",
+        "Door inside.002": "Door_RR",
+        "Door return.002": "Door_RR",
+        "Door sash.002": "Door_RR",
+        "DoorCard_RR": "Door_RR",
+        "Handle trim.002": "Door_RR",
+        "Jamb.002": "Door_RR",
+        "Pull pocket.002": "Door_RR",
+        "Quarter light.001": "Door_RR",
+        "Sash.004": "Door_RR",
+        "Sash.005": "Door_RR",
+        "Shut lines.002": "Door_RR",
+        "Side seal.002": "Door_RR",
+        "Side window.002": "Door_RR",
+        "Stamped door.002": "Door_RR",
+        "Upper seal.002": "Door_RR",
+        "Enamel": "Pickup02",
+        "Engine shield": "Pickup02",
+        "Fender corner": "Pickup02",
+        "Firewall": "Pickup02",
+        "Flare trim": "Pickup02",
+        "Flex wipers": "Pickup02",
+        "Fog bezel": "Pickup02",
+        "Fog bezel outline": "Pickup02",
+        "Fog surround": "Pickup02",
+        "Fog surround outline": "Pickup02",
+        "Front fender": "Pickup02",
+        "Fuel tank": "Pickup02",
+        "Header": "Pickup02",
+        "Headlamp housing": "Pickup02",
+        "Headlamp housing outline": "Pickup02",
+        "Hood seam": "Pickup02",
+        "Intake": "Pickup02",
+        "Intake outline": "Pickup02",
+        "Intake vanes": "Pickup02",
+        "Knuckle_FL": "Pickup02",
+        "Caliper_FL": "Knuckle_FL",
+        "Wheel_FL": "Knuckle_FL",
+        "BrakeDisc_FL": "Wheel_FL",
+        "Rim_FL": "Wheel_FL",
+        "Tyre_FL": "Wheel_FL",
+        "Knuckle_FR": "Pickup02",
+        "Caliper_FR": "Knuckle_FR",
+        "Wheel_FR": "Knuckle_FR",
+        "BrakeDisc_FR": "Wheel_FR",
+        "Rim_FR": "Wheel_FR",
+        "Tyre_FR": "Wheel_FR",
+        "Knuckle_RL": "Pickup02",
+        "Caliper_RL": "Knuckle_RL",
+        "Wheel_RL": "Knuckle_RL",
+        "BrakeDisc_RL": "Wheel_RL",
+        "Rim_RL": "Wheel_RL",
+        "Tyre_RL": "Wheel_RL",
+        "Knuckle_RR": "Pickup02",
+        "Caliper_RR": "Knuckle_RR",
+        "Wheel_RR": "Knuckle_RR",
+        "BrakeDisc_RR": "Wheel_RR",
+        "Rim_RR": "Wheel_RR",
+        "Tyre_RR": "Wheel_RR",
+        "Ladder frame": "Pickup02",
+        "Laminated windshield": "Pickup02",
+        "LED guide": "Pickup02",
+        "Light lens": "Pickup02",
+        "Light lens outline": "Pickup02",
+        "Louver cells": "Pickup02",
+        "Lower edge": "Pickup02",
+        "Lower wing trim": "Pickup02",
+        "Mirror foot": "Pickup02",
+        "Mirror stem": "Pickup02",
+        "Mud apron": "Pickup02",
+        "Nose lettering": "Pickup02",
+        "Optic barrel": "Pickup02",
+        "Optic barrel.001": "Pickup02",
+        "Optic barrel.002": "Pickup02",
+        "Optic barrel.003": "Pickup02",
+        "Optic barrel.004": "Pickup02",
+        "Optic barrel.005": "Pickup02",
+        "Outlet": "Pickup02",
+        "Pickup_Bed": "Pickup02",
+        "Plate bolts": "Pickup02",
+        "Powertrain": "Pickup02",
+        "Prop shaft": "Pickup02",
+        "Radiator frame": "Pickup02",
+        "Rain gutter": "Pickup02",
+        "Reading light": "Pickup02",
+        "Rear bulkhead": "Pickup02",
+        "Rear lamp insert": "Pickup02",
+        "Rear seal": "Pickup02",
+        "Rear springs": "Pickup02",
+        "Rear trim": "Pickup02",
+        "Rear_Clusters": "Pickup02",
+        "Registration": "Pickup02",
+        "Rocker": "Pickup02",
+        "Roof cap": "Pickup02",
+        "Roof frame": "Pickup02",
+        "Roof knuckle": "Pickup02",
+        "Roof liner": "Pickup02",
+        "Seat_Front_L": "Pickup02",
+        "Seat_Front_R": "Pickup02",
+        "Seat_Rear_Bench": "Pickup02",
+        "Sill trim": "Pickup02",
+        "Skid plate": "Pickup02",
+        "Skid vents": "Pickup02",
+        "Spare": "Pickup02",
+        "Spare.001": "Pickup02",
+        "SpeedNeedle": "Pickup02",
+        "Speed_Pointer": "SpeedNeedle",
+        "Steering_Column": "Pickup02",
+        "SteeringWheel": "Pickup02",
+        "Steering_Grip": "SteeringWheel",
+        "Step board": "Pickup02",
+        "Step frame": "Pickup02",
+        "Stop lamp": "Pickup02",
+        "Tailgate": "Pickup02",
+        "Tailgate_Panel": "Tailgate",
+        "Tailpipe": "Pickup02",
+        "Tip": "Pickup02",
+        "Turn prism": "Pickup02",
+        "Wheelhouse": "Pickup02",
+        "Windshield frit": "Pickup02",
+        "Wiper arms": "Pickup02"
+      },
+      "without_mirrors_including_handles": {
+        "min_xyz_mm": [
+          -941.6038,
+          -2662.5001,
+          0.0
+        ],
+        "max_xyz_mm": [
+          941.6038,
+          2662.5002,
+          1865.0
+        ],
+        "lwh_mm": [
+          5325.0003,
+          1883.2076,
+          1865.0
+        ]
+      },
+      "body_envelope": {
+        "min_xyz_mm": [
+          -927.4471,
+          -2662.5001,
+          0.0
+        ],
+        "max_xyz_mm": [
+          927.4471,
+          2662.5002,
+          1865.0
+        ],
+        "lwh_mm": [
+          5325.0003,
+          1854.8942,
+          1865.0
+        ]
+      },
+      "body_basis": "Dual cab with tub, excluding mirror assemblies and protruding door handles."
+    },
+    {
+      "file": "Pickup02_LOD0.glb",
+      "bytes": 16310008,
+      "sha256": "f6f2fc6d885d63ddcd874f30741643cc492c4b2c4a57b7fec1d4effd77528f00",
+      "nodes": 33,
+      "meshes": 16,
+      "mesh_instances": 16,
+      "primitives": 194,
+      "triangles": 389586,
+      "vertex_records": 432820,
+      "materials": 56,
+      "used_materials": 56,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 194,
+      "indices_checked": 1168758,
+      "envelope": {
+        "min_xyz_mm": [
+          -1137.8057,
+          -2662.5001,
+          0.0
+        ],
+        "max_xyz_mm": [
+          1137.8057,
+          2662.5004,
+          1865.0
+        ],
+        "lwh_mm": [
+          5325.0005,
+          2275.6114,
+          1865.0
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -900.0,
+            1279.35,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -635.0,
+            2055.65,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            635.0,
+            1279.35,
+            0.0
+          ],
+          "max_xyz_mm": [
+            900.0,
+            2055.65,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            -907.5,
+            -1805.65,
+            0.0
+          ],
+          "max_xyz_mm": [
+            -642.5,
+            -1029.35,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.0,
+          "min_xyz_mm": [
+            642.5,
+            -1805.65,
+            0.0
+          ],
+          "max_xyz_mm": [
+            907.5,
+            -1029.35,
+            776.3
+          ],
+          "lwh_mm": [
+            776.3,
+            265.0,
+            776.3
+          ]
+        }
+      },
+      "wheelbase_mm": 3085.0,
+      "track_front_rear_mm": [
+        1535.0,
+        1550.0
+      ],
+      "pivots_mm": {
+        "SteeringWheel": [
+          -404.0,
+          577.5,
+          1076.0
+        ],
+        "SpeedNeedle": [
+          -304.0,
+          725.4999,
+          1124.0
+        ],
+        "Door_FL": [
+          -916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_FR": [
+          916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_RL": [
+          -916.0,
+          -113.5,
+          720.0
+        ],
+        "Door_RR": [
+          916.0,
+          -113.5,
+          720.0
+        ],
+        "Tailgate": [
+          0.0,
+          -2500.5,
+          810.0
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    },
+    {
+      "file": "Pickup02_LOD1.glb",
+      "bytes": 5931772,
+      "sha256": "d8be1a175d28dc4b28a56aac5f81866fdca8fc17e21847267f4df3213b3abb47",
+      "nodes": 33,
+      "meshes": 16,
+      "mesh_instances": 16,
+      "primitives": 194,
+      "triangles": 115178,
+      "vertex_records": 152168,
+      "materials": 56,
+      "used_materials": 56,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 194,
+      "indices_checked": 345534,
+      "envelope": {
+        "min_xyz_mm": [
+          -1137.5514,
+          -2662.4319,
+          0.6781
+        ],
+        "max_xyz_mm": [
+          1137.5514,
+          2662.5004,
+          1865.0
+        ],
+        "lwh_mm": [
+          5324.9323,
+          2275.1028,
+          1864.3219
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.6781,
+          "min_xyz_mm": [
+            -899.95,
+            1280.0281,
+            0.6781
+          ],
+          "max_xyz_mm": [
+            -635.4615,
+            2054.9719,
+            775.6219
+          ],
+          "lwh_mm": [
+            774.9438,
+            264.4885,
+            774.9438
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.6781,
+          "min_xyz_mm": [
+            635.4615,
+            1280.0281,
+            0.6781
+          ],
+          "max_xyz_mm": [
+            899.95,
+            2054.9719,
+            775.6219
+          ],
+          "lwh_mm": [
+            774.9438,
+            264.4885,
+            774.9438
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.6781,
+          "min_xyz_mm": [
+            -907.45,
+            -1804.9719,
+            0.6781
+          ],
+          "max_xyz_mm": [
+            -642.9615,
+            -1030.0281,
+            775.6219
+          ],
+          "lwh_mm": [
+            774.9438,
+            264.4885,
+            774.9438
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.6781,
+          "min_xyz_mm": [
+            642.9615,
+            -1804.9719,
+            0.6781
+          ],
+          "max_xyz_mm": [
+            907.45,
+            -1030.0281,
+            775.6219
+          ],
+          "lwh_mm": [
+            774.9438,
+            264.4885,
+            774.9438
+          ]
+        }
+      },
+      "wheelbase_mm": 3085.0,
+      "track_front_rear_mm": [
+        1535.0,
+        1550.0
+      ],
+      "pivots_mm": {
+        "SteeringWheel": [
+          -404.0,
+          577.5,
+          1076.0
+        ],
+        "SpeedNeedle": [
+          -304.0,
+          725.4999,
+          1124.0
+        ],
+        "Door_FL": [
+          -916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_FR": [
+          916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_RL": [
+          -916.0,
+          -113.5,
+          720.0
+        ],
+        "Door_RR": [
+          916.0,
+          -113.5,
+          720.0
+        ],
+        "Tailgate": [
+          0.0,
+          -2500.5,
+          810.0
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    },
+    {
+      "file": "Pickup02_LOD2.glb",
+      "bytes": 1661196,
+      "sha256": "9dccf2c0d69b91e88c5895ac5d156c2521f7744ca66a90a8787aa2298bea8dbd",
+      "nodes": 33,
+      "meshes": 16,
+      "mesh_instances": 16,
+      "primitives": 194,
+      "triangles": 18832,
+      "vertex_records": 34126,
+      "materials": 56,
+      "used_materials": 56,
+      "images": [
+        {
+          "name": "PearlWhite_Normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 189250
+        },
+        {
+          "name": "PearlWhite_ORM",
+          "pixels": [
+            512,
+            512
+          ],
+          "bytes": 122449
+        }
+      ],
+      "embedded": true,
+      "uv0_primitives": 194,
+      "indices_checked": 56496,
+      "envelope": {
+        "min_xyz_mm": [
+          -1136.2044,
+          -2665.0893,
+          0.5074
+        ],
+        "max_xyz_mm": [
+          1140.3171,
+          2662.5004,
+          1865.0
+        ],
+        "lwh_mm": [
+          5327.5897,
+          2276.5215,
+          1864.4926
+        ]
+      },
+      "wheels": {
+        "FL": {
+          "centre_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.5074,
+          "min_xyz_mm": [
+            -900.0132,
+            1278.1749,
+            0.5074
+          ],
+          "max_xyz_mm": [
+            -635.3764,
+            2056.8252,
+            775.7926
+          ],
+          "lwh_mm": [
+            778.6503,
+            264.6368,
+            775.2852
+          ]
+        },
+        "FR": {
+          "centre_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            767.5,
+            1667.5,
+            388.15
+          ],
+          "ground_mm": 0.5074,
+          "min_xyz_mm": [
+            635.3764,
+            1278.1749,
+            0.5074
+          ],
+          "max_xyz_mm": [
+            900.0132,
+            2056.8252,
+            775.7926
+          ],
+          "lwh_mm": [
+            778.6503,
+            264.6368,
+            775.2852
+          ]
+        },
+        "RL": {
+          "centre_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            -775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.5074,
+          "min_xyz_mm": [
+            -907.5132,
+            -1806.8252,
+            0.5074
+          ],
+          "max_xyz_mm": [
+            -642.8764,
+            -1028.1749,
+            775.7926
+          ],
+          "lwh_mm": [
+            778.6503,
+            264.6368,
+            775.2852
+          ]
+        },
+        "RR": {
+          "centre_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "reference_xyz_mm": [
+            775.0,
+            -1417.5,
+            388.15
+          ],
+          "ground_mm": 0.5074,
+          "min_xyz_mm": [
+            642.8764,
+            -1806.8252,
+            0.5074
+          ],
+          "max_xyz_mm": [
+            907.5132,
+            -1028.1749,
+            775.7926
+          ],
+          "lwh_mm": [
+            778.6503,
+            264.6368,
+            775.2852
+          ]
+        }
+      },
+      "wheelbase_mm": 3085.0,
+      "track_front_rear_mm": [
+        1535.0,
+        1550.0
+      ],
+      "pivots_mm": {
+        "SteeringWheel": [
+          -404.0,
+          577.5,
+          1076.0
+        ],
+        "SpeedNeedle": [
+          -304.0,
+          725.4999,
+          1124.0
+        ],
+        "Door_FL": [
+          -916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_FR": [
+          916.0,
+          1013.5,
+          720.0
+        ],
+        "Door_RL": [
+          -916.0,
+          -113.5,
+          720.0
+        ],
+        "Door_RR": [
+          916.0,
+          -113.5,
+          720.0
+        ],
+        "Tailgate": [
+          0.0,
+          -2500.5,
+          810.0
+        ]
+      },
+      "animations": [],
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}
