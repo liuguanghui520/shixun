@@ -55,7 +55,9 @@ python -B start_gpu.py --port 8080 --no-browser
 
 两种模式都可点击车名两侧切换默认车，或从车队选择其他车辆。维修车、巡检车、清洗车分别使用 V02、V07、V10 的网关配置。例如接管 V12 清洗车时，读取 V10 上报，跟随和接管对象仍是 V12。浏览其他车辆不会自动转接。
 
-本地仿真仅在接管期间读取同源 `GET /api/state`。华为云模式持续更新上报和趋势。内置车辆服务仅提供只读状态。若外部网关提供与接管车型匹配的 `control.motion`，首次连接、重连和转接后的首帧只作为序号基线。只有新鲜、已授权、未急停且轮速反馈匹配的实板增量才触发一次 2 米或 12° 的仿真点动。没有有效新指令时保持停车。
+在两种模式下，选中已接管的车辆即可用 **W / ↑** 前进、**S / ↓** 后退、**A / ←** 左转、**D / →** 右转。长按连续行驶，可同时按住方向和转向键，如 **W + A** 向左前方转弯。松键即停。切换关注车、窗口失焦或进入输入框时会清除按键状态。键盘仅控制仿真车，不向云端或实车发送指令。没有网关也能使用。
+
+本地仿真仅在接管期间读取同源 `GET /api/state`。华为云模式持续更新上报和趋势。内置车辆服务仅提供只读状态。若外部网关提供与接管车型匹配的 `control.motion`，首次连接、重连和转接后的首帧只作为序号基线。只有新鲜、已授权、未急停且轮速反馈匹配的实板增量才触发一次 2 米或 12° 的仿真点动。按住驾驶键时跳过收到的云端点动，松键后只响应新指令。收到有效急停上报时也会停止键盘驾驶。
 
 ## 接入其他设备网关
 
@@ -103,7 +105,7 @@ python -B start_gpu.py --port 8080 --no-browser
 ## 回归测试
 
 ```powershell
-node --test tests/dispatch.test.js tests/fleet.test.js tests/gateway.test.js tests/weather.test.js
+node --test tests/dispatch.test.js tests/fleet.test.js tests/gateway.test.js tests/keyboard.test.js tests/weather.test.js
 python -B -m unittest discover -s tests
 python -B -m unittest discover -s backend
 ```

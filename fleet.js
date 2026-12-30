@@ -214,7 +214,7 @@ const Patrol = (() => {
         release(c);
         if(c.helper){release(car(c.helper));c.helper=''}
         c.manual=true;
-        log(c.id+' 已停车，等待网关动作');
+        log(c.id+' 已停车，等待键盘或网关指令');
       }
       if(c.manual)freeOccupiedJobs();
       dispatch();
@@ -287,19 +287,30 @@ const Patrol = (() => {
       c.distance+=dist(a,b);
       Object.assign(a,b);
     }
-    function command(c,direction){
+    function manualMove(c,d,degrees){
       if(!c?.manual||c.fault||s.paused)return false;
-      if(['左转','右转'].includes(direction)){
-        c.pose.deg+=direction==='左转'?-12:12;
-        return true;
-      }
-      if(!['前进','后退'].includes(direction))return false;
-      const a=c.pose.deg*rad,d=direction==='前进'?2:-2;
+      // Use the midpoint heading when driving through a turn.
+      const a=(c.pose.deg+degrees/2)*rad;
+      c.pose.deg+=degrees;
+      if(!d)return !!degrees;
       const p={x:c.pose.x+Math.sin(a)*d,y:c.pose.y+Math.cos(a)*d};
-      if(Math.hypot(p.x,p.y)>1000||move(c,p,2))return false;
+      if(Math.hypot(p.x,p.y)>1000||move(c,p,Math.abs(d)))return false;
       freeOccupiedJobs();
       dispatch();
       return true;
+    }
+    function command(c,direction){
+      switch(direction){
+        case '前进':return manualMove(c,2,0);
+        case '后退':return manualMove(c,-2,0);
+        case '左转':return manualMove(c,0,-12);
+        case '右转':return manualMove(c,0,12);
+        default:return false;
+      }
+    }
+    function drive(c,forward,turn,dt){
+      if(!Number.isFinite(dt)||dt<=0||![-1,0,1].includes(forward)||![-1,0,1].includes(turn))return false;
+      return manualMove(c,forward*8*dt,turn*90*dt);
     }
     function arrive(c,phase){
       Object.assign(c,{phase,ratio:0,elapsed:0,blocked:''});
@@ -405,7 +416,7 @@ const Patrol = (() => {
       }
     }
     boot();
-    return {...book,boot,current,dispatch,car,tick,takeover,breakdown,command,pause,toggle};
+    return {...book,boot,current,dispatch,car,tick,takeover,breakdown,command,drive,pause,toggle};
   }
   return {initial,roster,machine,status,groupOf,gap};
 })();

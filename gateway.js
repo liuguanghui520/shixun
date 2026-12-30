@@ -14,10 +14,13 @@ function motionReader(model='V02'){
     const cloud=data?.source==='cloud'&&data.testDevice===false&&
       Number.isSafeInteger(data.now)&&Math.abs(now-data.now)<=6000;
     const valid=cloud&&car?.status==='fresh'&&f&&!svc.stale&&Number.isSafeInteger(svc.at)&&data.now>=svc.at&&data.now-svc.at<=6000;
+    if(valid&&f['急停标志']===1){
+      seq=null;
+      return {status:model+' 急停 · 保持停车',emergency:true};
+    }
     if(!valid||ctrl?.vehicle!==model||!Number.isSafeInteger(m?.seq)||m.seq<0||!Number.isSafeInteger(m.at)){
       seq=null;
       if(cloud&&car?.status==='unconfigured')return {status:model+' 未绑定',slow:true};
-      if(valid&&f['急停标志']===1)return {status:model+' 急停 · 保持停车'};
       if(valid&&(!ctrl||ctrl.vehicle!==model))return {status:model+' 已上报 · 只读',slow:true};
       return {status:'等待 '+model+' 有效云端上报',slow:!!data?.readOnly};
     }
@@ -26,7 +29,6 @@ function motionReader(model='V02'){
     const fresh=seq!==null&&m.seq>seq&&m.at>latestAt;
     latestAt=m.at;
     seq=m.seq;
-    if(f['急停标志']===1)return {status:model+' 急停 · 保持停车'};
     if(!fresh||data.now<m.at||now<m.at||data.now-m.at>=500||now-m.at>=500||
       !['前进','后退','左转','右转'].includes(m.direction)||
       f['急停标志']!==0||f['行驶授权状态']!==1||f['运动标志']!==1||
@@ -35,9 +37,9 @@ function motionReader(model='V02'){
     return {status:'网关已连接',direction:m.direction,seq};
   };
 }
-function bindGateway(manual,runner,auth={}){
+function bindGateway(manual,runner,auth={},keyboard){
   const {ref,watch}=Vue;
-  const status=ref(''),last=ref(''),code=ref(''),locked=ref(false);
+  const status=ref(''),last=ref(''),code=ref(''),locked=ref(false),emergency=ref(false);
   let token='',generation=0,timer,request;
   const readToken=()=>typeof auth.get==='function'?auth.get():token;
   const writeToken=value=>{if(typeof auth.set==='function')auth.set(value);else token=value};
@@ -45,7 +47,7 @@ function bindGateway(manual,runner,auth={}){
     const id=++generation,c=manual.value;
     clearTimeout(timer);
     request?.abort();
-    locked.value=false;last.value='';code.value='';
+    locked.value=false;last.value='';code.value='';emergency.value=false;
     if(!c){if(typeof auth.get!=='function')writeToken('');return}
     const read=motionReader(c.model);
     status.value='正在连接只读网关';
@@ -68,15 +70,17 @@ function bindGateway(manual,runner,auth={}){
         if(id!==generation||manual.value!==c)return;
         const result=read(data);
         if(result.slow)delay=2000;
+        emergency.value=!!result.emergency;
         status.value=result.status;
         if(result.direction){
-          const moved=!document.hidden&&runner.command(c,result.direction);
+          // Consume the sequence even while the keyboard has control.
+          const moved=!keyboard?.value&&!document.hidden&&runner.command(c,result.direction);
           last.value='#'+result.seq+' · '+result.direction+(moved?'':' · 已拦截');
         }
       }catch{
         if(id!==generation)return;
         read(null);
-        status.value='网关未连接 · 车辆保持停车';
+        status.value=emergency.value?'网关未连接 · 急停':'网关未连接';
         delay=3000;
       }finally{
         clearTimeout(timeout);
@@ -86,6 +90,6 @@ function bindGateway(manual,runner,auth={}){
     poll();
   }
   watch(manual,connect,{immediate:true});
-  return Vue.reactive({status,last,code,locked,pair(){writeToken(code.value.trim());connect()}});
+  return Vue.reactive({status,last,code,locked,emergency,pair(){writeToken(code.value.trim());connect()}});
 }
 if(typeof module!=='undefined')module.exports=motionReader;

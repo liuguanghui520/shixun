@@ -15,6 +15,7 @@
 <script defer src="fleet.js"></script>
 <script defer src="bindings.js"></script>
 <script defer src="gateway.js"></script>
+<script defer src="keyboard.js"></script>
 <script defer src="weather.js"></script>
 <script defer src="workspace.js"></script>
 <script defer src="app.js"></script>
@@ -242,6 +243,7 @@
           <button v-if="live&&unit.model==='V02'&&canFault" @click="open('diagnostics')">查看 CAN 故障 · {{canFault.device??canFault.raw??'—'}}</button>
           <template v-if="unit.manual">
             <strong v-if="!live&&unit.model!==unit.id" class="mapping">{{unit.model}} → {{unit.id}}</strong>
+            <small v-if="!unit.fault&&!gateway.emergency">键盘仿真 · W/S 或 ↑/↓ 前进后退，A/D 或 ←/→ 转向。按住连续操作，松开停止。</small>
             <p role="status">{{gateway.status}}<br v-if="gateway.last">{{gateway.last}}</p>
             <form v-if="gateway.locked" class="actions" @submit.prevent="gateway.pair">
               <input type="password" aria-label="网关配对码" v-model="gateway.code" placeholder="网关配对码" maxlength="120">

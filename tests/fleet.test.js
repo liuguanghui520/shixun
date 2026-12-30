@@ -74,6 +74,29 @@ test('takeover stops exactly one car, transfers interrupted work, and releases o
   assert.ok(s.units.filter(v=>v.model==='V07').every(v=>v.phase!=='idle'));
 });
 
+test('held steering follows elapsed time at different frame rates and ignores playback speed',()=>{
+  for(const fps of [30,60,120]){
+    const {r,s}=setup(),c=r.car('V02');
+    s.speed=20;
+    assert.equal(r.drive(c,1,0,.1),false);
+    r.takeover(c);
+    c.pose={x:0,y:0,deg:0};
+    for(let i=0;i<fps;i++)r.drive(c,1,1,1/fps);
+    const radius=16/Math.PI;
+    assert.ok(Math.abs(c.pose.x-radius)<.001&&Math.abs(c.pose.y-radius)<.001);
+    assert.equal(c.pose.deg,90);
+    assert.ok(Math.abs(c.distance-8)<1e-6);
+    for(let i=0;i<fps;i++)r.drive(c,-1,-1,1/fps);
+    assert.ok(Math.hypot(c.pose.x,c.pose.y)<1e-6);
+    assert.equal(c.pose.deg,0);
+    r.pause();
+    assert.equal(r.drive(c,1,1,.1),false);
+    r.pause();
+    c.fault='故障';
+    assert.equal(r.drive(c,1,1,.1),false);
+  }
+});
+
 test('manual jog respects the clearance of a nearby vehicle',()=>{
   const {s,r}=setup(),a=r.car('V02'),b=r.car('V07');
   r.takeover(a);
@@ -82,6 +105,8 @@ test('manual jog respects the clearance of a nearby vehicle',()=>{
   const pose={...a.pose};
   assert.equal(r.command(a,'前进'),false);
   assert.deepEqual(a.pose,pose);
+  for(let i=0;i<20;i++)r.drive(a,1,0,.05);
+  assert.ok(a.pose.y>pose.y&&a.pose.y<=pose.y+1);
   assert.equal(r.command(a,'后退'),true);
   checkSpacing(s.units);
 });
