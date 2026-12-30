@@ -8,7 +8,7 @@
   svg.innerHTML='<path class="outline"/><path class="path"/><path class="trail"/><path class="tool"/><g/><circle class="beacon" r="6"/>';
   document.querySelector('#labels').before(svg);
   const [outline,line,trail,tool,dots,beacon]=svg.children;
-  const state={angles:new Map(),arm:0,light:680,markers:[],path:[],progress:0,tracking:false};
+  const state={angles:new Map(),light:680,markers:[],path:[],progress:0,tracking:false};
   let api,truck,ready=false,follow=false,quiet=false,lastAngle,view='panorama',requested,started=false;
   function camera(key,id){
     if(!ready){requested=[key,id];return}
@@ -49,7 +49,7 @@
         if(api.mode()==='space')api.space()?.follow(truck.x,truck.y);
         else api.frameTrip(truck.x,truck.y,24,true);
       }
-      if(view==='arm'&&truck.model==='V02')api.space()?.armView(truck.id);
+      if(view==='arm'&&truck.model!=='V07')api.space()?.armView(truck.id);
     }
     api.patch();
   }
@@ -191,15 +191,26 @@
     beacon.style.display=show?'':'none';
     if(show){beacon.setAttribute('cx',point[0]);beacon.setAttribute('cy',point[1])}
     const marks=[];
-    if(!state.fleetMode&&layers.mirror)for(const {id,color} of state.markers){
+    if(view!=='arm'&&!state.fleetMode&&layers.mirror)for(const {id,color} of state.markers){
       const [x,y]=project(api.get(id),4);
       if(visible([x,y]))marks.push('<circle data-id="'+id+'" cx="'+x+'" cy="'+y+'" r="7" fill="'+color+'"/>');
     }
     const ink=marks.join('');
     if(ink!==lastInk){dots.innerHTML=ink;lastInk=ink}
-    const target=!state.fleetMode&&state.arm&&state.target&&api.get(state.target);
-    const a=project(truck,1.7),b=target&&project(target,3.5);
-    tool.setAttribute('d',target&&layers.mirror&&layers.car&&visible(a)&&visible(b)?'M'+a+'L'+b:'');
+    // The plan view has no 3D rigs. Show the equipment reaching and sweeping there.
+    let tools='';
+    if(api.mode()==='plan'&&layers.car)for(const c of state.units||[]){
+      if(state.fleetMode&&!state.visibleIds.has(c.id))continue;
+      const rescue=c.phase==='fix';
+      if(!rescue&&(c.phase!=='repair'||!layers.mirror))continue;
+      const target=api.get(c.target);
+      if(!target||c.manual||c.fault)continue;
+      const [x,y]=project(c.pose),[u,v]=project(target),dx=u-x,dy=v-y;
+      const k=Math.min(1,c.ratio/.23,(1-c.ratio)/.23);
+      const shift=c.model==='V10'?-.5*Math.cos((c.ratio-.23)/.54*2*Math.PI):0;
+      tools+='M'+[x,y]+'L'+[x+k*(dx-shift*dy),y+k*(dy+shift*dx)];
+    }
+    tool.setAttribute('d',tools);
   }
   dots.onclick=e=>{if(e.target.dataset.id)api.select(api.get(e.target.dataset.id))};
   function init(ctx){

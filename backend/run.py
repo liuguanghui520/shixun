@@ -33,6 +33,8 @@ def dashboard_state(snapshot):
         services = [dict(id=row["service"], at=row["at"], stale=not row["fresh"],
                          fields=fields)] if row["at"] else []
         cars.append(dict(id=row["id"], status=status, message=message, services=services))
+        if "deviceStatus" in row:
+            cars[-1]["deviceStatus"] = row["deviceStatus"]
         if "cloudError" in row:
             cars[-1]["cloudError"] = row["cloudError"]
     return dict(source="cloud", testDevice=False, now=snapshot["now"], cars=cars, readOnly=True)
@@ -80,14 +82,16 @@ class Screen(LocalOnly, Dashboard):
 def main():
     parser = argparse.ArgumentParser(description="本机车辆只读监测")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--port", type=int, default=8081, help="本机大屏端口")
+    parser.add_argument("--api-port", type=int, default=5286, help="本机只读接口端口")
     args = parser.parse_args()
     feed = vehicles.Feed()
-    with ThreadingHTTPServer(("127.0.0.1", 5286), Api) as api, \
-            ThreadingHTTPServer(("127.0.0.1", 8081), Screen) as screen:
+    with ThreadingHTTPServer(("127.0.0.1", args.api_port), Api) as api, \
+            ThreadingHTTPServer(("127.0.0.1", args.port), Screen) as screen:
         api.feed = feed
-        screen.gateway = gateway_origin("http://127.0.0.1:5286")
+        screen.gateway = gateway_origin(f"http://127.0.0.1:{api.server_port}")
         Thread(target=api.serve_forever, daemon=True).start()
-        url = "http://127.0.0.1:8081/?live=1"
+        url = f"http://127.0.0.1:{screen.server_port}/?live=1"
         try:
             feed.start()
             print(f"{url}  [Ctrl+C to stop]", flush=True)

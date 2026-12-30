@@ -55,16 +55,19 @@
     <div class="line"><h2>场区概览</h2><button @click="overview=false" aria-label="收起场区概览"><glyph name="close"></glyph></button></div>
     <div class="stats">
       <button @click="byStatus('')"><b>{{mirrors.length.toLocaleString('en-US')}}</b>定日镜</button>
-      <template v-if="local">
+      <template v-if="simulated||live">
         <button @click="byStatus('normal')"><b>{{counts.normal.toLocaleString('en-US')}}</b>正常运行</button>
-        <button @click="open('orders')"><b :class="{red:counts.fault}">{{counts.fault}}</b>故障设备</button>
-        <button @click="order(current?.id)"><b :class="{gold:openOrders.length}">{{openOrders.length}}</b>未结工单</button>
+        <button :disabled="!simulated" @click="open('orders')"><b :class="{red:counts.fault}">{{counts.fault}}</b>故障设备</button>
+        <button :disabled="!simulated" @click="order(current?.id)"><b :class="{gold:openOrders.length}">{{openOrders.length}}</b>未结工单</button>
       </template>
-      <template v-else>
-        <button v-for="c in cars" :key="c.id" @click="pick(c.id)"><strong :class="c.viewStatus">{{live?labels[c.viewStatus]:c.id}}</strong>{{c.name}}</button>
-      </template>
+      <button v-else v-for="c in cars" :key="c.id" @click="pick(c.id)"><strong>{{c.id}}</strong>{{c.name}}</button>
     </div>
-    <button class="line row" @click="open('vehicle')"><span>{{simulated?unit.id+' · '+unit.name:active.name}}</span><strong>{{local?stage:live?active.context:'预设车位'}}</strong></button>
+    <div v-if="live" class="stats default-cars" role="group" aria-label="默认车辆上报">
+      <button v-for="c in cars" :key="c.id" @click="pick(c.id)" :title="c.id+' · '+c.message+' · 上次上报 '+format(c.at,true)">
+        <strong>{{c.name}}</strong><span :class="c.viewStatus">{{labels[c.viewStatus]}}</span>
+      </button>
+    </div>
+    <button v-else class="line row" @click="open('vehicle')"><span>{{simulated?unit.id+' · '+unit.name:active.name}}</span><strong>{{local?stage:'预设车位'}}</strong></button>
     <button v-if="local||live" class="row env" @click="open('environment')">
       <glyph name="environment"></glyph><span>{{envValues[0]}} ℃</span><span>{{envValues[1]}} %</span><span>{{envValues[2]}} W/m²</span>
       <small v-if="estimated">{{weather.name}} · 含气象估算 · {{format(weather.sample.at).slice(0,5)}}</small>
@@ -74,7 +77,7 @@
   </section>
   <button v-else class="restore glass" title="场区概览" @click="overview=true"><glyph name="monitor"></glyph>场区概览</button>
   <section class="glass legend" v-if="local">
-    <button class="line" :aria-expanded="legend" @click="legend=!legend"><strong>{{filter?D.names[filter]:'状态筛选'}}</strong><glyph name="chevron" :class="{down:legend}"></glyph></button>
+    <button class="line" :aria-expanded="legend" @click="legend=!legend"><strong>{{filter?D.names[filter]:'状态筛选'}}</strong><glyph name="chevron"></glyph></button>
     <div class="filters" v-if="legend">
       <button v-for="(label,k) in {'':'全部设备',...D.names}" :key="k" :aria-pressed="filter===k" :class="{on:filter===k}" @click="byStatus(k)"><i :style="{background:D.colors[k]}"></i>{{label}}<b>{{(counts[k||'all']||0).toLocaleString('en-US')}}</b></button>
     </div>
@@ -93,7 +96,7 @@
   </nav>
   <aside class="drawer" :aria-hidden="!panel" :inert="!panel">
     <div class="line title"><h2><glyph :name="fleetMode?'vehicle':panel"></glyph>{{fleetMode?'全队动态':tools[panel]}}</h2><button @click="open('')" aria-label="关闭面板"><glyph name="close"></glyph></button></div>
-    <div class="body" :key="panel">
+    <div class="body" :class="{'device-panel':panel==='device'}" :key="panel">
       <template v-if="panel==='device'">
         <form class="actions" @submit.prevent="results.length&&pick(results[0])">
           <input placeholder="镜位编号、设施或车辆" aria-label="搜索设备" type="search" v-model="search">
@@ -111,11 +114,20 @@
           </div>
           <button class="line" v-for="o in records" :key="o.id" @click="order(o.id)">#{{o.id}} {{D.issue(o)}}<b>{{D.statuses[o.status]}}</b></button>
         </section>
-        <div class="line"><strong>{{filter?D.names[filter]:'镜场设备'}} · {{results.length.toLocaleString('en-US')}}</strong><button v-if="filter" @click="byStatus('')">清除筛选</button></div>
-        <div class="grid">
+        <div class="grid status-filters mirror-filters" role="group" aria-label="镜场设备状态">
+          <strong>镜场设备 · {{results.length.toLocaleString('en-US')}}</strong>
+          <template v-if="simulated">
+            <button v-for="(label,k) in mirrorStates" :key="k" :title="D.names[k]" :aria-label="D.names[k]+' '+(counts[k]||0)"
+                    :style="{'--status':D.colors[k]}" :aria-pressed="filter===k" :class="{on:filter===k}" @click="byStatus(filter===k?'':k,true)">
+              <span>{{label}}</span> <span>{{(counts[k]||0).toLocaleString('en-US')}}</span>
+            </button>
+          </template>
+        </div>
+        <div v-if="results.length" class="grid">
           <button v-for="id in results.slice(page*12,page*12+12)" :key="id" :class="{active:selected===id}" @click="pick(id)"><i :style="{background:canFault?.device===id?'#e94e45':inspection===id?'#0aafb7':D.colors[byDevice.get(id)?.status]||'#83aabc'}"></i>{{id}}</button>
         </div>
-        <div class="line"><button :disabled="!page" @click="page--">上一页</button>{{page+1}} / {{pages}}<button :disabled="page+1>=pages" @click="page++">下一页</button></div>
+        <div v-if="results.length" class="line"><button :disabled="!page" @click="page--">上一页</button>{{page+1}} / {{pages}}<button :disabled="page+1>=pages" @click="page++">下一页</button></div>
+        <p v-else>没有符合条件的设备</p>
         <h3>厂区与车辆</h3>
         <div class="assets"><button v-for="o in assets" :key="o.id" @click="pick(o.id)">{{o.id}} · {{fleet[o.id]||o.name}}</button></div>
       </template>
@@ -197,7 +209,7 @@
       </template>
       <template v-if="fleetMode">
         <div class="line"><strong>{{sim.units.length}} 辆 · {{sim.paused?'已暂停':running+' 辆出勤'}}</strong><button @click="runner.pause">{{sim.paused?'恢复仿真':'暂停仿真'}}</button></div>
-        <div class="grid fleet-filters">
+        <div class="grid status-filters">
           <button v-for="(label,k) in groups" :key="k" :class="{on:group===k}" :aria-pressed="group===k" @click="group=group===k?'':k"><i :class="k"></i>{{label}} {{totals[k]}}</button>
         </div>
         <form class="actions" @submit.prevent="matches.length&&pick(matches[0].id)">
@@ -279,7 +291,7 @@
       <template v-if="local&&panel==='monitor'">
         <div class="actions">
           <button @click="runner.pause">{{sim.paused?'恢复仿真':'暂停仿真'}}</button>
-          <button v-if="unit.model==='V02'" @click="camera('arm')">机械臂</button>
+          <button v-if="unit.model!=='V07'" @click="camera('arm')">{{unit.model==='V10'?'清洗臂':'机械臂'}}</button>
         </div>
         <label>仿真速度<select v-model.number="sim.speed"><option v-for="n in [1,2,5,10,20]" :value="n">{{n}} ×</option></select></label>
       </template>
@@ -425,7 +437,7 @@
   <div class="dock-shell glass" v-if="!engine">
     <nav class="dock"  aria-label="视角控制" ref="dock">
       <div class="glider" aria-hidden="true"></div>
-      <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?'跟随 '+unit.id:label}}</button>
+      <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?'跟随 '+unit.id:k==='arm'&&unit.model==='V10'?'清洗臂':label}}</button>
       <button v-if="simulated&&unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
       <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" :title="pan?'拖动平移，点击切换为旋转':'拖动旋转，点击切换为平移'" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
       <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>

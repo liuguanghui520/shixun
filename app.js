@@ -5,7 +5,7 @@ const preferred = {
   V07: ['风速 m/s', '镜面温度 ℃', '电量 %', '车速 km/h', '温度 ℃'],
   V10: ['水位 %', '设备进度 %', '水压 MPa', '清洁剂 %']
 };
-const labels = { fresh: '近期上报', stale: '已过期', waiting: '等待中', error: '连接异常', unconfigured: '未绑定' };
+const labels = { fresh: '近期上报', stale: '上报超时', offline: '设备离线', waiting: '等待中', error: '连接异常', unconfigured: '未绑定' };
 const parts = stamp => new Date(stamp + 28800000).toISOString();
 const format = (stamp, full=false) => !stamp ? '—' : parts(stamp).slice(full?5:11,19).replace('T',' ');
 const numericValue = value => (typeof value === 'number' || typeof value === 'string' && /^[-+]?\d+(\.\d+)?$/.test(value)) && Number.isFinite(+value);
@@ -192,12 +192,16 @@ createApp({
       if (error.value) status='error';
       else if (status==='fresh' && !services.length) status='waiting';
       else if (status==='fresh' && services.some(s=>s.stale)) status='stale';
+      const connection=source.value==='cloud' && !obj.preview && obj.deviceStatus;
+      if(status==='stale' && connection==='OFFLINE') status='offline';
       out.viewStatus=status;
-      out.message=error.value || (status==='stale'?'上报已过期，等待新数据':obj.message||labels[status]);
+      out.message=error.value || obj.message || labels[status];
+      if(status==='offline') out.message='华为云显示设备离线，请检查车端网关供电和网络连接';
+      if(status==='stale') out.message=connection==='ONLINE'?'设备在线，超过 6 秒未收到新上报':'上报超时，等待新数据';
       out.at=Math.max(0,...services.map(s=>s.at));
       const rows=fields(out);
       out.main=preferred[id].map(k=>rows.find(r=>r.key===k && r.number)).find(Boolean)||rows.find(r=>r.number);
-      out.context=status==='fresh'?contextOf(id,rows,obj.preview):status==='stale'?'暂停显示':'暂无数据';
+      out.context=status==='fresh'?contextOf(id,rows,obj.preview):labels[status];
       return out;
     }));
     const fresh=computed(()=>cars.value.filter(c=>c.viewStatus==='fresh').length);
@@ -208,7 +212,8 @@ createApp({
       if(source.value==='cloud' && bound.length){
         if(bound.every(c=>c.status==='waiting')) return '正在读取云端数据';
         if(bound.some(c=>c.viewStatus==='error')) return bound.find(c=>c.viewStatus==='error').message;
-        if(bound.every(c=>c.viewStatus==='stale')) return '上报已过期';
+        if(bound.every(c=>c.viewStatus==='offline')) return '全部设备离线';
+        if(bound.every(c=>['stale','offline'].includes(c.viewStatus))) return '上报超时';
       }
       return '网关已连接';
     });

@@ -86,6 +86,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
     open('monitor');sync();camera('follow');
   }
   const panel=ref(''),view=ref('panorama'),angle=ref(''),gpu=ref(null),selected=ref(''),search=ref(''),filter=ref(''),page=ref(0);
+  const mirrorStates={...D.names,normal:'正常',help:'待处理'};
   const legend=ref(innerHeight>=680&&innerWidth>=760),overview=ref(innerWidth>=760),autoFocus=ref(false),showPath=ref(true);
   const toast=ref(''),detailId=ref(null),resetDialog=ref(null);
   const layerNames={mirror:'定日镜',facility:'厂区与设备',car:'车辆',road:'道路',pin:'名称标注'};
@@ -140,7 +141,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
     if(fleetMode.value&&name!=='fleet'&&name!=='map')open('');
     if(gpu.value===''&&name!=='object'&&name!=='map'&&name!=='fleet'&&name!=='all'&&name!=='route'&&name!=='follow'){message('三维渲染不可用，当前使用二维图');return}
     if(!bridge())return message('正在装配场景，请稍后再试');
-    if(simulated&&name==='arm'&&unit.value.model!=='V02'){focusId.value='V02';selected.value='V02';sync()}
+    if(simulated&&name==='arm'&&unit.value.model==='V07'){focusId.value='V02';selected.value='V02';sync()}
     if(simulated&&name==='fleet'&&gpu.value==='')name='map';
     if(id){const kind=objectOf(id)?.kind;if(kind)layers[kind]=true}
     if(name==='follow'||name==='route'){layers.car=true;layers.road=true}
@@ -208,7 +209,13 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   watch([search,filter],()=>page.value=0);
   const pages=computed(()=>Math.max(1,Math.ceil(results.value.length/12)));
   watch(pages,n=>page.value=Math.min(page.value,n-1));
-  function byStatus(k){filter.value=k;search.value='';selected.value='';open('device')}
+  function byStatus(k,keepSearch=false){
+    filter.value=k;
+    if(!keepSearch)search.value='';
+    page.value=0;
+    selected.value='';
+    open('device');
+  }
   const fault=reactive({types:['heat'],priority:4,temperature:65,threshold:60,target:35,offset:8,parts:[],note:'',fail:false});
   const orderFilter=reactive({query:'',status:'',type:'',priority:''});
   const orders=computed(()=>{
@@ -288,8 +295,8 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   function sync(){
     const b=bridge();if(!b)return;
     const c=unit.value;
-    b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units:simulated?Vue.toRaw(sim.units):null,focusId:focusId.value,
-      tracking:!!c?.route.length,target:c?.target,arm:c?.phase==='repair'?c.ratio:0,
+    b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units:simulated?Vue.toRaw(sim.units):null,orders:Vue.toRaw(sim.orders),focusId:focusId.value,
+      tracking:!!c?.route.length,
       path:c?Vue.toRaw(c.route):[],progress:c?.index,showPath:showPath.value,
       angles:new Map(angleOrders.value.map(a=>[+a.device.slice(1),a.offset*(1-D.progress(sim,a)*(a.fail ? .4 : 1))])),
       markers:markers.value,light:simulated&&!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
@@ -307,7 +314,10 @@ function workspace({scene,live,engine,cars,select,active,auth}){
     if(event==='angle')angle.value=value;
     if(event==='selected'){
       if(value)pick(value,false);
-      else{selected.value='';if(['device','fault'].includes(panel.value))open('')}
+      else{
+        selected.value='';
+        if(panel.value==='fault')open('');
+      }
     }
     if(event==='escape')open('');
     if(event==='view')view.value=value;
@@ -333,6 +343,6 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   },{immediate:true});
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);url.searchParams.delete('engine');if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
-  return {adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,
+  return {adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,simulated,engine,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,vehicle,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

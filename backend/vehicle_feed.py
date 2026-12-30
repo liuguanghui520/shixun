@@ -3,6 +3,7 @@ import json
 import os
 import re
 import threading
+import time
 import iam
 import telemetry as tel
 
@@ -74,13 +75,15 @@ def invalid_token(code, detail):
 
 
 class Feed:
-    def __init__(self, fetch=tel.fetch):
+    def __init__(self, fetch=tel.fetch, lookup=tel.device_status):
         self.fetch = fetch
+        self.lookup = lookup
         self.lock = threading.Lock()
         self.cancel = threading.Event()
         self.rows = {}
         self.latest = {}
         self.errors = {}
+        self.connections = {}
 
     def stop(self):
         with self.lock:
@@ -88,6 +91,7 @@ class Feed:
             self.rows.clear()
             self.latest.clear()
             self.errors.clear()
+            self.connections.clear()
 
     def start(self):
         try:
@@ -106,6 +110,7 @@ class Feed:
     def poll(self, car, config):
         project, instance, ids, auth = config
         stop = self.cancel
+        next_lookup = 0
         while not stop.is_set():
             delay, at, fields, problem = 3, 0, {}, ""
             detail = None
@@ -146,7 +151,26 @@ class Feed:
                 else:
                     self.errors.pop(car, None)
                 self.rows[car] = (self.latest.get(car,0), fields, problem)
-            if not delay or stop.wait(delay):
+                expired = not problem and tel.now_ms() - at > TTL
+                if not expired:
+                    self.connections.pop(car, None)
+                    next_lookup = 0
+            if not delay:
+                return
+            # Only diagnose expired reports. A device lookup must never validate old readings.
+            if expired and time.monotonic() >= next_lookup:
+                start = time.monotonic()
+                next_lookup = start + 30
+                try:
+                    status = self.lookup(HOST, project, ids[car], instance, token)
+                except Exception:
+                    status = None
+                with self.lock:
+                    if stop.is_set():
+                        return
+                    self.connections[car] = status
+                delay = max(0, delay - (time.monotonic() - start))
+            if stop.wait(delay):
                 return
 
     def snapshot(self, now=None):
@@ -159,6 +183,8 @@ class Feed:
                 rows.append(dict(id=car,service=service,at=at,fresh=fresh,
                                  message=issue or ("上报有效" if fresh else "上报过期"),
                                  fields=fields.copy() if fresh else {}))
+                if not issue and not fresh and self.connections.get(car):
+                    rows[-1]["deviceStatus"] = self.connections[car]
                 if car in self.errors:
                     rows[-1]["cloudError"] = self.errors[car]
             return dict(source="IoTDA",readOnly=True,now=now,rows=rows)

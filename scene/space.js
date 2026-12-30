@@ -236,22 +236,21 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }))
   // Each optional L0 package is loaded directly from this folder on first use.
   const waiting=new Map(),pending=new Map(),highCars=new Map(),errors=new Set(),highPanels=[]
-  const arms=new Map()
-  let samples
-  function bindArm(model){
-    samples??=new Float32Array(Uint8Array.from(atob(window.ARM_TRACKS),c=>c.charCodeAt(0)).buffer)
-    const armTracks=Array.from({length:6},(_,i)=>{
-      const joint=model.getObjectByName(T.PropertyBinding.sanitizeNodeName('Arm | J'+(i+1)))
-      return {joint,rest:joint.quaternion.clone(),offset:i*577*4}
-    })
-    const next=new T.Quaternion()
-    return progress=>{
-      const frame=(5+progress*19)*24,index=Math.min(575,Math.floor(frame))
-      for(const {joint,rest,offset} of armTracks){
-        if(progress<=0||progress>=1)joint.quaternion.copy(rest)
-        else joint.quaternion.fromArray(samples,offset+index*4).slerp(next.fromArray(samples,offset+index*4+4),frame-index)
-      }
+  // Bind only vehicles that actually work, including the lightweight model while L0 loads.
+  const rigs=new WeakMap()
+  function service(model,unit,state){
+    const active=unit&&!unit.manual&&!unit.fault&&unit.ratio>0&&unit.ratio<1&&
+      (unit.phase==='repair'||unit.phase==='fix')
+    let animate=rigs.get(model)
+    if(!active){animate?.();return}
+    if(!animate){
+      animate=unit.model==='V10'?ServiceTools.cleaner(model):ServiceTools.repair(model)
+      rigs.set(model,animate)
     }
+    model.updateWorldMatrix(true,false)
+    const victim=unit.phase==='fix'?state.units.find(c=>c.id===unit.rescue):null
+    const mirror=unit.phase==='repair'?matrices[+unit.target.slice(1)]:null
+    animate(unit,mirror,state.orders?.[unit.active-1],victim)
   }
   window.CSP_DETAIL=(key,encoded)=>{waiting.get(key)?.(encoded)}
   function payload(key){
@@ -288,7 +287,6 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
         model.userData.faces=faces;model.visible=false
         for(const car of cars.filter(c=>c.o.asset===key)){
           const instance=model.clone()
-          if(key==='Pickup02')arms.set(car.o.id,bindArm(instance))
           highCars.set(car.o.id,instance);scene.add(instance)
         }
       }else geometry[key]=await unpack(key,raw)
@@ -328,6 +326,24 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
   }
   function armView(id='V02'){
     const o=cars.find(x=>x.o.id===id).o
+    const unit=window.CSPBusiness?.state.units?.find(c=>c.id===id)
+    if(['repair','fix','verify'].includes(unit?.phase)){
+      const target=cars.find(c=>c.o.id===unit.rescue)?.o
+      const mirror=positions[+unit.target.slice(1)]
+      if(target||mirror){
+        const dx=(target?target.x:mirror.x)-o.x,dn=(target?target.y:-mirror.z)-o.y
+        const wash=o.model==='V10',heading=o.deg*DEG
+        // Look along the aisle from the bed side. For washing, prefer the reflective face.
+        const n=normal[+unit.target.slice(1)]
+        const side=wash?n.x*dn+n.z*dx:Math.cos(heading)*dx-Math.sin(heading)*dn
+        const angle=Math.atan2(dn,dx)/DEG+(target?-51:side<0?193:-13)
+        const range=Math.max(wash?15:8.5,Math.hypot(dx,dn)*1.9)*Math.max(1,1/camera.aspect)
+        if(target)look(o.x+dx*.35,o.y+dn*.35,1.22,range,angle,7)
+        else look(o.x+dx*.5,o.y+dn*.5,wash?3.6:1.55,range,angle,wash?46:5)
+        return
+      }
+    }
+    if(o.model==='V10')return focus(o)
     const a=(o.deg+90)*DEG
     look(o.x+1.65*Math.cos(a),o.y+1.65*Math.sin(a),1.32,Math.max(4,3/camera.aspect),116-a/DEG,40)
   }
@@ -454,10 +470,6 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
     const tracking=window.CSPBusiness?.state
     if(tracking){
       tilt(tracking.angles)
-      for(const [id,animate] of arms){
-        const unit=tracking.units?.find(c=>c.id===id)
-        animate(unit?.phase==='repair'||unit?.phase==='fix'?unit.ratio:0)
-      }
       sun.intensity=0.75+tracking.light/680*1.35
       lights.intensity=1.25+tracking.light/680*.53
     }
@@ -473,11 +485,18 @@ window.createStationSpace = async function(canvas, site, change, failure, frames
         shadow.rotation.y=0;shadow.rotation.order='YXZ';shadow.rotation.y=(original-o.deg)*DEG
         shadow.position.copy(offset).applyAxisAngle(zUp,shadow.rotation.y);shadow.position.x+=o.x;shadow.position.z-=o.y
       }
-      if(hi){hi.position.set(o.x,hi.position.y,-o.y);hi.rotation.y=-o.deg*DEG}
+      if(hi){
+        hi.position.set(o.x,hi.position.y,-o.y)
+        // Cloning a yaw beyond 90° can leave equivalent X/Z rotations of pi.
+        hi.rotation.set(0,-o.deg*DEG,0)
+      }
       const d2=eye.distanceToSquared(model.position)
       const show=layers.car&&!o.tripHidden&&d2<500**2,use=show&&hi&&(selected?.id===o.id||(o.id==='V02'&&d2<350**2)||(o.tripCar&&d2<95**2))
       shadow.visible=show;model.visible=show&&!use
       if(hi)hi.visible=!!use
+      if(show&&o.tripCar&&o.model!=='V07'){
+        service(use?hi:model,tracking?.units?.[+o.id.slice(1)-1],tracking)
+      }
     }
     for(const group of arrays)group.visible=layers.mirror
     roadGroup.visible=layers.road

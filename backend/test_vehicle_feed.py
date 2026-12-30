@@ -58,6 +58,42 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(patrol(NOW+6001)["status"], "stale")
         self.assertEqual(patrol(NOW+6001)["services"][0]["fields"], {})
 
+    def test_expired_shadow_connection_diagnosis(self):
+        from run import dashboard_state
+        car = "V07"
+        fetch = Mock(return_value=(200, shadow(car, dict(patrolState="IDLE"))))
+        expired = NOW + v.TTL + 1
+        for status in ("ONLINE", "OFFLINE", None):
+            with self.subTest(status=status):
+                lookup = Mock(return_value=status, side_effect=TimeoutError if status is None else None)
+                feed = v.Feed(fetch, lookup)
+                with patch.object(v.tel, "now_ms", return_value=expired), patch.object(feed.cancel, "wait", return_value=True):
+                    feed.poll(car, CFG)
+                lookup.assert_called_once_with(v.HOST, CFG[0], CFG[2][car], "", TOKEN)
+                rows = dashboard_state(feed.snapshot(expired))["cars"]
+                row = next(r for r in rows if r["id"] == car)
+                self.assertEqual(row.get("deviceStatus"), status)
+                self.assertEqual(row["status"], "stale")
+                self.assertEqual(row["services"][0]["fields"], {})
+
+    def test_fresh_report_clears_cached_offline_status(self):
+        car = "V10"
+        feed = v.Feed(Mock(return_value=(200, shadow(car, dict(waterLevel=78)))), Mock())
+        feed.connections[car] = "OFFLINE"
+        with patch.object(v.tel, "now_ms", return_value=NOW), patch.object(feed.cancel, "wait", return_value=True):
+            feed.poll(car, CFG)
+        feed.lookup.assert_not_called()
+        self.assertNotIn(car, feed.connections)
+        self.assertTrue(next(r for r in feed.snapshot(NOW)["rows"] if r["id"] == car)["fresh"])
+
+    @patch("telemetry.fetch")
+    def test_device_status_checks_identity_and_status(self, fetch):
+        device = CFG[2]["V07"]
+        for identity, state, expected in ((device, "OFFLINE", "OFFLINE"), (device, "UNKNOWN", None),
+                                          (CFG[2]["V10"], "ONLINE", None)):
+            fetch.return_value = (200, dict(device_id=identity, status=state))
+            self.assertEqual(v.tel.device_status(v.HOST, CFG[0], device, "", TOKEN), expected)
+
     def test_patrol_spot_and_wind_source(self):
         props = dict(spot="H00001", checkedSpot="H00002", windSpeed="4.2", windSource="real", pwmPct=101)
         self.assertEqual(self.read("V07", shadow("V07", props))[1], {"巡检镜位":"H00001", "风速 m/s":4.2})

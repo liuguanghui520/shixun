@@ -42,7 +42,7 @@ button:disabled{opacity:.48;cursor:default}
 button.active,.primary{color:white;background:var(--blue)}
 .primary{padding:0 16px;border-radius:999px;font-weight:600}
 :is(button.active,.primary):enabled:hover,a.primary:hover{background:#0059b3;color:white}
-button.danger,.red,.error,.stale,[role=alert]{color:var(--red)}
+button.danger,.red,.error,.stale,.offline,[role=alert]{color:var(--red)}
 button.danger:enabled:hover{background:#ffdfda;color:var(--red)}
 .gold{color:#8b4900}
 .fresh{color:#006350}
@@ -112,11 +112,12 @@ main{
 .restore{padding:0 16px;min-height:44px}
 .overview{width:100%;padding:12px 20px;flex:none}
 .overview .line button,.title button{padding:0;width:36px;margin-right:-8px;color:var(--muted);border-radius:50%}
-.stats{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 1fr;gap:8px;margin:12px 0 16px}
-.stats button{flex-direction:column;align-items:start;gap:4px;min-width:0;padding:0;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 1fr;gap:8px;margin:12px 0}
+.stats button{flex-direction:column;align-items:start;gap:4px;min-width:0;min-height:44px;padding:0;line-height:1.29;letter-spacing:-.224px;color:var(--muted)}
 .stats b{font:600 24px/1.15 "SF Pro Display","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.stats b:not(.red,.gold),.stats strong:not(.fresh,.error,.stale){color:var(--ink)}
-.stats strong{line-height:29px}
+.stats b:not(.red,.gold),.stats strong{color:var(--ink)}
+.stats strong{font-size:17px;line-height:1.24;letter-spacing:-.374px}
+.stats.default-cars{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:12px}
 .row{width:100%;padding:0}
 .stats+.row{border-top:1px solid var(--line);border-radius:0;padding-top:8px;min-height:44px}
 .env{justify-content:flex-start;gap:4px 12px;flex-wrap:wrap;color:var(--muted)}
@@ -131,8 +132,8 @@ main{
 .legend i{background:conic-gradient(#72c5ac,#ffa757,#dd6255,#97a7ed,#72c5ac)}
 .legend b{margin-left:auto;font-weight:400}
 .legend .on b{font-weight:600}
-.legend .glyph{width:16px;transform:rotate(-90deg)}
-.legend .down{transform:rotate(90deg)}
+.legend .glyph{width:16px;transform:rotate(90deg)}
+.legend [aria-expanded=true] .glyph{transform:rotate(-90deg)}
 .filters{overflow:auto;scrollbar-width:thin;margin-top:4px}
 .filters :focus-visible,.body :focus-visible{outline-offset:-2px}
 
@@ -388,6 +389,19 @@ dt{max-width:65%}
 .dock .pan-toggle .glyph{width:16px}
 .fleet-open :is(.summary,.task){display:none}
 .fleet-open .body{gap:12px}
+.device-panel{container-type:inline-size}
+.body .status-filters{gap:8px}
+.body .status-filters button,.device-panel :is(.grid,.assets) button{
+  font-size:14px;line-height:1.29;letter-spacing:-.224px;min-height:44px;padding:8px 4px
+}
+.device-panel .mirror-filters{grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.mirror-filters strong,.mirror-filters button:first-of-type{grid-column:span 2}
+.device-panel .mirror-filters button{flex-wrap:wrap;gap:0 4px;padding-inline:2px}
+.mirror-filters button.on{outline:2px solid var(--focus);outline-offset:-2px}
+.mirror-filters span{white-space:nowrap;color:var(--status);color:oklch(from var(--status) min(l,.5) c h)}
+@container (width < 304px){
+  .device-panel .mirror-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .fleet-open .fleet-list{min-height:0;flex:1;overflow:auto;scrollbar-width:thin}
 .fleet-list button{width:100%;justify-content:start;padding:10px 6px;gap:10px;text-align:left}
 .fleet-list button+button{margin-top:4px}

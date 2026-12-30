@@ -49,19 +49,28 @@ def error_detail(response, project, device, instance, token):
                 body=body, truncated=len(raw) > limit)
 
 
-def fetch(host, project, device, instance, token):
+def fetch(host, project, device, instance, token, *, shadow=True):
     headers = {"X-Auth-Token": token, "Accept": "application/json"}
     if instance:
         headers["Instance-Id"] = instance
-    conn = HTTPSConnection(host, timeout=7)
+    conn = HTTPSConnection(host, timeout=7 if shadow else 3)
     try:
-        conn.request("GET", f"/v5/iot/{project}/devices/{device}/shadow", headers=headers)
+        path = f"/v5/iot/{project}/devices/{device}"
+        conn.request("GET", path + ("/shadow" if shadow else ""), headers=headers)
         response = conn.getresponse()
         if response.status != 200:
             return response.status, error_detail(response, project, device, instance, token)
         return 200, json.loads(response.read(1024 * 1024))
     finally:
         conn.close()
+
+
+def device_status(host, project, device, instance, token):
+    code, body = fetch(host, project, device, instance, token, shadow=False)
+    if code == 200 and isinstance(body, dict) and body.get("device_id") == device:
+        if body.get("status") in ("ONLINE", "OFFLINE"):
+            return body["status"]
+    return None
 
 
 def report(device, service, body):
