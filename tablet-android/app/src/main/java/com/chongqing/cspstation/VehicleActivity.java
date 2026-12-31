@@ -62,7 +62,7 @@ public final class VehicleActivity extends Activity {
                     text.append(k).append("  ").append(f.getString(k)); count++;
                 }
                 if(count==0){clear(i,"无有效属性");continue;}
-                state[i].setText("上报有效"+at);state[i].setTextColor(TEAL);values[i].setText(text);
+                state[i].setText("上报有效"+at);state[i].setTextColor(BLUE);values[i].setText(text);
                 values[i].setTag(stamp);
                 ui.postDelayed(()->{if(epoch==gen&&Long.valueOf(stamp).equals(values[index].getTag()))clear(index,"上报过期"+at);},
                    Math.max(0,stamp+6000-Math.max(now,server)));

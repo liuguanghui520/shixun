@@ -44,6 +44,7 @@ final class PatrolDrive {
     }
     boolean engaged(){return !pending.isEmpty()||core!=null&&!core.activeCar().isEmpty();}
     boolean driving(){return !pending.isEmpty()||core!=null&&core.driving();}
+    String movingCar(){return core==null?"":core.movingCar();}
     String label(String id){
         if(core==null)return missing?"请配置华为云凭据":"正在连接华为云";
         long at=core.reported(id);
@@ -52,10 +53,7 @@ final class PatrolDrive {
     String source(){
         if(core==null)return missing?"未配置华为云":"连接华为云";
         int count=0;
-        for(String id:ids){
-            long age=System.currentTimeMillis()-core.reported(id);
-            if(age>=0&&age<=5000)count++;
-        }
+        for(String id:ids)if(core.fresh(id))count++;
         return "华为云 · "+count+"/3 上报";
     }
     void clear(){
@@ -109,7 +107,7 @@ final class PatrolDrive {
         }
         if(group.getCheckedRadioButtonId()<101)group.check(101);
         box.addView(group);
-        box.addView(v.text("仅限架空台架。所选车前进最长 60 秒。地图只作规划，不能导航。失联请立即断电。",14,RED,true));
+        box.addView(v.text("仅限架空台架，最长 60 秒。路线仅供展示，失联立即断电。",16,RED,true));
         CheckBox variable=new CheckBox(host);
         variable.setText("自动变速 · 每 8 秒切换高低档");
         box.addView(variable);
@@ -158,6 +156,7 @@ final class PatrolDrive {
                 if(!host.visible||engaged()||!safety.isChecked()||core==null||!core.ready(id))return;
                 fixed18=id.equals("V07")&&boost.isChecked();
                 vary=variable.isChecked()&&!fixed18;
+                host.linkRoute(id);
                 pending=id;
                 deadline=SystemClock.elapsedRealtime()+900;
                 window.dismiss();

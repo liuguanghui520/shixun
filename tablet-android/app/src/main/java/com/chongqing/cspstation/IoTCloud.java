@@ -100,7 +100,15 @@ final class IoTCloud implements DriveControl.Transport {
         }finally{c.disconnect();}
     }
 
-    private JSONObject exchange(String car,String path,JSONObject body,BooleanSupplier valid) throws Exception {
+    private static final class Reply {
+        final JSONObject data;
+        final long requested, date;
+        Reply(JSONObject data,long requested,long date){
+            this.data=data;this.requested=requested;this.date=date;
+        }
+    }
+
+    private Reply exchange(String car,String path,JSONObject body,BooleanSupplier valid) throws Exception {
         String current=session();
         if(!valid.getAsBoolean())throw new IOException();
         HttpsURLConnection c=open("https://"+HOST+"/v5/iot/"+project+"/devices/"+ids.getString(car)+path,
@@ -108,29 +116,30 @@ final class IoTCloud implements DriveControl.Transport {
         try{
             c.setRequestProperty("X-Auth-Token",current);
             if(!instance.isEmpty())c.setRequestProperty("Instance-Id",instance);
+            long requested=DriveControl.now();
             if(body!=null)post(c,body,valid);
             int code=c.getResponseCode();
             if(code==401){synchronized(this){if(current.equals(token))token=null;}}
             if(code!=200)throw new Failure("IoTDA HTTP "+code);
             JSONObject result=read(c);
             if(body==null&&!ids.getString(car).equals(result.optString("device_id")))throw new Failure("设备不匹配");
-            return result;
+            return new Reply(result,requested,c.getDate());
         }finally{c.disconnect();}
     }
 
     public DriveControl.Sample sample(String car) throws Exception {
-        JSONObject data=exchange(car,"/shadow",null,()->true);
-        return DriveControl.parse(car,data.getJSONArray("shadow"));
+        Reply r=exchange(car,"/shadow",null,()->true);
+        return DriveControl.parse(car,r.data.getJSONArray("shadow"),r.date,r.requested);
     }
 
     public String device(String car) throws Exception {
-        return exchange(car,"",null,()->true).optString("status");
+        return exchange(car,"",null,()->true).data.optString("status");
     }
 
     public boolean send(String car,String cmd,JSONObject args,BooleanSupplier valid) throws Exception {
         String service=car.equals("V02")?"RepairCar":car.equals("V07")?"PatrolVehicle":"SmartCockpit";
         JSONObject reply=exchange(car,"/commands",obj("service_id",service,"command_name",cmd,"paras",args),valid)
-                .getJSONObject("response");
+                .data.getJSONObject("response");
         return reply.getInt("result_code")==0&&"success".equals(reply.getJSONObject("paras").optString("result"));
     }
 }

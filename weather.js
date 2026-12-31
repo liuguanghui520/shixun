@@ -34,9 +34,9 @@ const StationWeather=(()=>{
   function readings(rows,sample){
     return metrics.map(({keys,min,max},i)=>{
       const row=rows.find(r=>r.number&&keys.includes(r.key)&&within(+r.value,min,max));
-      if(row)return {value:row.value,source:row.preview?'网关模拟':row.car+' 上报'};
+      if(row)return {value:row.value,source:row.preview?'网关模拟':row.car+' 上报',at:row.at,car:row.car};
       const value=sample?.values[i];
-      return value==null?{value:'—',source:'暂无数据'}:{value,source:i===2?'气象估算 · DNI':'气象估算',estimated:true};
+      return value==null?{value:'—',source:'暂无数据'}:{value,source:i===2?'气象估算 · DNI':'气象估算',estimated:true,at:sample.at};
     });
   }
 
@@ -79,11 +79,16 @@ const StationWeather=(()=>{
       state.loading=true;
       state.error='';
       try{
-        const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{
-          credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'
-        });
-        if(!response.ok)throw Error();
-        const sample=parse(await response.json(),Date.now());
+        let sample=null;
+        for(const url of ['/api/weather?', 'https://api.open-meteo.com/v1/forecast?']){
+          try{
+            const response=await fetch(url+params,{
+              credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'
+            });
+            if(response.ok)sample=parse(await response.json(),Date.now());
+            if(sample)break;
+          }catch{if(controller.signal.aborted)return}
+        }
         if(request!==controller)return;
         if(!sample){state.error='气象数据过期或无效';return}
         state.sample=sample;

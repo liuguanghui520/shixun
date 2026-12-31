@@ -41,7 +41,7 @@ public final class BoardActivity extends Activity {
         if(result==null){clear("未连接 5233 只读看板");return;}
         if(result.at==0){clear(result.message);return;}
         stamp=result.at;
-        state.setText(result.message+"  ·  "+clock(stamp));state.setTextColor(TEAL);
+        state.setText(result.message+"  ·  "+clock(stamp));state.setTextColor(BLUE);
         StringBuilder text=new StringBuilder();
         for(Map.Entry<String,Integer> e:result.fields.entrySet()){
             if(text.length()>0)text.append('\n');

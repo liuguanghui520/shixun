@@ -15,17 +15,17 @@ public final class MainActivity extends Activity {
     private SharedPreferences prefs;
     private DemoEngine engine;
     PatrolDrive drive;
-    private DashboardMap screen;
+    DashboardMap screen;
     private TextView driveBar;
     JSONObject data;
     boolean remote,online,wide,pending,visible;
     int page;
     private long nextRender;
     private FrameLayout body;
-    private TextView source,title;
+    private MonitorPage devices,environment;
     private final LinearLayout[] tabs=new LinearLayout[4];
-    private final String[] tabNames={"总览","路线","巡检","工单"};
-    private final String[] titles={"光热协同","镜位与路线","固定路线巡检","工单中心"};
+    private final String[] tabNames={"总览","设备","环境","工单"};
+
     private OrdersPage orders;
     private ConsolePages console;
     private Planner planner;
@@ -37,7 +37,7 @@ public final class MainActivity extends Activity {
         super.onCreate(saved);
         v=new Views(this);
         drive=new PatrolDrive(this);
-        wide=getResources().getConfiguration().screenWidthDp>=600 &&
+        wide=getResources().getConfiguration().screenWidthDp>=834 &&
                 getResources().getConfiguration().screenWidthDp>getResources().getConfiguration().screenHeightDp;
         prefs=getSharedPreferences("station.v1",MODE_PRIVATE);
         try {Station.load(this);}catch(Exception ex){
@@ -75,15 +75,13 @@ public final class MainActivity extends Activity {
     }
     JSONObject readDraft(){return read(remote?"pcDraft":"draft");}
     private void shell(){
-        LinearLayout root=v.col();root.setBackgroundColor(BG);
-        LinearLayout top=v.row();v.pad(top,14,4);top.setBackgroundColor(DARK);
+        LinearLayout rail=v.col();rail.setBackgroundColor(WHITE);v.pad(rail,8,12);
+        int width=wide?88:72;
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_station);
-        top.addView(logo,v.lp(34,34));v.gap(top,6);
-        title=v.text("",19,WHITE,true);top.addView(title,v.grow());
-        source=v.text("",12,WHITE,true);source.setGravity(Gravity.CENTER);
-        v.pad(source,11,6);source.setMinHeight(v.d(38));source.setOnClickListener(x->chooseSource());
-        source.setFocusable(true);top.addView(source);
-        root.addView(top,v.lp(M,wide?50:56));
+        logo.setBackground(v.bg(DARK,11));logo.setClipToOutline(true);
+        LinearLayout.LayoutParams brand=v.lp(44,44);brand.gravity=Gravity.CENTER_HORIZONTAL;
+        rail.addView(logo,brand);v.gap(rail,24);
+        LinearLayout root=v.col();root.setBackgroundColor(BG);
         driveBar=v.button("",true,x->{
             if(drive.driving()){
                 drive.stop("平板停车");
@@ -91,24 +89,30 @@ public final class MainActivity extends Activity {
         });
         driveBar.setFilterTouchesWhenObscured(true);
         root.addView(driveBar,v.lp(M,W));driveStatus();
-        LinearLayout holder=wide?v.row():v.col(), nav=wide?v.col():v.row();
-        nav.setBackgroundColor(WHITE);v.pad(nav,5,4);
         body=new FrameLayout(this);
-        int[] icons={R.drawable.ic_overview,R.drawable.ic_plan,R.drawable.ic_patrol,R.drawable.ic_orders};
+        int[] icons={R.drawable.ic_overview,R.drawable.ic_devices,R.drawable.ic_weather,R.drawable.ic_orders};
         for(int i=0;i<tabs.length;i++){
-            LinearLayout t=v.col();t.setGravity(Gravity.CENTER);
-            t.addView(v.icon(icons[i],MUTED,1),v.lp(24,24));
-            TextView label=v.text(tabNames[i],12,MUTED,true);label.setGravity(Gravity.CENTER);
-            t.addView(label,v.lp(M,20));tabs[i]=t;
-            final int n=i;t.setFocusable(true);t.setOnClickListener(x->{
-                if(n==3&&orders!=null){if(page==3)orders.back();else orders=null;}
-                show(n);
-            });
-            nav.addView(t,wide?v.fill():new LinearLayout.LayoutParams(0,M,1f));
+            final int n=i;
+            LinearLayout t=railItem(icons[i],tabNames[i]);
+            t.setOnClickListener(x->{if(n==3&&orders!=null&&page==3)orders.back();show(n);});
+            tabs[i]=t;rail.addView(t,v.lp(M,68));v.gap(rail,8);
         }
-        if(wide){holder.addView(nav,v.lp(70,M));holder.addView(body,new LinearLayout.LayoutParams(0,M,1f));}
-        else {holder.addView(body,v.fill());holder.addView(nav,v.lp(M,62));}
-        root.addView(holder,v.fill());setContentView(root);
+        rail.addView(new Space(this),v.fill());
+        LinearLayout connection=railItem(R.drawable.ic_link,"连接");
+        connection.setOnClickListener(x->chooseSource());rail.addView(connection,v.lp(M,68));
+        LinearLayout frame=v.row();
+        frame.addView(v.scroll(rail),v.lp(width,M));
+        View divider=new View(this);divider.setBackgroundColor(BORDER);
+        frame.addView(divider,new LinearLayout.LayoutParams(1,M));
+        root.addView(body,v.fill());frame.addView(root,new LinearLayout.LayoutParams(0,M,1));
+        setContentView(frame);
+    }
+    private LinearLayout railItem(int icon,String title){
+        LinearLayout t=v.col();t.setGravity(Gravity.CENTER);
+        t.addView(v.icon(icon,MUTED,0),v.lp(24,24));v.gap(t,4);
+        TextView label=v.text(title,14,MUTED,true);
+        label.setGravity(Gravity.CENTER);t.addView(label,v.lp(M,W));v.feedback(t,11);
+        return t;
     }
     void driveStatus(){
         if(driveBar==null)return;
@@ -118,38 +122,44 @@ public final class MainActivity extends Activity {
     }
     void show(int n){
         int old=page;page=n;
-        title.setText(titles[n]);
-        for(int i=0;i<4;i++){
-            int tint=i==page?TEAL:MUTED;
-            tabs[i].setBackground(v.bg(i==page?SOFT:WHITE,11));
+
+        for(int i=0;i<tabs.length;i++){
+            boolean on=i==(page==4?0:page);
+            int tint=on?BLUE:MUTED;
+            tabs[i].setBackground(v.bg(on?SOFT:0,11));
             ((ImageView)tabs[i].getChildAt(0)).setColorFilter(tint);
-            ((TextView)tabs[i].getChildAt(1)).setTextColor(tint);
-            tabs[i].setSelected(i==page);
+            ((TextView)tabs[i].getChildAt(2)).setTextColor(tint);
+            tabs[i].setSelected(on);
         }
-        body.removeAllViews();
-        console=null;
+        if(console==null){
+            console=new ConsolePages(this);
+            if(!focus.isEmpty())console.locate(focus);
+        }
         View content;
         if(n==3){
             if(old!=3)fromOrders=old;
-            if(orders==null)orders=new OrdersPage(this,new OrdersPage.Listener(){
-                @Override public void onLocate(String id){focus=id;show(0);}
-                @Override public void onHumanConfirm(String id){humanConfirm(id);}
-            });
+            if(orders==null)orders=new OrdersPage(this);
             content=orders;
-        }else if(n==1){
+        }else if(n==4){
             if(planner==null)planner=new Planner(this);
             content=planner;
-        }else{
-            console=new ConsolePages(this,n==2);
-            content=console.root;
-            if(!focus.isEmpty()&&n==0)console.locate(focus);
+        }else if(n==1){
+            if(devices==null)devices=new MonitorPage(this,false);
+            content=devices.root;
+        }else if(n==2){
+            if(environment==null)environment=new MonitorPage(this,true);
+            content=environment.root;
+        }else content=console.root;
+        if(content.getParent()!=body){
+            body.removeAllViews();
+            body.addView(content,new FrameLayout.LayoutParams(M,M));
         }
-        body.addView(content,new FrameLayout.LayoutParams(M,M));render();
+        render();
     }
     void locateAt(String id){focus=id;}
+    void locateOrder(String id){show(0);console.locate(id);}
     void vehicle(String car){orders=null;show(3);orders.openVehicle(car);}
-    void order(String id){orders=null;show(3);orders.openOrder(id);}
-    void edit(String id){show(1);planner.select(id,true);}
+    void edit(String id){show(4);planner.select(id,true);}
     boolean enabled(){return !drive.engaged();}
     boolean active(){return drive.engaged();}
     boolean hasOpen(){
@@ -158,39 +168,35 @@ public final class MainActivity extends Activity {
         return false;
     }
     boolean canEdit(){return !active()&&!hasOpen()&&enabled()&&!"roads-v4".equals(data.optString("workflow"));}
-    void refreshMap(){if(visible&&console!=null)console.map.bind(data);}
+    void refreshMap(){if(visible&&page==0&&console!=null)console.map.bind(data);}
     String warning(){return "华为云直连  ·  "+screen.status()+"  ·  "+screen.address();}
     private void render(){
         if(body==null)return;
-        source.setText(drive.source()+"  ⌄");
-        source.setBackground(v.bg(0xff22564e,14));
-        if(console!=null)console.bind();
-        if(page==3&&orders!=null)orders.bind(data);
-        if(page==1&&planner!=null)planner.bind();
+        if(page==0)console.bind();
+        if(page==1)devices.bind();
+        if(page==2)environment.bind();
+        if(page==3&&orders!=null)orders.bind();
+        if(page==4&&planner!=null)planner.bind();
     }
     private final Runnable clockTick=new Runnable(){
         @Override public void run(){
             if(!visible||data==null)return;
             long now=SystemClock.elapsedRealtime();
             drive.refresh();
-            screen.poll();
+            screen.poll();console.tick(now);
             if(now>=nextRender){nextRender=now+700;render();}
             handler.postDelayed(this,110);
         }
     };
-    void act(String verb){
-        if(drive.engaged())drive.stop("平板停车");
-        else drive.choose("V07");
-    }
+    void linkRoute(String car){console.link(car);}
     void saveRoute(JSONArray plan){
         if(!canEdit())return;
         String error=engine.savePlan(plan);
         if(error!=null){toast(error);return;}
         data=engine.snapshot();
         prefs.edit().putString("physicalPlan",obj("plan",plan).toString()).apply();
-        storeDraft(null);planner=null;toast("规划路线已保存");show(2);
+        storeDraft(null);planner=null;toast("规划路线已保存");show(0);
     }
-    void humanConfirm(String orderId){toast("请在工单来源处确认");}
     void selectZone(String zoneId){
         if(active())return;
         try{data.put("selectedZone",zoneId);}catch(JSONException ignored){return;}
@@ -202,21 +208,22 @@ public final class MainActivity extends Activity {
     }
     void chooseSource(){
         if(drive.engaged()){toast("请先停车并等待确认");return;}
-        StringBuilder info=new StringBuilder("平板独立登录华为云 IoTDA。大屏只读取车辆上报。");
+        StringBuilder info=new StringBuilder(drive.source());
         for(String id:DriveControl.IDS)info.append("\n\n").append(name(id)).append("   ").append(drive.label(id));
         info.append("\n\n").append(screen.status()).append("  ").append(screen.address());
-        new AlertDialog.Builder(this).setTitle("实车状态").setMessage(info)
+        new AlertDialog.Builder(this).setTitle("连接状态").setMessage(info)
                 .setNeutralButton("设置大屏地址",(d,w)->editMap()).setPositiveButton("关闭",null).show();
     }
     private void editMap(){
         EditText input=new EditText(this);input.setSingleLine(true);
         input.setText(screen.address());input.setHint("192.168.1.20:5286");
-        new AlertDialog.Builder(this).setTitle("大屏地址 · 只读地图位置").setView(input)
+        new AlertDialog.Builder(this).setTitle("大屏地址").setView(input)
                 .setNegativeButton("取消",null).setPositiveButton("保存",(d,w)->{
                     try{
                         String base=DashboardMap.address(input.getText().toString());
                         prefs.edit().putString("serverBase",base).apply();
-                        screen.close();screen=new DashboardMap(this,base);render();
+                        console.stopPreview();screen.close();screen=new DashboardMap(this,base);
+                        data.remove("dashboardFleet");orders=null;show(page);
                     }catch(IllegalArgumentException e){toast(e.getMessage());}
                 }).show();
     }
@@ -230,6 +237,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed(){
         if(page==3&&orders!=null&&orders.back())return;
+        if(page==0&&console!=null&&console.back())return;
         if(page!=0){show(page==3&&fromOrders!=3?fromOrders:0);return;}
         super.onBackPressed();
     }
@@ -242,6 +250,7 @@ public final class MainActivity extends Activity {
         if(!focus&&drive!=null&&drive.driving())drive.stop("平板失去焦点");
     }
     @Override protected void onPause(){
+        if(console!=null)console.stopPreview();
         if(drive!=null)drive.hide();
         super.onPause();
     }

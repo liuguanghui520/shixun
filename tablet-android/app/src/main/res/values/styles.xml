@@ -1,12 +1,13 @@
 <resources>
   <style name="StationTheme" parent="android:style/Theme.Material.Light.NoActionBar">
     <item name="android:fontFamily">sans</item>
-    <item name="android:colorAccent">#097566</item>
-    <item name="android:windowBackground">#F1F5F3</item>
-    <item name="android:windowLightStatusBar">false</item>
-    <item name="android:statusBarColor">#103E38</item>
+    <item name="android:colorAccent">#0066CC</item>
+    <item name="android:windowBackground">#F5F5F7</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#FFFFFF</item>
     <item name="android:windowLightNavigationBar">true</item>
     <item name="android:navigationBarColor">#FFFFFF</item>
+    <item name="android:windowSoftInputMode">adjustResize</item>
     <item name="android:windowNoTitle">true</item>
   </style>
 </resources>

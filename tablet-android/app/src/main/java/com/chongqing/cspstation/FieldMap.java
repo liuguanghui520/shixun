@@ -22,8 +22,10 @@ import java.util.ArrayList;
 final class FieldMap extends View {
     interface Listener { void onSelect(String mirrorId); }
 
-    private static final int DARK = 0xff103e38, GREEN = 0xff097566, BLUE = 0xff256bb5,
-            ORANGE = 0xffba591b, RED = 0xffd32f2f, SLATE = 0xff526b66, WHITE = 0xffffffff;
+    private static final int DARK=Views.INK, GREEN=Views.WASH, BLUE=Views.BLUE,
+            ORANGE=Views.SERVICE, RED=Views.RED, SLATE=Views.MUTED, WHITE=Views.WHITE;
+    private static final int FIELD=0xffe9edf2, ROAD_EDGE=0xffc7cfd9, MIRROR=0xff8696a8,
+            PANEL=0xff596f88, SEAM=0xffdbe4ef;
     private static final float FIELD_RADIUS = 1020f;
     private static final int[] METERS = {500, 200, 100, 50, 20, 10, 5, 2, 1};
     private final float dp;
@@ -52,6 +54,17 @@ final class FieldMap extends View {
     private int count, lastMeters;
     private String scaleLabel;
     private Listener listener;
+    private Listener pointPicker;
+    private WorkRoute work;
+    private final Path workLine=new Path();
+    void plan(WorkRoute route,Listener picker){
+        pointPicker=picker;
+        if(work!=route){
+            work=route;
+            readPath(workLine,work==null?null:work.path);
+        }
+        invalidate();
+    }
     private boolean notifying;
     private final ScaleGestureDetector pinch;
     private float lastX, lastY;
@@ -113,7 +126,7 @@ final class FieldMap extends View {
         type.setTextAlign(Paint.Align.CENTER);
         type.setTextSize(11 * dp);
         pen.setStrokeJoin(Paint.Join.ROUND);
-        selection.color = DARK;
+        selection.color = BLUE;
         for (int i = 0; i < Station.roads.length(); i++) {
             JSONObject item = Station.roads.optJSONObject(i);
             if (item == null) continue;
@@ -298,6 +311,13 @@ final class FieldMap extends View {
         return dist>0?(float)(at/dist):0;
     }
 
+    private int previewIndex=-1;
+    void previewMirror(String id){
+        previewIndex=Station.parse(id);
+        setContentDescription(id+" 在全站的位置");
+        setClickable(false);
+    }
+
     void focus(String mirrorId) {
         int i = Station.parse(mirrorId);
         if (i < 0) return;
@@ -384,6 +404,23 @@ final class FieldMap extends View {
     @Override protected void onDraw(Canvas c) {
         super.onDraw(c);
         if (scale <= 0) return;
+        if(previewIndex>=0){
+            float radius=Math.min(getWidth(),getHeight())*.46f;
+            c.save();
+            c.translate(getWidth()/2f,getHeight()/2f);
+            float ratio=radius/FIELD_RADIUS;
+            c.scale(ratio,-ratio);
+            scale=ratio;
+            c.drawCircle(0,0,996,fill(FIELD));
+            drawRoads(c,true);drawRoads(c,false);
+            float x=Station.points[previewIndex*2],y=Station.points[previewIndex*2+1];
+            c.drawLine(0,0,x,y,line(BLUE,1.5f*dp/ratio));
+            c.drawCircle(0,0,3*dp/ratio,fill(DARK));
+            c.drawCircle(x,y,9*dp/ratio,fill(WHITE));
+            c.drawCircle(x,y,6*dp/ratio,fill(BLUE));
+            c.restore();
+            return;
+        }
         long now = android.os.SystemClock.uptimeMillis();
         smoothing = false;
         for (Car car : cars) {
@@ -411,15 +448,18 @@ final class FieldMap extends View {
             centerX = cars[tracked].drawX;
             centerY = cars[tracked].drawY;
         }
-        c.drawColor(0xffedf4f1);
+        c.drawColor(Views.PEARL);
         c.save();
         c.translate(screenX(0), screenY(0));
         c.scale(scale, -scale);
-        c.drawCircle(0, 0, 996, fill(0xffdcebe6));
+        c.drawCircle(0, 0, 996, fill(FIELD));
         drawRoads(c, true);
         drawRoads(c, false);
         drawMirrors(c);
-        if (sector) {
+        if (work!=null) {
+            c.drawPath(workLine,line(WHITE,5*dp/scale));
+            c.drawPath(workLine,line(BLUE,2.8f*dp/scale));
+        } else if (sector && pointPicker==null) {
             c.drawPath(patrolLine, line(0x753173b4, Math.min(1.45f*dp/scale, 2.3f)));
             c.drawCircle(0,357.11765f,5*dp/scale,fill(WHITE));
             c.drawCircle(0,357.11765f,3*dp/scale,fill(BLUE));
@@ -431,12 +471,12 @@ final class FieldMap extends View {
         for (int i = 0; i < count; i++) {
             Badge b = stops.get(i);
             project(b);
-            if (sector) continue;
+            if (sector||pointPicker!=null||work!=null) continue;
             if (i == 0) preview.moveTo(b.x, b.y);
             else preview.lineTo(b.x, b.y);
         }
         if (!sector && count > 2) preview.close();
-        line(0xff325f59, 1.5f * dp).setPathEffect(dashed);
+        line(BLUE, 1.5f * dp).setPathEffect(dashed);
         c.drawPath(preview, pen);
         pen.setPathEffect(null);
         c.save();
@@ -451,13 +491,23 @@ final class FieldMap extends View {
         drawTower(c);
         drawScale(c);
         drawBadges(c);
+        if(work!=null){
+            type.setTextAlign(Paint.Align.CENTER);type.setTextSize(13*dp);type.setColor(WHITE);
+            for(int i=0;i<work.pins.size();i++){
+                double[] p=work.pins.get(i);
+                float x=screenX((float)p[0]),y=screenY((float)p[1]);
+                c.drawCircle(x,y,14*dp,fill(WHITE));c.drawCircle(x,y,12*dp,fill(BLUE));
+                c.drawText(Integer.toString(i+1),x,y-(type.ascent()+type.descent())/2,type);
+            }
+            type.setTextSize(11*dp);
+        }
         if (smoothing) postInvalidateOnAnimation();
     }
 
     private void drawRoads(Canvas c, boolean outline) {
         for (Road road : roads) {
             float width = Math.max(road.width, dp / scale);
-            line(outline ? 0xffb6cdc5 : 0xfffafdfc, outline ? width + 1.2f * dp / scale : width);
+            line(outline ? ROAD_EDGE : WHITE, outline ? width + 1.2f * dp / scale : width);
             if (road.radius > 0) c.drawCircle(road.x, road.y, road.radius, pen);
             else c.drawPath(road.path, pen);
         }
@@ -481,14 +531,14 @@ final class FieldMap extends View {
         }
         if (scale < 2 * dp) {
             float diameter = Math.max(1f / scale, Math.min(5.2f, 5 * dp / scale));
-            c.drawPoints(pts, 0, n, line(0xff6d9891, diameter));
+            c.drawPoints(pts, 0, n, line(MIRROR, diameter));
             return;
         }
         float u = Math.min(1.15f, 5 * dp / scale);
         for (int i = 0; i < n; i += 2) {
             float x = pts[i], y = pts[i + 1];
-            c.drawRoundRect(x - 2*u, y - 1.4f*u, x + 2*u, y + 1.4f*u, .55f*u, .55f*u, fill(0xff527f79));
-            c.drawLine(x, y - 1.4f*u, x, y + 1.4f*u, line(0xffd4ebe6, .32f*u));
+            c.drawRoundRect(x - 2*u, y - 1.4f*u, x + 2*u, y + 1.4f*u, .55f*u, .55f*u, fill(PANEL));
+            c.drawLine(x, y - 1.4f*u, x, y + 1.4f*u, line(SEAM, .32f*u));
             c.drawLine(x - 1.8f*u, y, x + 1.8f*u, y, pen);
         }
     }
@@ -566,7 +616,7 @@ final class FieldMap extends View {
                 float x = selection.x, y = selection.y, r = 14 * dp;
                 target.set(x - r, y - r, x + r, y + r);
                 c.drawCircle(x, y, r, line(WHITE, 5 * dp));
-                c.drawCircle(x, y, r, line(GREEN, 2.5f * dp));
+                c.drawCircle(x, y, r, line(BLUE, 2.5f * dp));
                 place(selection, 0, -32);
             }
         }
@@ -580,7 +630,7 @@ final class FieldMap extends View {
                 place(car,i<3?(i-1)*34:0,car.y>getHeight()-45*dp?-28:28);
             }
         }
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; pointPicker==null && work==null && i < count; i++) {
             Badge b = stops.get(i);
             if (!inside(b)) continue;
             c.drawCircle(b.x, b.y, 3.5f * dp, fill(WHITE));
@@ -750,7 +800,7 @@ final class FieldMap extends View {
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if (!isEnabled() || scale <= 0) return false;
+        if (previewIndex>=0 || !isEnabled() || scale <= 0) return false;
         int action = e.getActionMasked();
         float x = e.getX(), y = e.getY();
         pinch.onTouchEvent(e);
@@ -805,7 +855,7 @@ final class FieldMap extends View {
     }
 
     private void pick(float x, float y) {
-        for (Badge b : placed) {
+        if(pointPicker==null)for (Badge b : placed) {
             if (!b.box.contains(x, y)) continue;
             if (b instanceof Car) {
                 for(int i=0;i<cars.length;i++) if (cars[i]==b) {
@@ -834,6 +884,10 @@ final class FieldMap extends View {
             }
         }
         float distance = (float) Math.sqrt(best) * scale / dp;
+        if(pointPicker!=null){
+            if(index>=0&&Math.sqrt(best)<90)pointPicker.onSelect(Station.label(index));
+            return;
+        }
         if (index < 0 || distance > 16) return;
         // 约 10 米一个镜位。先放大密集区，近景两点难以区分时也不猜测镜号。
         if (scale < 2 * dp || Math.sqrt(second) * scale / dp - distance < 5) {

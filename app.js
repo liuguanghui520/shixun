@@ -303,7 +303,7 @@ createApp({
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});
-    const screen=workspace({renderer:stationRenderer(options.get('engine')),live,cars,select,onShadow:live?receive:null,auth:{get:()=>secret,set:value=>{secret=value}}});
+    const screen=workspace({renderer:stationRenderer(options.get('engine')),live,cars,select,poll,onShadow:live?receive:null,auth:{get:()=>secret,set:value=>{secret=value}}});
     poll();
     return {...screen,live,jog,receipt,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
       configured,connectionText,metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,readings,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};

@@ -7,6 +7,8 @@ import sys
 from threading import Thread
 from contextlib import ExitStack
 from urllib.parse import urlsplit
+from http.client import HTTPSConnection
+from urllib.parse import parse_qs, urlencode
 
 import vehicle_feed as vehicles
 
@@ -80,10 +82,39 @@ class Api(LocalOnly, BaseHTTPRequestHandler):
 
 
 class Screen(LocalOnly, Dashboard):
+    def weather(self, query):
+        # Fixed upstream, units and fields. The browser still validates sample time and range.
+        upstream = HTTPSConnection("api.open-meteo.com", timeout=7)
+        try:
+            q = parse_qs(query)
+            lat, lon = float(q["latitude"][0]), float(q["longitude"][0])
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                raise ValueError()
+            params = urlencode(dict(latitude=lat, longitude=lon, timeformat="unixtime",
+                                    current="temperature_2m,relative_humidity_2m,direct_normal_irradiance",
+                                    forecast_days=1))
+            upstream.request("GET", "/v1/forecast?" + params)
+            response = upstream.getresponse()
+            if response.status != 200:
+                return self.send_error(502)
+            data = json.loads(response.read(16384))
+            body = json.dumps({k: data[k] for k in ("current", "current_units")}).encode()
+        except (KeyError, ValueError, OSError, TypeError):
+            return self.send_error(502)
+        finally:
+            upstream.close()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         url = urlsplit(self.path)
+        if url.path == "/api/weather":
+            return self.weather(url.query)
         if getattr(self.server, "cloud_only", False) and url.path in ("/", "/index.html"):
-            from urllib.parse import parse_qs
             if parse_qs(url.query).get("live") != ["1"]:
                 self.send_response(302)
                 self.send_header("Location", "/?live=1")

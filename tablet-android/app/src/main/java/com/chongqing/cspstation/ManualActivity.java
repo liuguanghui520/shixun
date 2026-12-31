@@ -49,7 +49,7 @@ public final class ManualActivity extends Activity {
         boolean idle=stage.equals("idle");
         for(int i=0;i<3;i++){
             boolean chosen=ids[i].equals(car);
-            cars[i].setBackground(v.bg(chosen?TEAL:SOFT,10));cars[i].setTextColor(chosen?WHITE:TEAL);
+            cars[i].setBackground(v.bg(chosen?BLUE:SOFT,10));cars[i].setTextColor(chosen?WHITE:BLUE);
             allow(cars[i],idle&&!issued&&!writing&&!stopping);
         }
         allow(link,!car.isEmpty()&&!writing&&!stopping&&idle&&!issued);

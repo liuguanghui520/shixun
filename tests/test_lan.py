@@ -114,6 +114,34 @@ class LanTest(unittest.TestCase):
             self.assertNotIn("private", str(lan.vehicle_view(feed)))
             self.assertEqual([r["id"] for r in lan.vehicle_view(feed)["rows"]], ["V02", "V10"])
 
+    def test_dashboard_order_revision_and_ownership(self):
+        self.store.positions_only = True
+        read = lambda **q: self.store.read("/station/orders", q)
+        self.store.exchange(self.frame)
+        self.assertFalse(read()["fresh"])
+        revision = "a" * 36
+        item = dict(id=1, device="H25593", status="active", vehicle="V64", priority=4,
+                    type="part", part=2, pin=False, created=100, updated=150, note="private")
+        data = dict(client="screen", revision=revision, mapVersion=st.MAP, orders=[item])
+        self.store.publish_orders(data)
+        self.assertNotIn("note", read()["orders"][0])
+        self.assertNotIn("orders", read(revision=revision))
+        self.assertEqual(self.store.exchange(dict(self.frame, orderRevision=revision))["orderRevision"], revision)
+        for bad in (dict(client="other"), dict(orders=[item, item]),
+                    dict(orders=[dict(item, device="H25594")]), dict(orders=[dict(item, vehicle="V65")])):
+            with self.assertRaises(st.RequestError):
+                self.store.publish_orders(dict(data, **bad))
+        self.assertEqual(read()["orders"][0]["id"], 1)
+        self.store.order_at -= 4000
+        self.assertFalse(read()["fresh"])
+        self.assertTrue(self.store.read("/station/fleet", {})["fresh"])
+        self.store.exchange(dict(self.frame, client="next", visible=True))
+        self.assertFalse(read()["fresh"])
+        self.store.publish_orders(dict(data, client="next", revision="b"*36, orders=[]))
+        self.assertEqual(read()["orders"], [])
+        self.store.updated -= 4
+        self.assertFalse(read()["fresh"])
+
     def test_live_fleet_is_read_only_and_fresh(self):
         self.store.positions_only=True
         self.store.exchange(self.frame)
@@ -135,5 +163,8 @@ class LanTest(unittest.TestCase):
                 self.assertEqual(set(c),{"id","model","x","y","deg"})
             self.assertEqual(request("GET","/station/snapshot")[0],404)
             self.assertEqual(request("POST","/station/fleet")[0],405)
+            self.assertEqual(request("POST","/station/orders")[0],405)
+            self.assertEqual(request("GET","/station/orders")[0],200)
+            self.assertEqual(request("POST","/station/link/orders")[0],404)
             self.store.updated-=4
             self.assertFalse(request("GET","/station/fleet")[1]["fresh"])

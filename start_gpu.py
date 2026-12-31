@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import time
 from urllib.parse import urlsplit
 
 
@@ -14,7 +15,8 @@ ROOT = Path(__file__).resolve().parent
 PLAYER = Path("tuanjie/0a907e23a13d93d4")
 PLAYER_FILES = ("webgpu.loader.js", "webgpu.framework.js", "webgpu.wasm", "webgpu.data")
 GPU_FLAGS = ["--force_high_performance_gpu", "--force-high-performance-gpu",
-             "--use-angle=d3d11", "--enable-gpu"]
+             "--use-angle=d3d11", "--enable-gpu", "--disable-background-timer-throttling",
+             "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"]
 
 
 def gateway_origin(value):
@@ -73,13 +75,14 @@ class Dashboard(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def log_request(self, code="-", size="-"):
-        if getattr(self, "path", None) != "/station/link":
+        if getattr(self, "path", None) not in ("/station/link", "/station/link/orders"):
             super().log_request(code, size)
 
     def do_POST(self):
         # This publication endpoint never runs on the LAN socket.
         station = getattr(self.server, "station", None)
-        if self.path != "/station/link" or station is None:
+        orders = self.path == "/station/link/orders"
+        if (not orders and self.path != "/station/link") or station is None:
             return self.send_error(501)
         host = f"127.0.0.1:{self.server.server_port}"
         if (self.headers.get_all("Host") != [host] or self.headers.get_all("Origin") != ["http://" + host]
@@ -91,9 +94,17 @@ class Dashboard(SimpleHTTPRequestHandler):
         self.connection.settimeout(3)
         try:
             length = int(self.headers["Content-Length"])
-            if not 0 < length <= 65536:
+            if not 0 < length <= (4194304 if orders else 65536):
                 return self.send_error(413)
-            body = encode(station.exchange(json.loads(self.rfile.read(length)))).encode()
+            publish = station.publish_orders if orders else station.exchange
+            data = json.loads(self.rfile.read(length))
+            result = publish(data)
+            # Pace hidden pages on network completion, outside the station lock.
+            # Animation frames stop and JS timers can be throttled to once a minute.
+            if not orders and data.get("visible") is False and data.get("backgroundClock") is True:
+                time.sleep(.25)
+                result["backgroundClock"] = True
+            body = encode(result).encode()
         except RequestError as error:
             return self.send_error(error.status)
         except (ValueError, OverflowError, RecursionError):

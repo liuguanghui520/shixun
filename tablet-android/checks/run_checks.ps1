@@ -48,9 +48,12 @@ $sources = @(
 )
 $targets = @('StationCheck')
 if (-not $Smoke) {
+    $sources += Join-Path $checks 'jvm/android/os/SystemClock.java'
     $sources += Join-Path $src 'DemoEngine.java'
     $targets += 'DemoEngineCheck'
     $targets += 'DriveCheck'
+    $targets += 'OrdersCheck'
+    $sources += Join-Path $src 'DashboardOrders.java'
     if (Test-Path -LiteralPath (Join-Path $checks 'FleetCheck.java')) {
         $targets += 'FleetCheck'
         $sources += Join-Path $src 'BoardData.java'

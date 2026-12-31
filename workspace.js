@@ -1,5 +1,5 @@
 'use strict';
-function workspace({renderer,live,cars,select,auth,onShadow}){
+function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const {ref,computed,reactive,watch}=Vue;
   const D=Dispatch,site=window.CSP_SITE, mirrors=site.mirrors;
 
@@ -29,6 +29,7 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   }
   bindPhysical();
   const runner=Patrol.machine(sim,site,D,persist,Vue.toRaw);
+  const display=live?Tablet.presentation():null,showing=ref(null);
   const focusId=ref(sim.units?.find(c=>c.manual)?.id||'V02');
   const unit=computed(()=>runner.car(focusId.value));
   if(live)watch(()=>unit.value.model,select,{immediate:true});
@@ -65,6 +66,8 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   const current=computed(()=>runner.current(unit.value)),queue=computed(runner.queue);
   const openOrders=computed(()=>sim.orders.filter(o=>['active','pending','help'].includes(o.status)));
   function vehicleStatus(c){
+    if(showing.value?.car===c.id&&!c.manual&&!c.fault)
+      return (showing.value.preview?'路线预演':'台架联动')+' · '+Math.floor(showing.value.progress*100)+'%';
     if(c.manual){
       if(keyboard.value)return '键盘 · '+keyboard.value;
       if(c.fault)return '故障停车';
@@ -323,14 +326,27 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   const visibleIds=computed(()=>new Set(matches.value.map(c=>c.id)));
   function sync(){
     const b=bridge();if(!b)return;
-    const c=unit.value;
-    b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units:Vue.toRaw(sim.units),orders:Vue.toRaw(sim.orders),focusId:focusId.value,
+    const raw=Vue.toRaw(sim.units),units=showing.value?raw.map(car=>display.draw(car)):raw;
+    const c=units.find(car=>car.id===focusId.value);
+    b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units,orders:Vue.toRaw(sim.orders),focusId:focusId.value,
       tracking:!!c?.route.length,motion:motion.value,
       path:c?Vue.toRaw(c.route):[],progress:c?.index,showPath:showPath.value,
       angles:new Map(angleOrders.value.map(a=>[+a.device.slice(1),a.offset*(1-D.progress(sim,a)*(a.fail ? .4 : 1))])),
       markers:markers.value,light:!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
   }
-  Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync));
+  const readMonitor=()=>Tablet.monitor(cars.value,liveRows.value,envReadings.value,
+    weather?.selected?.name||'自定义气象点',canFault.value,inspection.value);
+  function onDisplay(data,changed){
+    const was=showing.value;
+    showing.value=data||null;
+    if(changed&&!runner.car(data.car).manual&&!runner.car(data.car).fault){
+      focusId.value=data.car;
+      showPath.value=true;
+      sync();camera('route');
+      message(data.car+(data.preview?' · 路线预演':' · 台架联动'));
+    }else if(was||data)sync();
+  }
+  Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync,backgroundStep,live?readMonitor:null,display,onDisplay));
   watch([panel,group,fleetQuery,fleetMode],sync);
   watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
@@ -360,27 +376,52 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!resetDialog.value?.open)open('')});
   let last=0,frameId;
   const advancing=computed(()=>!sim.paused&&(!!keyboard.value||!!gateway.motion||sim.working||sim.units.some(c=>c.phase!=='idle')));
-  function frame(now){
-    const dt=Math.min(.25,(now-last)/1000);
+  function advance(now,background){
+    const dt=Math.max(0,Math.min(background?1.2:.25,(now-last)/1000));
     last=now;
-    if(activeFrame.value&&advancing.value){
+    if(activeFrame.value&&advancing.value&&dt>0){
       const before=unit.value.phase;
-      driveKeys?.step();
-      gateway.step(dt);
+      if(!background){
+        driveKeys?.step();
+        gateway.step(dt);
+      }
       for(const [id,m] of cloudMotion){
         const c=runner.car(id);
         if(Date.now()>=m.until)cloudMotion.delete(id);
-        else if(!c.manual&&!document.hidden)runner.follow(c,m.speed,m.turn,dt);
+        else if(!c.manual)runner.follow(c,m.speed,m.turn,Math.min(.25,dt));
       }
-      runner.tick(dt);sync();
+      runner.tick(dt);
+      if(background)return;
+      sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&view.value!=='map'&&view.value!=='arm')camera('follow');
     }
+  }
+  let nextRead=0;
+  function backgroundStep(){
+    if(!document.hidden)return;
+    const now=performance.now();
+    if(live&&now>=nextRead){nextRead=now+500;poll()}
+    advance(now,true);
+  }
+  function frame(now){
+    if(document.hidden)return;
+    advance(now,false);
     if(advancing.value)frameId=requestAnimationFrame(frame);
   }
-  watch(advancing,on=>{
+  function schedule(){
     cancelAnimationFrame(frameId);
-    if(on){last=performance.now();frameId=requestAnimationFrame(frame)}
-    else sync();
+    last=performance.now();
+    if(!document.hidden&&advancing.value)frameId=requestAnimationFrame(frame);
+  }
+  // Both paths share one clock. The timer also covers standalone mode without a LAN listener.
+  setInterval(()=>{if(document.hidden&&performance.now()-last>=450)backgroundStep()},500);
+  document.addEventListener('visibilitychange',()=>{
+    schedule();
+    if(!document.hidden)sync();
+  });
+  watch(advancing,on=>{
+    schedule();
+    if(!on)sync();
   },{immediate:true});
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});

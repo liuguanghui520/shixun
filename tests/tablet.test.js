@@ -55,3 +55,18 @@ test('invalid data, pause and release never replace the fleet',()=>{
   assert.equal(c.phase,'patrol');
   assert.equal(s.units.length,64);
 });
+
+test('tablet receives all dashboard orders but no notes or event text',()=>{
+  const {s}=setup();
+  const snapshot=structuredClone(s), rows=Tablet.orderList(s);
+  assert.ok(rows.length>0);
+  assert.equal(rows.length,s.orders.length);
+  rows.forEach((row,i)=>{
+    const o=s.orders[i];
+    for(const key of ['id','device','type','priority','status','created','pin'])assert.equal(row[key],o[key]);
+    assert.equal(row.updated,o.events.at(-1).at);
+    assert.equal(row.vehicle,o.vehicle||null);
+    assert.ok(!('events' in row || 'note' in row));
+  });
+  assert.deepEqual(s,snapshot);
+});

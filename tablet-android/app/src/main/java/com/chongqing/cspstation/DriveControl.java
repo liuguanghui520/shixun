@@ -16,15 +16,20 @@ final class DriveControl {
         boolean send(String car,String cmd,JSONObject args,BooleanSupplier valid) throws Exception;
     }
     static final class Sample {
-        final long at;
+        final long at,earliest,latest,cloudDate;
         final boolean safe,idle,enabled,armed;
         final int speed;
         final String text;
-        Sample(long at, boolean safe, boolean idle, boolean enabled, boolean armed, int speed, String text){
+        Sample(long at,long date,long requested,boolean safe,boolean idle,boolean enabled,boolean armed,int speed,String text){
+            // HTTP Date has whole-second precision. Charge the full round trip and
+            // rounding uncertainty to the report age, even across tablet clock changes.
+            cloudDate=date;
+            earliest=requested-(date+999-at);
+            latest=now()-Math.max(0,date-at);
             this.at=at;this.safe=safe;this.idle=idle;this.enabled=enabled;this.armed=armed;
             this.speed=speed;this.text=text;
         }
-        boolean fresh(){long age=System.currentTimeMillis()-at;return age>=0&&age<=5000;}
+        boolean fresh(){long age=now()-earliest;return age>=0&&age<=5000;}
     }
     private static boolean match(JSONObject p,Object... pairs){
         for(int i=0;i<pairs.length;i+=2)if(!pairs[i+1].equals(p.opt((String)pairs[i])))return false;
@@ -37,22 +42,25 @@ final class DriveControl {
         }
         throw new JSONException("missing report");
     }
-    private static long stamp(JSONObject r) throws JSONException {
+    private static long stamp(JSONObject r,long date) throws JSONException,IoTCloud.Failure {
         String t=r.getString("event_time");
         if(t.matches("[0-9]{8}T[0-9]{6}Z"))
             t=t.substring(0,4)+"-"+t.substring(4,6)+"-"+t.substring(6,11)+":"+t.substring(11,13)+":"+t.substring(13);
-        return Instant.parse(t).toEpochMilli();
+        long at=Instant.parse(t).toEpochMilli();
+        if(date<=0)throw new IoTCloud.Failure("云端响应缺少时间");
+        if(at<=0||at>date+999)throw new IoTCloud.Failure("上报时间异常，正在重新校时");
+        return at;
     }
-    static Sample parse(String car,JSONArray rows) throws Exception {
+    static Sample parse(String car,JSONArray rows,long date,long requested) throws Exception {
         JSONObject r=report(rows,car.equals("V07")?"PatrolVehicle":car.equals("V02")?"RepairCar":"CleanVehicle");
-        long at=stamp(r);
+        long at=stamp(r,date);
         JSONObject p=r.getJSONObject("properties");
         if(car.equals("V07")){
             int duty=p.getInt("pwmPct");
             boolean ok=duty>=0&&(duty<=14||duty==18)&&match(p,"patrolActive",0,"hatchOpen",0,"alarmOn",0,
                     "seeking",0,"emergency",0,"controlMode","MANUAL","patrolState","IDLE",
                     "pwmPct",duty,"moving",duty==0?0:1);
-            return new Sample(at,ok,match(p,"moving",0,"pwmPct",0),false,false,duty,"PWM "+duty+"%");
+            return new Sample(at,date,requested,ok,match(p,"moving",0,"pwmPct",0),false,false,duty,"PWM "+duty+"%");
         }
         if(car.equals("V02")){
             int duty=p.getInt("leftPwm");
@@ -60,16 +68,16 @@ final class DriveControl {
             boolean ok=duty>=0&&duty<=16&&match(p,"taskId",0,"hasTask",0,"emergency",0,"repairState",0,
                     "canOnline",0,"fanSpeed",0,"coolingMode",0,"canOverflow",0,"leftPwm",duty,"rightPwm",duty,
                     "enabled",en?1:0,"driveEnabled",arm?1:0,"moving",duty==0?0:1);
-            return new Sample(at,ok,match(p,"enabled",0,"driveEnabled",0,"moving",0,"leftPwm",0,"rightPwm",0),
+            return new Sample(at,date,requested,ok,match(p,"enabled",0,"driveEnabled",0,"moving",0,"leftPwm",0,"rightPwm",0),
                     en,arm,duty,"PWM "+duty+"/"+p.getInt("rightPwm")+"%");
         }
         JSONObject cabin=report(rows,"SmartCockpit"), c=cabin.getJSONObject("properties");
-        at=Math.min(at,stamp(cabin));
+        at=Math.min(at,stamp(cabin,date));
         String speed=c.getString("carSpd");
         boolean ok=match(p,"workMode","IDLE","pumpSt","OFF","brushSt","OFF","brushRpm",0,
                 "armState","STOWED","interlockCode",0)&&match(c,"doorSt","OFF")
                 &&speed.matches("0|12|24")&&c.getString("egnSt").matches("OFF|ON");
-        return new Sample(at,ok,speed.equals("0")&&match(c,"egnSt","OFF"),match(c,"egnSt","ON"),
+        return new Sample(at,date,requested,ok,speed.equals("0")&&match(c,"egnSt","OFF"),match(c,"egnSt","ON"),
                 false,Integer.parseInt(speed),"档位换算 "+speed+" km/h");
     }
 
@@ -82,14 +90,14 @@ final class DriveControl {
     private final Map<String,String> faults=new HashMap<>();
     private final List<Future<String>> pending=new ArrayList<>();
     private Future<Long> stopping;
-    private long started,heartbeat,lastIssue,after,retry,runAt,runWall;
+    private long started,heartbeat,lastIssue,after,retry,runAt;
     private int step,target;
     private boolean high,variable,fixed18;
     private volatile boolean monitoring;
     private String car="",reason="",message="";
     private enum Stage {IDLE, ARM, RUN, STOP}
     private Stage stage=Stage.IDLE;
-    private static long now(){return System.nanoTime()/1000000;}
+    static long now(){return android.os.SystemClock.elapsedRealtime();}
 
     DriveControl(Transport transport){this(transport,line->{});}
     DriveControl(Transport transport,java.util.function.Consumer<String> logger){cloud=transport;trace=logger;}
@@ -125,11 +133,11 @@ final class DriveControl {
                     wait=focused?350:s.fresh()?1800:3000;
                 }catch(Exception e){
                     synchronized(this){
-                        record(id+" shadow "+e.getClass().getSimpleName());
                         samples.remove(id);
                         faults.put(id,e instanceof IoTCloud.Failure?e.getMessage():
                                 e instanceof JSONException?"云端属性不全":e instanceof java.net.UnknownHostException?
                                 "无法解析云端地址":"网络异常，重连中");
+                        record(id+" shadow "+e.getClass().getSimpleName()+" "+faults.get(id));
                     }
                     wait=delay;delay=Math.min(15000,delay*2);
                 }
@@ -139,9 +147,11 @@ final class DriveControl {
     }
     synchronized void update(String id,Sample s,String status){
         Sample old=samples.get(id);
-        if(old!=null&&s.at<old.at)return;
-        if(id.equals(car)&&(old==null||s.at!=old.at||s.speed!=old.speed))
-            record(id+" report="+s.at+" output="+s.speed+" safe="+s.safe+" armed="+s.armed);
+        if(old!=null&&old.fresh()&&s.at<old.at)return;
+        if(old==null||(faults.containsKey(id)&&s.fresh())||
+                (id.equals(car)&&(s.at!=old.at||s.speed!=old.speed||s.safe!=old.safe)))
+            record(id+" report="+s.at+" output="+s.speed+" safe="+s.safe+" armed="+s.armed
+                    +" date="+s.cloudDate+" maxAgeMs="+(now()-s.earliest));
         samples.put(id,s);
         if(s.fresh())faults.remove(id);
         else faults.put(id,"OFFLINE".equals(status)?"设备离线":"上报过期");
@@ -153,12 +163,17 @@ final class DriveControl {
         return (s.safe?(s.idle?"可用":"已启用"):"联锁限制")+" · "+s.text;
     }
     synchronized long reported(String id){Sample s=samples.get(id);return s==null?0:s.at;}
+    synchronized boolean fresh(String id){Sample s=samples.get(id);return s!=null&&s.fresh();}
     synchronized boolean ready(String id){
         Sample s=samples.get(id);
         return stage==Stage.IDLE&&s!=null&&s.safe&&s.idle&&s.fresh();
     }
     synchronized String activeCar(){return car;}
     synchronized boolean driving(){return stage==Stage.ARM||stage==Stage.RUN;}
+    synchronized String movingCar(){
+        Sample s=samples.get(car);
+        return stage==Stage.RUN&&s!=null&&s.safe&&s.fresh()&&s.earliest>=runAt&&s.speed>0?car:"";
+    }
     synchronized String status(){return message;}
     synchronized void clear(){if(stage==Stage.IDLE)message="";}
     synchronized void pulse(){if(driving()&&now()-heartbeat<550)heartbeat=now();}
@@ -171,9 +186,17 @@ final class DriveControl {
         message=id+" 正在申请驱动授权";
         return true;
     }
+    private String invalidReason(long t,Sample s){
+        if(t-started>=60000)return "已到 60 秒";
+        if(t-heartbeat>=550)return "前台心跳中断";
+        if(s==null)return faults.getOrDefault(car,"未收到车辆上报");
+        if(!s.fresh())return faults.getOrDefault(car,"上报过期");
+        if(!s.safe)return "车辆联锁状态不符";
+        if(car.equals("V07")&&!fixed18&&s.speed>14)return "PWM 超出当前档位";
+        return null;
+    }
     private synchronized boolean valid(){
-        Sample s=samples.get(car);
-        return driving()&&now()-heartbeat<550&&now()-started<60000&&s!=null&&s.fresh()&&s.safe&&(!car.equals("V07")||fixed18||s.speed<=14);
+        return driving()&&invalidReason(now(),samples.get(car))==null;
     }
     private void issue(String name,JSONObject args){
         String id=car;
@@ -209,7 +232,7 @@ final class DriveControl {
             boolean ok=halt(id);
             for(Future<String> f:late)try{f.get();}catch(Exception ignored){}
             if(!late.isEmpty()||!ok)ok=halt(id);
-            return ok?System.currentTimeMillis():0L;
+            return ok?now():0L;
         });
     }
     synchronized void stop(String why){
@@ -229,16 +252,15 @@ final class DriveControl {
                 if(!stopping.isDone())return;
                 after=stopping.get();stopping=null;retry=t+(after>0?6000:2000);
             }
-            if(after>0&&s!=null&&s.fresh()&&s.at>after&&s.idle){
+            if(after>0&&s!=null&&s.fresh()&&s.earliest>after&&s.idle){
                 message=car+" "+reason+" · 云端已确认停用归零，请核对车轮";
                 record(car+" confirmed zero");
                 car="";stage=Stage.IDLE;
             }else if(t>=retry)shutdown();
             return;
         }
-        if(!valid()){
-            stop(t-started>=60000?"已到 60 秒":t-heartbeat>=550?"前台心跳中断":"上报异常或联锁触发");return;
-        }
+        String problem=invalidReason(t,s);
+        if(problem!=null){stop(problem);return;}
         boolean repair=car.equals("V02"),clean=car.equals("V10");
         for(Iterator<Future<String>> it=pending.iterator();it.hasNext();){
             Future<String> f=it.next();
@@ -246,8 +268,8 @@ final class DriveControl {
             it.remove();
             String error=f.get();
             if(!error.isEmpty()){stop(error);return;}
-            if(stage==Stage.ARM){step++;after=System.currentTimeMillis();}
-            else if(clean)after=System.currentTimeMillis();
+            if(stage==Stage.ARM){step++;after=now();}
+            else if(clean)after=now();
         }
         if(stage==Stage.ARM){
             if(t-started>14000){stop("授权超时");return;}
@@ -260,17 +282,17 @@ final class DriveControl {
                 return;
             }
             if(repair||clean){
-                if(s.at<=after)return;
+                if(s.earliest<=after)return;
                 if(!s.enabled||s.speed!=0||(repair&&s.armed!=(step==2))){stop("授权上报不符");return;}
                 if(repair&&step==1){issue("ArmDrive",obj("taskId",0));return;}
             }
-            stage=Stage.RUN;runAt=t;runWall=System.currentTimeMillis();lastIssue=0;
+            stage=Stage.RUN;runAt=t;lastIssue=0;
         }
         high=variable&&((t-runAt)/8000)%2==1;
         message=car+" 实车巡检 · "+s.text+" · 剩余 "+(60-(t-started)/1000)+" 秒";
         if(clean){
             if(!s.enabled){stop("引擎关闭");return;}
-            if(!pending.isEmpty()||s.at<=after)return;
+            if(!pending.isEmpty()||s.earliest<=after)return;
             if(s.speed!=target){stop("档位反馈不符");return;}
             int goal=high?24:12;
             if(target!=goal&&(target==0||t-lastIssue>=7000)){
@@ -279,7 +301,8 @@ final class DriveControl {
             return;
         }
         if(repair&&(!s.enabled||!s.armed)){stop("车端撤销授权");return;}
-        if(s.at>runWall+1500&&s.speed==0){stop("运动上报归零");return;}
+        // A zero output may require braking. Use the later bound here, unlike positive confirmations.
+        if(s.latest>runAt+1500&&s.speed==0){stop("运动上报归零");return;}
         if(lastIssue!=0&&t-lastIssue>=(repair?500:1000)){stop("续令超时");return;}
         if(pending.size()<2&&(lastIssue==0||t-lastIssue>=(repair?190:380))){
             if(repair){

@@ -25,21 +25,22 @@ final class Planner extends LinearLayout {
         setOrientation(h.wide?HORIZONTAL:VERTICAL);
         FrameLayout mapLayer=new FrameLayout(host);
         map=new FieldMap(host);mapLayer.addView(map,new FrameLayout.LayoutParams(M,M));
-        LinearLayout toolbar=v.row();v.pad(toolbar,10,9);
+        LinearLayout toolbar=v.row();v.pad(toolbar,16,12);
+        toolbar.addView(v.utility("返回总览",x->host.show(0)));v.gap(toolbar,8);
         search=v.button("搜索镜号",false,z->searchDialog());
-        search.setBackground(v.bg(WHITE,12));toolbar.addView(search);
+        search.setBackground(v.bg(WHITE,99));toolbar.addView(search);
         v.gap(toolbar,8);toolbar.addView(v.tool(R.drawable.ic_reset,"全站",z->{selected="";map.resetView();labels();}),v.lp(44,44));
         mapLayer.addView(toolbar,new FrameLayout.LayoutParams(W,W,Gravity.END|Gravity.TOP));
         if(h.wide)addView(mapLayer,new LayoutParams(0,M,1));else addView(mapLayer,new LayoutParams(M,0,.39f));
-        LinearLayout panel=v.col();v.pad(panel,12,h.wide?5:9);
-        if(h.wide)addView(panel,new LayoutParams(0,M,1.12f));else addView(panel,new LayoutParams(M,0,.61f));
-        area=v.button("",false,z->chooseArea());
-        panel.addView(area,v.lp(M,44));v.gap(panel,4);
-        LinearLayout header=v.row();count=v.text("",16,INK,true);
+        LinearLayout panel=v.col();v.pad(panel,h.wide?24:16,20);
+        if(h.wide)addView(panel,new LayoutParams(0,M,.82f));else addView(panel,new LayoutParams(M,0,.61f));
+        area=v.utility("",z->chooseArea());
+        area.setBackground(v.bg(WHITE,8));panel.addView(area,v.lp(M,W));v.gap(panel,12);
+        LinearLayout header=v.row();count=v.text("",22,INK,true);
         header.addView(count,v.grow());add=v.button("添加镜位",false,z->{if(selected.isEmpty())searchDialog();else change(selected);});
         header.addView(add);panel.addView(header);
-        explain=v.text("",12,MUTED,false);v.pad(explain,0,6);panel.addView(explain);
-        steps=new ListView(host);steps.setDivider(null);steps.setDividerHeight(v.d(5));
+        explain=v.text("",14,MUTED,false);v.pad(explain,0,12);panel.addView(explain);
+        steps=new ListView(host);steps.setBackground(v.bg(WHITE,18));steps.setClipToOutline(true);steps.setDivider(new android.graphics.drawable.ColorDrawable(BORDER));steps.setDividerHeight(1);
         steps.setSelector(android.R.color.transparent);steps.setAdapter(adapter);panel.addView(steps,v.fill());
         LinearLayout actions=v.row();discard=v.button("撤销编辑",false,z->{
             host.confirm("放弃当前草稿","将恢复到已保存的路线。","放弃",()->{host.storeDraft(null);reload();bind();});
@@ -49,7 +50,7 @@ final class Planner extends LinearLayout {
             if(draft.isEmpty()){host.toast("至少保留一个巡检点");return;}
             host.saveRoute(array());
         });
-        v.gap(panel,6);actions.addView(discard,v.grow());v.gap(actions,8);actions.addView(save,new LayoutParams(0,W,1.5f));panel.addView(actions);
+        v.gap(panel,16);actions.addView(discard,v.grow());v.gap(actions,8);actions.addView(save,new LayoutParams(0,W,1.5f));panel.addView(actions);
         map.setListener(id->select(id,false));
         loadPlan(host.active()||host.hasOpen());
         if(sector)map.post(()->map.focusSector());
@@ -109,10 +110,8 @@ final class Planner extends LinearLayout {
         area.setText(sector?"北向至东北  ·  S01–S02  /  R02–R03  ⌄":"自选镜位  ·  切换巡检区域  ⌄");
         add.setText(selected.isEmpty()?(sector?"标记镜位":"添加镜位"):(sector||find(selected)>=0?"编辑 ":"添加 ")+selected);
         explain.setText(conflict?"已保存版本变化，请撤销旧草稿后重新编辑":!host.enabled()?host.warning():
-                sector?"第 18–35 排逐排往返，沿 S01 回起点。每圈 6.39 千米。"+(locked?"巡检时路线锁定。":"点镜号设置异常。"):
-                host.active()?"巡检期间路线已锁定。":
-                host.hasOpen()?"原路线有未结工单，请重新启动巡检并等待作业车完工":
-                draft.isEmpty()?"选中地图上的镜位或搜索镜号":"点镜位设置预设，用箭头排序。路线仅供规划。");
+                locked?"路线已锁定":"");
+        explain.setVisibility(explain.length()==0?GONE:VISIBLE);
         explain.setTextColor(conflict?AMBER:MUTED);
         boolean ok=host.canEdit()&&!conflict;
         enable(area,ok);enable(add,ok);enable(save,ok&&!draft.isEmpty());enable(discard,dirty&&!host.pending);
@@ -127,7 +126,7 @@ final class Planner extends LinearLayout {
         boolean ok=host.canEdit()&&!conflict;
         labels();
         if(first||ok!=wasEditable){adapter.notifyDataSetChanged();wasEditable=ok;first=false;}
-        map.bind(dirty?obj("plan",array(),"cars",data.optJSONArray("cars"),"orders",data.optJSONArray("orders"),"status","READY"):data);
+        map.bind(dirty?obj("plan",array(),"cars",data.optJSONArray("cars"),"dashboardFleet",data.optJSONArray("dashboardFleet"),"orders",data.optJSONArray("orders"),"status","READY"):data);
     }
     private void changed(){
         dirty=true;host.storeDraft(array());first=true;bind();
@@ -179,20 +178,24 @@ final class Planner extends LinearLayout {
         @Override public boolean hasStableIds(){return true;}
         public View getView(int index,View recycled,ViewGroup container){
             JSONObject item=draft.get(index);String id=item.optString("mirrorId"),k=item.optString(locked?"current":"preset");
-            LinearLayout row=v.row();v.pad(row,6,5);row.setBackground(v.bg(selected.equals(id)?SOFT:WHITE,12));
-            TextView number=v.text(""+(index+1),13,TEAL,true);number.setGravity(Gravity.CENTER);
-            row.addView(number,v.lp(30,38));
-            TextView label=v.text(id+"   "+(locked?"":"预设 ")+kind(k),14,color(k),true);
+            LinearLayout row=v.row();v.pad(row,12,6);row.setBackgroundColor(selected.equals(id)?SOFT:WHITE);
+            TextView number=v.text(""+(index+1),14,selected.equals(id)?BLUE:MUTED,true);number.setGravity(Gravity.CENTER);
+            row.addView(number,v.lp(44,44));
+            TextView label=v.text(id,17,selected.equals(id)?BLUE:INK,true);
+            v.pad(label,8,0);v.feedback(label,8);
             label.setMinHeight(v.d(44));label.setOnClickListener(z->{select(id,true);change(id);});row.addView(label,v.grow());
+            TextView state=v.text((locked?"":"预设 ")+kind(k),14,color(k),false);
+            state.setMinHeight(v.d(44));state.setOnClickListener(z->label.performClick());
+            row.addView(state);v.gap(row,16);
             boolean editable=host.canEdit()&&!conflict;
             if(sector){
-                row.addView(v.text("第 "+SectorRoute.row(index)+" 排",12,MUTED,false));
+                row.addView(v.text("第 "+SectorRoute.row(index)+" 排",14,MUTED,false));
             }else if(editable){
                 ImageView up=v.tool(R.drawable.ic_up,id+" 上移",z->move(id,-1));
                 ImageView down=v.tool(R.drawable.ic_down,id+" 下移",z->move(id,1));
                 ImageView del=v.tool(R.drawable.ic_remove,id+" 移除",z->remove(id));
                 enable(up,index>0);enable(down,index+1<draft.size());del.setColorFilter(MUTED);
-                row.addView(up,v.lp(42,44));row.addView(down,v.lp(42,44));row.addView(del,v.lp(42,44));
+                row.addView(up,v.lp(44,44));row.addView(down,v.lp(44,44));row.addView(del,v.lp(44,44));
             }
             return row;
         }
