@@ -38,6 +38,95 @@ class FeedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read("V02",shadow("V10",dict(pumpSt="ON")))
 
+    def test_repair_ambient_and_selected_temperature_are_independent(self):
+        props = dict(ambientValid=1, ambientTemp=22.5, ambientHumi=0, tempValid=1,
+                     tempSource=1, deviceTemp=33, fanSpeed=12, remainingTasks=2)
+        fields = self.read("V02", shadow("V02", props))[1]
+        self.assertEqual(fields["环境温度 ℃"], 22.5)
+        self.assertEqual(fields["环境湿度"], 0)
+        self.assertNotIn("设备温度 ℃", fields)
+        self.assertNotIn("风扇输出", fields)
+        props.update(tempSource=0, deviceTemp=22.5)
+        self.assertEqual(self.read("V02", shadow("V02", props))[1]["风扇输出"], 12)
+        props.update(ambientValid=0, tempValid=0, deviceTemp=0, ambientTemp=0)
+        fields = self.read("V02", shadow("V02", props))[1]
+        self.assertFalse({"设备温度 ℃","环境温度 ℃","环境湿度","风扇输出"}.intersection(fields))
+        self.assertEqual(fields["剩余任务"], 2)
+
+    def test_repair_can_and_simulation_do_not_imply_measured_temperature(self):
+        props = dict(canInitialized=1, canOnline=0, canRxCount=0, canTxCount=27,
+                     canTempValid=0, canTemperature=0, simValid=0, simTemp=0, tempSource=1)
+        fields = self.read("V02", shadow("V02", props))[1]
+        self.assertEqual(fields["CAN 在线"], "否")
+        self.assertEqual(fields["CAN 有效接收"], 0)
+        self.assertEqual(fields["CAN 发送计数"], 27)
+        self.assertFalse({"CAN 输入温度 ℃", "模拟输入温度 ℃"}.intersection(fields))
+        props.update(canOnline=1, canRxCount=1, canTempValid=1, canTemperature=-2,
+                     simValid=1, simTemp=34, deviceTemp=34, tempValid=1)
+        fields = self.read("V02", shadow("V02", props))[1]
+        self.assertEqual(fields["CAN 输入温度 ℃"], -2)
+        self.assertEqual(fields["模拟输入温度 ℃"], 34)
+        self.assertNotIn("设备温度 ℃", fields)
+
+    def test_cockpit_has_its_own_expiry_and_cannot_replace_cleaning_data(self):
+        from run import dashboard_state
+        body = shadow("V10", dict(waterLevel=72, cleanliness=95.5, waterConsumed=1.2))
+        cockpit = dict(service_id="SmartCockpit", reported=dict(
+            event_time=datetime.fromtimestamp(NOW/1000-4, timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+            properties=dict(Temp="22.5", Humi="31.0", carSpd="0", Lumi="NaN",
+                            btrNum=101, token=TOKEN, waterLevel=0)))
+        body["shadow"].insert(0, cockpit)
+        feed = v.Feed(Mock(return_value=(200, body)))
+
+        def poll():
+            with patch.object(v.tel, "now_ms", return_value=NOW), patch.object(feed.cancel, "wait", return_value=True):
+                feed.poll("V10", CFG)
+
+        def services(now):
+            cars = dashboard_state(feed.snapshot(now))["cars"]
+            return next(car["services"] for car in cars if car["id"] == "V10")
+
+        poll()
+        main, cabin = services(NOW)
+        self.assertEqual(main["fields"], {"水位 %":72, "洁净度 %":95.5, "今日耗水 L":1.2})
+        self.assertEqual(cabin["id"], "SmartCockpit")
+        self.assertEqual(cabin["at"], NOW-4000)
+        self.assertEqual(cabin["fields"], {"座舱温度 ℃":22.5, "座舱湿度 %":31, "车速 km/h":0})
+        self.assertEqual(services(NOW+2001), [main])
+        for stamp in ("invalid", datetime.fromtimestamp(NOW/1000-5, timezone.utc).strftime("%Y%m%dT%H%M%SZ")):
+            cockpit["reported"]["event_time"] = stamp
+            poll()
+            self.assertEqual(services(NOW), [main])
+
+    def test_motion_fields_reach_read_only_dashboard(self):
+        from run import dashboard_state
+        feed = v.Feed()
+        for car, props in (("V07", dict(moving=1, emergency=0, pwmPct=40)),
+                           ("V02", dict(moving=1, emergency=0, driveEnabled=1, leftPwm=-20, rightPwm=30))):
+            at, fields = self.read(car, shadow(car, props))
+            feed.rows[car] = at, fields, ""
+        data = dashboard_state(feed.snapshot(NOW))
+        self.assertTrue(data["readOnly"])
+        self.assertNotIn("control", data)
+        fields = {c["id"]: c["services"][0]["fields"] for c in data["cars"] if c["services"]}
+        self.assertEqual(fields["V07"], {"运动标志":1, "急停标志":0, "驱动占空比 %":40})
+        self.assertEqual(fields["V02"]["行驶授权状态"], 1)
+        self.assertEqual(fields["V02"]["左轮PWM"], -20)
+
+    def test_follow_speeds_up_only_selected_reader_until_expiry(self):
+        for selected, elapsed, interval in (("V07", 1, 1), ("V02", 1, 3), ("V07", 4, 3)):
+            waits = []
+            def wait(seconds):
+                waits.append(seconds)
+                return feed.fetch.call_count == 2
+            feed = v.Feed(Mock(return_value=(200, shadow("V07", dict(moving=1)))))
+            with patch.object(v.time, "monotonic", return_value=10) as clock, \
+                    patch.object(v.tel, "now_ms", return_value=NOW), patch.object(feed.cancel, "wait", wait):
+                feed.follow(selected)
+                clock.return_value += elapsed
+                feed.poll("V07", CFG)
+            self.assertEqual(sum(waits[:-1]), interval)
+
     def test_patrol_idle_and_expiry(self):
         from run import dashboard_state
         body = shadow("V07", dict(patrolState="IDLE", controlMode="MANUAL", moving=0,

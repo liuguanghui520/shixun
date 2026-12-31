@@ -6,19 +6,19 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css?v=motion1">
+<link rel="stylesheet" href="screen.css?v=telemetry1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
 <script defer src="dispatch.js"></script>
 <script defer src="roads.js"></script>
-<script defer src="fleet.js"></script>
+<script defer src="fleet.js?v=follow1"></script>
 <script defer src="bindings.js"></script>
-<script defer src="gateway.js"></script>
+<script defer src="gateway.js?v=follow1"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js"></script>
-<script defer src="workspace.js?v=motion1"></script>
-<script defer src="app.js?v=motion1"></script>
+<script defer src="workspace.js?v=follow1"></script>
+<script defer src="app.js?v=follow1"></script>
 </head>
 <body>
 <div id="app" v-cloak>
@@ -236,7 +236,7 @@
           <button v-for="c in matches" :key="c.id" @click="pick(c.id)">
             <i :class="groupOf(c)"></i>
             <span><b>{{c.id}} · {{c.name}}</b><small>扇区 {{c.sector+1}}　{{c.target||c.fault||'—'}}</small></span>
-            <span>{{Patrol.status(c)}}<small>{{c.phase==='idle'?duration(c.seconds):Math.floor(c.ratio*100)+'% · '+(c.distance/1000).toFixed(2)+' km'}}</small></span>
+            <span>{{vehicleStatus(c)}}<small>{{c.phase==='idle'?duration(c.seconds):Math.floor(c.ratio*100)+'% · '+(c.distance/1000).toFixed(2)+' km'}}</small></span>
           </button>
           <p v-if="!matches.length">暂无匹配车辆</p>
         </div>
@@ -266,17 +266,21 @@
             <p>扇区 {{unit.sector+1}}<template v-if="unit.model!=='V02'"> · 巡检 {{unit.checks}} 次</template><template v-if="unit.model!=='V07'"> · {{unit.model==='V10'?'清洗':'维修'}} {{unit.jobs}} 单</template><template v-if="unit.model==='V02'">　救援 {{unit.rescues}} 次</template></p>
             <b v-if="panel==='vehicle'" :class="{red:unit.fault,gold:unit.manual}">{{stage}}</b>
           </div>
-          <button v-if="live" class="line telemetry" @click="open('monitor')">
-            <span :class="active.viewStatus">{{active.id}} · {{active.viewStatus==='fresh'&&active.main?.unit?active.main.label+' '+active.main.display+' '+active.main.unit:labels[active.viewStatus]}}</span>
-            <span>上报趋势 <glyph name="chevron"></glyph></span>
+          <button v-if="live" class="telemetry" @click="open('monitor')">
+            <span class="line">
+              <span :class="active.viewStatus">{{unit.manual&&gateway.readOnly&&active.viewStatus==='fresh'?gateway.status:active.id+' · '+labels[active.viewStatus]}}</span>
+              <span class="trend-link">上报趋势 <glyph name="chevron"></glyph></span>
+            </span>
+            <span v-if="readings.length" class="readings">
+              <span v-for="r in readings" :key="r.label"><small>{{r.label}}</small><b>{{r.display}} {{r.unit}}</b></span>
+            </span>
           </button>
           <button v-if="live&&unit.model==='V07'&&mapped.includes(inspection)" @click="pick(inspection)">定位巡检镜位 {{inspection}}</button>
           <button v-if="live&&unit.model==='V02'&&canFault" @click="open('diagnostics')">查看 CAN 故障 · {{canFault.device??canFault.raw??'—'}}</button>
           <transition :css="motion" name="fold" @before-leave="retire">
-          <div class="stack" v-if="unit.manual">
+          <div class="stack" v-if="unit.manual&&(!live||!gateway.readOnly||gateway.last)">
             <strong v-if="!live&&unit.model!==unit.id" class="mapping">{{unit.model}} → {{unit.id}}</strong>
-            <small v-if="!unit.fault&&!gateway.emergency">键盘仿真 · W/S 或 ↑/↓ 前进后退，A/D 或 ←/→ 转向。按住连续操作，松开停止。</small>
-            <p role="status">{{gateway.status}}<br v-if="gateway.last">{{gateway.last}}</p>
+            <p role="status"><template v-if="!live||!gateway.readOnly">{{gateway.status}}<br v-if="gateway.last"></template>{{gateway.last}}</p>
             <form v-if="gateway.locked" class="actions" @submit.prevent="gateway.pair">
               <input type="password" aria-label="网关配对码" v-model="gateway.code" placeholder="网关配对码" maxlength="120">
               <button :disabled="!gateway.code.trim()">连接</button>
@@ -310,10 +314,10 @@
           <div class="line"><h3>{{fleetQuery?'匹配':'车队'}} · {{matches.length}} 辆</h3><button @click="camera('fleet')">查看全队</button></div>
           <div class="roster">
             <button v-for="c in matches" :key="c.id" :class="{on:c===unit}" :aria-pressed="c===unit" @click="pick(c.id)">
-              <b>{{c.id}} · {{c.name}}</b><small :class="{red:c.fault,gold:c.manual}">{{Patrol.status(c)}}</small>
+              <b>{{c.id}} · {{c.name}}</b><small :class="{red:c.fault,gold:c.manual}">{{vehicleStatus(c)}}</small>
             </button>
           </div>
-          <p v-if="!matches.length">没有匹配车辆，试试 V07 或清洗车。</p>
+          <p v-if="!matches.length">暂无匹配车辆</p>
         </template>
       </template>
       <template v-if="local&&panel==='monitor'">
@@ -447,8 +451,7 @@
         <h3>{{live?'华为云控制链路':'车队仿真'}}</h3>
         <a :href="modeUrl" class="primary">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
         <label class="check"><input type="checkbox" v-model="overview">场区概览</label>
-        <label class="check"><input type="checkbox" v-model="motion" aria-describedby="motion-note">切换动效</label>
-        <small id="motion-note">控制面板内容和设备切换的过渡，关闭后仍保留原有视角追踪。</small>
+        <label class="check"><input type="checkbox" v-model="motion">切换动效</label>
         <template v-if="local">
           <label class="check"><input type="checkbox" v-model="legend">展开状态筛选</label>
           <label class="check"><input type="checkbox" v-model="showPath">显示选中车辆路线</label>
@@ -471,7 +474,7 @@
       <div class="glider" aria-hidden="true"></div>
       <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?'跟随 '+unit.id:k==='arm'&&unit.model==='V10'?'清洗臂':label}}</button>
       <button v-if="simulated&&unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
-      <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" :title="pan?'拖动平移，点击切换为旋转':'拖动旋转，点击切换为平移'" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
+      <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
       <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
       <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
       <button title="朝北" aria-label="朝北" @click="bridge()?.north()" class="compass"><glyph name="north" :style="{transform:angle}"></glyph></button>

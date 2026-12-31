@@ -92,10 +92,12 @@ def report(device, service, body):
     raise ValueError("无有效上报")
 
 
-def fields(car, props):
+def fields(service, props):
     out = {}
 
     def number(key, label, low, high, integer=False):
+        if isinstance(props.get(key), bool):
+            return
         try:
             n = float(props.get(key))
         except (ValueError, TypeError, OverflowError):
@@ -103,19 +105,43 @@ def fields(car, props):
         if math.isfinite(n) and low <= n <= high and (not integer or n.is_integer()):
             out[label] = int(n) if n.is_integer() else n
 
-    if car == "V02":
+    if service == "SmartCockpit":
+        number("Temp", "座舱温度 ℃", 0, 100)
+        number("Humi", "座舱湿度 %", 0, 100)
+        number("Lumi", "座舱亮度 nit", 0, 5000)
+        number("btrNum", "电量 %", 0, 100)
+        number("carSpd", "车速 km/h", 0, 300)
+    elif service == "RepairCar":
         for key, label in (("enabled", "车辆已启用"), ("emergency", "急停标志"),
-                           ("moving", "运动标志"), ("hasTask", "任务标志"),
-                           ("canOnline", "CAN 在线"), ("tempValid", "温度有效标志"),
+                           ("moving", "运动标志"), ("driveEnabled", "行驶授权状态"),
+                           ("hasTask", "任务标志"),
+                           ("canInitialized", "CAN 已初始化"), ("canOnline", "CAN 在线"),
+                           ("canTempValid", "CAN温度有效"), ("simValid", "模拟温度有效"),
+                           ("tempValid", "温度有效标志"),
                            ("ambientValid", "环境有效标志")):
             number(key, label, 0, 1, True)
         number("taskId", "工单号", 0, 2**32-1, True)
+        number("remainingTasks", "剩余任务", 0, 65535, True)
+        number("leftPwm", "左轮PWM", -100, 100)
+        number("rightPwm", "右轮PWM", -100, 100)
+        number("canRxCount", "CAN 有效接收", 0, 2**32-1, True)
+        number("canTxCount", "CAN 发送计数", 0, 2**32-1, True)
+        number("canErrorCount", "CAN 错误计数", 0, 2**32-1, True)
+        number("canDroppedCount", "CAN 丢帧计数", 0, 2**32-1, True)
         number("tempSource", "温度来源码", 0, 2, True)
+        if out.get("CAN温度有效") == 1:
+            number("canTemperature", "CAN 输入温度 ℃", -40, 150)
+            number("canTempDeviceId", "CAN温度设备编号", 1, 2**32-1, True)
+        if out.get("模拟温度有效") == 1:
+            number("simTemp", "模拟输入温度 ℃", -40, 150)
+        if out.get("环境有效标志") == 1:
+            number("ambientTemp", "环境温度 ℃", 0, 50)
+            number("ambientHumi", "环境湿度", 0, 100)
         if (out.get("温度来源码") == 0 and out.get("温度有效标志") == 1
                 and out.get("环境有效标志") == 1):
-            number("deviceTemp", "设备温度 ℃", -273.15, 1000)
-            number("fanOutput", "风扇输出", 0, 100)
-    elif car == "V07":
+            number("deviceTemp", "设备温度 ℃", -40, 150)
+            number("fanSpeed" if "fanSpeed" in props else "fanOutput", "风扇输出", 0, 100)
+    elif service == "PatrolVehicle":
         for key, label in (("moving", "运动标志"), ("emergency", "急停标志"),
                            ("patrolActive", "巡检进行中"), ("lampOn", "巡检灯"),
                            ("alarmOn", "告警提示")):
@@ -127,6 +153,7 @@ def fields(car, props):
             ("patrolState", "巡检状态", {"IDLE": "空闲"}),
             ("controlMode", "控制模式", {"MANUAL": "手动", "AUTO": "自动"}),
             ("spot", "巡检镜位", {}),
+            ("lastResult", "最近巡检结果", {"OK": "成功"}),
         ):
             value = props.get(key)
             if isinstance(value, str) and re.fullmatch(r"[\w.:-]{1,64}", value):
@@ -134,7 +161,7 @@ def fields(car, props):
         source = props.get("windSource")
         if source in ("real", "sim"):
             number("windSpeed", "风速 m/s" if source == "real" else "模拟风速 m/s", 0, 150)
-    elif car == "V10":
+    elif service == "CleanVehicle":
         switch = {"ON": "开", "OFF": "关"}
         for key, label, choices in (
             ("pumpSt", "水泵", switch), ("brushSt", "滚刷", switch),
@@ -148,4 +175,8 @@ def fields(car, props):
         number("waterLevel", "水位 %", 0, 100)
         number("waterPressure", "水压 MPa", 0, 1000)
         number("detergentLevel", "清洁剂 %", 0, 100)
+        number("armAngle", "机械臂仰角 °", 0, 90)
+        number("cleanliness", "洁净度 %", 0, 100)
+        number("cleanedMirrors", "今日清洗 面", 0, 99999, True)
+        number("waterConsumed", "今日耗水 L", 0, 99999)
     return out

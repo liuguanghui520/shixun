@@ -359,9 +359,13 @@ dt{max-width:65%}
   .vehicle-wheel button:last-child{--start-scale:calc(1 - var(--turn) * .32)}
 }
 @keyframes wheel-in{from{transform:translateX(calc(var(--turn) * 35cqw)) scale(var(--start-scale))}}
-.vehicle-detail .line>b,.telemetry span:last-child{flex:none}
-.telemetry span:last-child{display:flex;align-items:center;color:var(--blue-ink)}
+.vehicle-detail .line>b,.trend-link{flex:none}
+.telemetry{flex-direction:column;align-items:stretch;padding:8px 12px;text-align:left}
+.trend-link{display:flex;align-items:center;color:var(--blue-ink)}
 .telemetry .glyph{width:15px}
+.readings{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px}
+.readings>span{display:grid;gap:2px}
+.readings b{color:var(--ink);font-size:15px}
 .vehicle-detail .statline{grid-template-columns:1.15fr 1.05fr .85fr;padding-block:6px;border-block:1px solid var(--line)}
 .vehicle-detail small,.roster small,.vehicle-detail .coords{font-size:12px;color:var(--muted)}
 .vehicle-detail .statline strong{font-size:16px;white-space:nowrap}

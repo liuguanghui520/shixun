@@ -310,7 +310,11 @@ const Patrol = (() => {
     }
     function drive(c,forward,turn,dt){
       if(!Number.isFinite(dt)||dt<=0||![-1,0,1].includes(forward)||![-1,0,1].includes(turn))return false;
-      return manualMove(c,forward*8*dt,turn*90*dt);
+      return follow(c,forward*8,turn*90,dt);
+    }
+    function follow(c,speed,turn,dt){
+      if(![speed,turn,dt].every(Number.isFinite)||dt<=0)return false;
+      return manualMove(c,speed*dt,turn*dt);
     }
     function arrive(c,phase){
       Object.assign(c,{phase,ratio:0,elapsed:0,blocked:''});
@@ -416,7 +420,7 @@ const Patrol = (() => {
       }
     }
     boot();
-    return {...book,boot,current,dispatch,car,tick,takeover,breakdown,command,drive,pause,toggle};
+    return {...book,boot,current,dispatch,car,tick,takeover,breakdown,command,drive,follow,pause,toggle};
   }
   return {initial,roster,machine,status,groupOf,gap};
 })();

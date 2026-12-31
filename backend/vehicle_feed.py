@@ -10,12 +10,6 @@ import telemetry as tel
 HOST = "6ca531573a.st1.iotda-app.cn-north-4.myhuaweicloud.com"
 SERVICES = {"V02":"RepairCar", "V10":"CleanVehicle", "V07":"PatrolVehicle"}
 TTL = 6000
-LABELS = {
-    "V02":("车辆已启用","急停标志","运动标志","任务标志","工单号","CAN 在线","设备温度 ℃","风扇输出","温度来源码","温度有效标志","环境有效标志"),
-    "V10":("作业模式","水泵","滚刷","臂态","滚刷 rpm","水位 %","水压 MPa","清洁剂 %"),
-    "V07":("巡检状态","巡检镜位","控制模式","驱动占空比 %","巡检圈次","巡检排号",
-           "运动标志","急停标志","巡检进行中","巡检灯","告警提示","风速 m/s","模拟风速 m/s"),
-}
 FLAGS = {"车辆已启用","急停标志","运动标志","任务标志","CAN 在线"}
 
 
@@ -52,20 +46,23 @@ def project_fields(car, device, payload, now):
     at, props = tel.report(device, SERVICES[car], payload)
     if at <= 0 or at > now + TTL:
         raise ValueError("上报时间异常")
-    source = tel.fields(car, props)
-    fields = {}
-    for k in LABELS[car]:
-        value = source.get(k)
-        if value is None:
-            continue
-        if k in FLAGS:
-            if value not in (0,1):
-                continue
-            value = ("否","是")[int(value)]
-        fields[k] = value
+    fields = tel.fields(SERVICES[car], props)
+    for flag in FLAGS.intersection(fields):
+        fields[flag] = ("否","是")[fields[flag]]
     if not fields:
         raise ValueError("无有效属性")
     return at, fields
+
+
+def cockpit_report(device, payload, now):
+    # Optional service in the same V10 shadow, with its own event time.
+    try:
+        at, props = tel.report(device, "SmartCockpit", payload)
+    except ValueError:
+        return None
+    fields = tel.fields("SmartCockpit", props)
+    if fields and 0 <= now - at <= TTL:
+        return dict(id="SmartCockpit", at=at, stale=False, fields=fields)
 
 
 def invalid_token(code, detail):
@@ -81,14 +78,23 @@ class Feed:
         self.lock = threading.Lock()
         self.cancel = threading.Event()
         self.rows = {}
+        self.cockpit = None
         self.latest = {}
         self.errors = {}
         self.connections = {}
+        self.follow_until = {}
+
+    def follow(self, car):
+        # Multiple dashboard tabs share the same reader, including during takeover.
+        if car in SERVICES:
+            with self.lock:
+                self.follow_until[car] = time.monotonic() + 3
 
     def stop(self):
         with self.lock:
             self.cancel.set()
             self.rows.clear()
+            self.cockpit = None
             self.latest.clear()
             self.errors.clear()
             self.connections.clear()
@@ -114,6 +120,7 @@ class Feed:
         while not stop.is_set():
             delay, at, fields, problem = 3, 0, {}, ""
             detail = None
+            cockpit = None
             try:
                 token = auth.current()
                 if stop.is_set():
@@ -125,7 +132,10 @@ class Feed:
                         return
                     code, body = self.fetch(HOST, project, ids[car], instance, token)
                 if code == 200:
-                    at, fields = project_fields(car, ids[car], body, tel.now_ms())
+                    now = tel.now_ms()
+                    at, fields = project_fields(car, ids[car], body, now)
+                    if car == "V10":
+                        cockpit = cockpit_report(ids[car], body, now)
                 else:
                     detail = body
                     problem = {400:"请求参数错误",401:"令牌失效",403:"云端拒绝访问 (403)",404:"设备或项目未找到",429:"云端限流"}.get(code,"云端读取失败")
@@ -146,6 +156,12 @@ class Feed:
                     fields, problem = {}, "旧上报已丢弃"
                 if at and not problem:
                     self.latest[car] = at
+                if car == "V10":
+                    if cockpit and cockpit["at"] < self.latest.get("SmartCockpit", 0):
+                        cockpit = None
+                    if cockpit and not problem:
+                        self.latest["SmartCockpit"] = cockpit["at"]
+                    self.cockpit = cockpit if not problem else None
                 if detail:
                     self.errors[car] = detail
                 else:
@@ -170,7 +186,14 @@ class Feed:
                         return
                     self.connections[car] = status
                 delay = max(0, delay - (time.monotonic() - start))
-            if stop.wait(delay):
+            if not problem and not expired:
+                for _ in range(delay):
+                    if stop.wait(1):
+                        return
+                    with self.lock:
+                        if time.monotonic() < self.follow_until.get(car, 0):
+                            break
+            elif stop.wait(delay):
                 return
 
     def snapshot(self, now=None):
@@ -183,6 +206,8 @@ class Feed:
                 rows.append(dict(id=car,service=service,at=at,fresh=fresh,
                                  message=issue or ("上报有效" if fresh else "上报过期"),
                                  fields=fields.copy() if fresh else {}))
+                if car == "V10" and fresh and self.cockpit and 0 <= now-self.cockpit["at"] <= TTL:
+                    rows[-1]["cockpit"] = self.cockpit
                 if not issue and not fresh and self.connections.get(car):
                     rows[-1]["deviceStatus"] = self.connections[car]
                 if car in self.errors:

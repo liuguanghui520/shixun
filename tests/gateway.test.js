@@ -52,9 +52,71 @@ test('a fresh PatrolVehicle shadow is visible without motion authorization',()=>
   data.readOnly=true;
   delete data.control;
   data.cars.push({id:'V07',status:'fresh',services:[{id:'PatrolVehicle',at:now,fields:{'运动标志':0,'急停标志':0}}]});
-  assert.deepEqual(motionReader('V07')(data,now),{status:'V07 已上报 · 只读',slow:true});
+  assert.deepEqual(motionReader('V07')(data,now),{status:'V07 已上报 · 只读',slow:true,readOnly:true});
   data.cars[1].services[0].fields['急停标志']=1;
   assert.equal(motionReader('V07')(data,now).emergency,true);
+});
+
+function patrol(pwm=25,at=now){
+  return {source:'cloud',testDevice:false,readOnly:true,now:at,
+    cars:[{id:'V07',status:'fresh',services:[{id:'PatrolVehicle',at,stale:false,
+      fields:{'运动标志':1,'急停标志':0,'驱动占空比 %':pwm,'风速 m/s':9}}]}]};
+}
+
+test('takeover follows an already moving V07 on the first shadow, without replay or expiry extension',()=>{
+  const read=motionReader('V07'),first=patrol();
+  assert.equal(read(first,now).motion.speed,2);
+  first.now+=1000;
+  assert.equal(read(first,first.now).motion.until,now+6000);
+  assert.equal(read(patrol(75,now+1500),now+1500).motion.speed,6);
+  assert.equal(read(patrol(0,now+2000),now+2000).motion,undefined);
+  assert.equal(read(first,now+2001).motion,undefined);
+  assert.equal(read(null,now+2002).motion,undefined);
+  assert.equal(read(patrol(50,now+3000),now+3000).motion.speed,4);
+  assert.equal(motionReader('V07')(first,now+6000).motion,undefined);
+});
+
+test('only valid, moving V07 shadows provide continuous motion',()=>{
+  for(const mutate of [
+    d=>d.testDevice=true,d=>d.source='demo',d=>d.readOnly=false,d=>d.control={vehicle:'V02'},
+    d=>d.cars[0].status='stale',d=>d.cars[0].id='V10',
+    (d,s)=>s.stale=true,(d,s)=>s.at++,(d,s)=>s.id='SmartCockpit',
+    (d,s,f)=>f['运动标志']=0,(d,s,f)=>f['急停标志']=1,
+    (d,s,f)=>delete f['急停标志'],(d,s,f)=>delete f['驱动占空比 %'],
+    (d,s,f)=>f['驱动占空比 %']=101,(d,s,f)=>f['驱动占空比 %']=-1
+  ]){
+    const data=patrol(),svc=data.cars[0].services[0];
+    mutate(data,svc,svc.fields);
+    assert.equal(motionReader('V07')(data,now).motion,undefined,String(mutate));
+  }
+});
+
+test('repair requires drive authorization and uses signed wheel outputs',()=>{
+  const d=report(1),f=d.cars[0].services[0].fields,read=motionReader('V02');
+  d.readOnly=true;
+  delete d.control;
+  f['左轮PWM']=-50;
+  f['右轮PWM']=-50;
+  assert.equal(read(d,now).motion.speed,-4);
+  f['左轮PWM']=50;
+  assert.equal(read(d,now).motion.speed,0);
+  assert.equal(read(d,now).motion.turn,45);
+  f['行驶授权状态']=0;
+  assert.equal(read(d,now).motion,undefined);
+});
+
+test('cleaner follows only its own fresh cockpit speed in km/h',()=>{
+  const d=patrol(),c=d.cars[0],read=motionReader('V10');
+  c.id='V10';
+  c.services=[{id:'CleanVehicle',at:now,fields:{'滚刷 rpm':750}}];
+  assert.equal(read(d,now).motion,undefined);
+  const cabin={id:'SmartCockpit',at:now-4000,fields:{'车速 km/h':18}};
+  c.services.push(cabin);
+  assert.equal(read(d,now).motion.speed,5);
+  assert.equal(read(d,now).motion.until,now+2000);
+  assert.equal(read(d,now+2001).motion,undefined);
+  cabin.stale=true;
+  assert.equal(read(d,now).motion,undefined);
 });
 
 test('each model reads its own cloud reports and ignores control from other models',()=>{

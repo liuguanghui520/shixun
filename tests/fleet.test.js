@@ -74,6 +74,24 @@ test('takeover stops exactly one car, transfers interrupted work, and releases o
   assert.ok(s.units.filter(v=>v.model==='V07').every(v=>v.phase!=='idle'));
 });
 
+test('shadow motion uses elapsed time and obeys takeover, obstacles, pause and release',()=>{
+  const {r,s}=setup(),c=r.car('V07');
+  s.speed=20;
+  c.pose={x:0,y:0,deg:0};
+  assert.equal(r.follow(c,2,0,.1),false);
+  r.takeover(c);
+  for(let i=0;i<10;i++)r.follow(c,2,0,.1);
+  assert.ok(Math.abs(c.distance-2)<1e-6);
+  r.pause();
+  assert.equal(r.follow(c,2,0,.1),false);
+  r.pause();
+  r.car('V01').pose={x:0,y:4.5,deg:0};
+  assert.equal(r.follow(c,2,0,.1),false);
+  assert.equal(c.blocked,'V01');
+  r.takeover(c);
+  assert.equal(r.follow(c,-2,0,.1),false);
+});
+
 test('held steering follows elapsed time at different frame rates and ignores playback speed',()=>{
   for(const fps of [30,60,120]){
     const {r,s}=setup(),c=r.car('V02');

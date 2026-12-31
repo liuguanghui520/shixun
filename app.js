@@ -1,9 +1,9 @@
 'use strict';
 const fleet = { V02: '维修车', V07: '巡检车', V10: '清洗车' };
 const preferred = {
-  V02: ['设备温度 ℃', '环境温度 ℃', '风扇输出', '角度 °', 'CAN 在线', '运动标志'],
-  V07: ['风速 m/s', '镜面温度 ℃', '电量 %', '车速 km/h', '温度 ℃'],
-  V10: ['水位 %', '设备进度 %', '水压 MPa', '清洁剂 %']
+  V02: ['设备温度 ℃', '环境温度 ℃', '环境湿度', '风扇输出', '角度 °', 'CAN 在线', '运动标志'],
+  V07: ['风速 m/s', '镜面温度 ℃', '电量 %', '车速 km/h', '温度 ℃', '驱动占空比 %'],
+  V10: ['座舱温度 ℃', '水位 %', '设备进度 %', '水压 MPa', '清洁剂 %']
 };
 const labels = { fresh: '近期上报', stale: '上报超时', offline: '设备离线', waiting: '等待中', error: '连接异常', unconfigured: '未绑定' };
 const parts = stamp => new Date(stamp + 28800000).toISOString();
@@ -21,6 +21,8 @@ function boardTemperature(f) {
 }
 function unavailable(key,f) {
   if (key==='模拟温度') return '未实测';
+  if (key==='模拟输入温度 ℃' && f['模拟温度有效']!==1) return '无有效输入';
+  if (key==='CAN 输入温度 ℃' && f['CAN温度有效']!==1) return '无有效输入';
   if (['设备温度 ℃','风扇输出','冷却状态'].includes(key) && boardTemperature(f)) return '未实测';
   if (['环境温度 ℃','环境湿度','湿度 %'].includes(key) && f['环境有效标志']!==1) return '未实测';
   if (key==='CAN温度') return f['CAN温度有效']===1?'外部输入':'未实测';
@@ -30,7 +32,7 @@ function unavailable(key,f) {
   return '';
 }
 const fields = car => car.services.flatMap(s => Object.entries(s.fields).map(([key,raw]) => {
-  const [label,unit=''] = key.split(/ (?=(?:m\/s|km\/h|℃|°|%|‰|lx|W\/m²|MPa|rpm)$)/);
+  const [label,unit=''] = key.split(/ (?=(?:m\/s|km\/h|℃|°|%|‰|lx|W\/m²|MPa|rpm|nit|面|L)$)/);
   const repair=car.id==='V02' && s.id==='RepairCar' && !car.preview;
   const demoFlag=car.preview && {'设备温度 ℃':'温度有效标志','环境温度 ℃':'环境有效标志','环境湿度':'环境有效标志','CAN温度':'CAN温度有效','模拟温度':'模拟温度有效'}[key];
   const hidden=s.stale || (car.viewStatus || car.status)!=='fresh' ? '—'
@@ -39,10 +41,34 @@ const fields = car => car.services.flatMap(s => Object.entries(s.fields).map(([k
   const status=repair && ['温度来源码','温度有效标志','模拟温度有效','环境有效标志','CAN温度有效'].includes(key);
   let display=hidden || (value==='' || value==null?'—':value);
   if (!hidden && status && key==='温度来源码') display=({0:'实板',1:'模拟',2:'外部 CAN'})[value] || '未知';
-  if (!hidden && status && key==='温度有效标志' && boardTemperature(s.fields)) display='未实测';
-  return {key, label, unit:hidden?'':unit || (['风扇输出','环境湿度'].includes(key)?'%':''), token:keyOf(car.id,s.id,key), service:s.id, at:s.at,
+  if (!hidden && status && key!=='温度来源码') display=({0:'无效',1:'有效'})[value] || '未知';
+  return {key, label, unit:hidden?'':unit || (['风扇输出','环境湿度','左轮PWM','右轮PWM'].includes(key)?'%':''), token:keyOf(car.id,s.id,key), service:s.id, at:s.at,
     display, value, stale:s.stale, number:!status && numericValue(value)};
 }));
+function vehicleReadings(id,rows,following=false) {
+  const get = key => rows.find(r=>r.key===key && r.value!=null && r.value!=='');
+  const flag = (key,label,off,on) => {
+    const row=get(key);
+    if(row && [0,1].includes(+row.value)) return {label,display:+row.value?on:off};
+  };
+  let items;
+  if(id==='V02') {
+    const rx=get('CAN 有效接收')?.value;
+    const inactive=get('CAN 已初始化')?.value===0?'未初始化':rx===0?'未收帧':rx>0?'已超时':'未确认';
+    const source=get('温度来源码');
+    const input=source?.value===2?get('CAN 输入温度 ℃'):source?.value===1?get('模拟输入温度 ℃'):null;
+    items=[get('设备温度 ℃') || input || get('环境温度 ℃') || {label:'设备温度',display:'未实测'},
+      flag('CAN 在线','CAN 接收',inactive,'在线'),get('环境湿度') || get('风扇输出'),
+      source && {label:'温度来源',display:source.display},get('剩余任务'),flag('车辆已启用','车辆状态','未启用','已启用')];
+  } else if(id==='V07') {
+    items=following?[flag('运动标志','运动状态','静止','行驶中'),get('驱动占空比 %'),get('控制模式')]:
+      [get('巡检状态'),get('风速 m/s') || get('控制模式'),flag('巡检灯','巡检灯','关','开'),
+      get('驱动占空比 %'),get('巡检圈次')];
+  } else {
+    items=[get('座舱温度 ℃'),get('座舱湿度 %'),get('水位 %'),get('清洁剂 %'),get('水压 MPa')];
+  }
+  return items.filter(Boolean).slice(0,3);
+}
 function prepareCars(data,preview){
   return data.cars.filter(c=>c&&Object.hasOwn(fleet,c.id)).map(c=>{
     const services=(Array.isArray(c.services)?c.services:[]).filter(s=>s&&Number.isFinite(s.at)&&s.at>0&&s.at<=data.now&&s.fields)
@@ -187,11 +213,12 @@ createApp({
     const cars=computed(()=>Object.entries(fleet).map(([id,name])=>{
       const obj=state.value.find(c=>c.id===id) || {services:[],status:'waiting'};
       const services=obj.services.map(s=>({...s, stale:s.stale||tick.value<s.at||tick.value-s.at>6000}));
+      const hasCleaning=id==='V10' && services.some(s=>s.id==='CleanVehicle');
       const out={...obj,id,name,services};
       let status=obj.status;
       if (error.value) status='error';
       else if (status==='fresh' && !services.length) status='waiting';
-      else if (status==='fresh' && services.some(s=>s.stale)) status='stale';
+      else if (status==='fresh' && services.some(s=>s.stale && !(hasCleaning && s.id==='SmartCockpit'))) status='stale';
       const connection=source.value==='cloud' && !obj.preview && obj.deviceStatus;
       if(status==='stale' && connection==='OFFLINE') status='offline';
       out.viewStatus=status;
@@ -219,6 +246,8 @@ createApp({
     });
     const active=computed(()=>cars.value.find(c=>c.id===chosen.value)||cars.value.find(c=>c.viewStatus==='fresh')||cars.value[0]);
     const entries=computed(()=>fields(active.value));
+    const readings=computed(()=>active.value.viewStatus==='fresh'?vehicleReadings(active.value.id,entries.value,
+      screen.gateway?.sharing&&screen.unit.value?.manual):[]);
     const numeric=computed(()=>entries.value.filter(r=>r.number).map(r=>({...r,duplicate:entries.value.filter(e=>e.key===r.key).length>1})));
     const metric=computed(()=>numeric.value.find(r=>r.token===choice.value)||numeric.value.find(r=>r.token===active.value.main?.token)||numeric.value[0]);
     const chart=computed(()=>graph(history.value.get(metric.value?.token)||[],tick.value));
@@ -260,7 +289,8 @@ createApp({
       ready.value=true;paired.value=!!secret;error.value='';needCode.value=false;
     }
     async function poll(){
-      if(!live) return;
+      // During read-only takeover the faster gateway poll updates both views.
+      if(!live||screen.gateway?.sharing) return;
       if(busy.value || needCode.value && !secret) return;
       busy.value=true;
       const request=epoch;
@@ -268,16 +298,16 @@ createApp({
       const timeout=setTimeout(()=>abort.abort(),4300);
       try{
         const response=await fetch('/api/state',{headers:secret?{Authorization:'Bearer '+secret}:{},signal:abort.signal,cache:'no-store',redirect:'error',credentials:'omit'});
-        if(request!==epoch)return;
+        if(request!==epoch||screen.gateway?.sharing)return;
         if([401,403].includes(response.status)) {
           error.value=secret?'配对码无效，请重试。':'';
           secret='';paired.value=false;clear();needCode.value=true;return;
         }
         if(!response.ok)throw Error();
         const body=await response.json();
-        if(request===epoch) receive(body);
+        if(request===epoch&&!screen.gateway?.sharing) receive(body);
       }catch(e){
-        if(request===epoch){resetJog();error.value='网关连接异常';state.value=[];history.value.clear()}
+        if(request===epoch&&!screen.gateway?.sharing){resetJog();error.value='网关连接异常';state.value=[];history.value.clear()}
       }finally{clearTimeout(timeout);busy.value=false}
     }
     function pair(){secret=code.value.trim();code.value='';poll()}
@@ -291,9 +321,9 @@ createApp({
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});
-    const screen=workspace({scene,live,engine,cars,select,active,auth:{get:()=>secret,set:value=>{secret=value}}});
+    const screen=workspace({scene,live,engine,cars,select,active,onShadow:live?receive:null,auth:{get:()=>secret,set:value=>{secret=value}}});
     poll();
     return {...screen,live,sceneUrl,scene,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
-      configured,connectionText,metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
+      configured,connectionText,metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,readings,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
   }
 }).component('glyph',{props:['name'],template:'<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true" v-html="paths[name]"></svg>',setup:()=>({paths:icons})}).mount('#app');

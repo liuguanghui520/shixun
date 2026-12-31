@@ -274,7 +274,7 @@ function find(){
 function suggest(){
  matches.hidden=!query.value.trim()
  const results=find()
- matches.innerHTML=results.length?items(results):'<p>找不到该对象。请用 H00000 至 H25593、设施名或车辆编号搜索。旧版编号尚未映射。</p>'
+ matches.innerHTML=results.length?items(results):'<p>暂无匹配对象</p>'
 }
 query.oninput=query.onfocus=suggest
 $('search').onsubmit=e=>{e.preventDefault();const result=find()[0];if(result)locateDevice(result.id);else suggest()}
@@ -357,7 +357,6 @@ function paint(){
  drawPins();readout()
  $('north').style.transform='rotate('+angle+'rad)'
  window.CSPBusiness?.paint(layers,(o,z=4.5)=>mode==='space'?space.project(o.x,o.y,z):project(o.x,o.y),width,height,chosen)
- $('hint').textContent=mode==='plan'?'拖动平移　滚轮缩放　双击聚焦':'左键旋转　右键平移　滚轮缩放　双击聚焦'
  $('state').textContent=failed?'二维模式':'25,594 个镜位'
  for(const btn of $('quick').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.view===zone)
 }

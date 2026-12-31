@@ -1,5 +1,5 @@
 'use strict';
-function workspace({scene,live,engine,cars,select,active,auth}){
+function workspace({scene,live,engine,cars,select,active,auth,onShadow}){
   const {ref,computed,reactive,watch}=Vue;
   const D=Dispatch,site=window.CSP_SITE, mirrors=site.mirrors;
 
@@ -41,7 +41,7 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   }
   const manual=computed(()=>simulated?sim.units?.find(c=>c.manual):null);
   const keyboard=ref('');
-  const gateway=simulated?bindGateway(manual,runner,auth,keyboard):null;
+  const gateway=simulated?bindGateway(manual,runner,auth,keyboard,onShadow):null;
   const driver=computed(()=>unit.value?.manual&&!unit.value.fault&&!sim.paused&&!gateway.emergency?unit.value:null);
   let driveKeys;
   if(simulated)watch([scene,driver],([frame,c],_,cleanup)=>{
@@ -51,7 +51,16 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   });
   const current=computed(()=>simulated?runner.current(unit.value):null),queue=computed(runner.queue);
   const openOrders=computed(()=>sim.orders.filter(o=>['active','pending','help'].includes(o.status)));
-  const stage=computed(()=>sim.paused?'已暂停':keyboard.value?'键盘 · '+keyboard.value:unit.value?Patrol.status(unit.value):'');
+  function vehicleStatus(c){
+    if(c.manual){
+      if(keyboard.value)return '键盘 · '+keyboard.value;
+      if(c.fault)return '故障停车';
+      if(gateway.emergency)return '急停';
+      if(gateway.motion)return gateway.blocked?'接管 · 受阻':'接管 · 云端同步';
+    }
+    return Patrol.status(c);
+  }
+  const stage=computed(()=>sim.paused?'已暂停':unit.value?vehicleStatus(unit.value):'');
   const fleetQuery=ref(''),group=ref('');
   const fleetMode=computed(()=>panel.value==='fleet');
   const groups={patrol:'巡检',work:'作业',idle:'值守',yield:'避让',fault:'待援',manual:'接管'};
@@ -335,13 +344,14 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!resetDialog.value?.open)open('')});
   let last=0,frameId;
-  const advancing=computed(()=>simulated&&!sim.paused&&(!!keyboard.value||sim.working||sim.units.some(c=>c.phase!=='idle')));
+  const advancing=computed(()=>simulated&&!sim.paused&&(!!keyboard.value||!!gateway.motion||sim.working||sim.units.some(c=>c.phase!=='idle')));
   function frame(now){
     const dt=Math.min(.25,(now-last)/1000);
     last=now;
     if(gpu.value!==null&&advancing.value){
       const before=unit.value.phase;
       driveKeys?.step();
+      gateway.step(dt);
       runner.tick(dt);sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&view.value!=='map'&&view.value!=='arm')camera('follow');
     }
@@ -354,6 +364,6 @@ function workspace({scene,live,engine,cars,select,active,auth}){
   },{immediate:true});
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);url.searchParams.delete('engine');if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
-  return {motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,
+  return {motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,simulated,engine,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,vehicle,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

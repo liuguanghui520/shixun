@@ -32,6 +32,8 @@ def dashboard_state(snapshot):
             fields[flag] = int(fields[flag] == "是")
         services = [dict(id=row["service"], at=row["at"], stale=not row["fresh"],
                          fields=fields)] if row["at"] else []
+        if "cockpit" in row:
+            services.append(row["cockpit"])
         cars.append(dict(id=row["id"], status=status, message=message, services=services))
         if "deviceStatus" in row:
             cars[-1]["deviceStatus"] = row["deviceStatus"]
@@ -76,7 +78,10 @@ class Api(LocalOnly, BaseHTTPRequestHandler):
 
 
 class Screen(LocalOnly, Dashboard):
-    pass
+    def do_GET(self):
+        if urlsplit(self.path).path == "/api/state":
+            self.server.feed.follow(self.headers.get("X-Follow-Model"))
+        super().do_GET()
 
 
 def main():
@@ -89,6 +94,7 @@ def main():
     with ThreadingHTTPServer(("127.0.0.1", args.api_port), Api) as api, \
             ThreadingHTTPServer(("127.0.0.1", args.port), Screen) as screen:
         api.feed = feed
+        screen.feed = feed
         screen.gateway = gateway_origin(f"http://127.0.0.1:{api.server_port}")
         Thread(target=api.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{screen.server_port}/?live=1"
