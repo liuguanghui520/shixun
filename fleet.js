@@ -81,7 +81,7 @@ const Patrol = (() => {
     });
     rings.aisles=rows[0].slice(1).map(([p])=>Math.hypot(p.x,p.y)+4.85);
     const car=id=>s.units[Number(id.slice(1))-1];
-    const free=c=>!c.manual&&!c.fault&&!c.active&&!c.rescue;
+    const free=c=>!c.telemetry&&!c.external&&!c.manual&&!c.fault&&!c.active&&!c.rescue;
     const current=c=>c.active==null?undefined:s.orders[c.active-1];
     const book=D.orderBook(s,()=>null,changed,dispatch);
     const {add,log,queue}=book;
@@ -119,7 +119,7 @@ const Patrol = (() => {
     function assign(target,model,task,rescue=false){
       let best;
       for(const c of raw(s.units)){
-        if(c.model!==model||!free(c)&&!(rescue&&c.phase==='travel'))continue;
+        if(c.external||c.model!==model||!free(c)&&!(rescue&&c.phase==='travel'))continue;
         const length=D.plan(c.pose,target,site.mirrors,rings,true);
         // Interrupt en-route jobs only if the rescue saves at least ten seconds.
         const cost=length+(c.active?130:0);
@@ -190,7 +190,7 @@ const Patrol = (() => {
       reset(c);
     }
     function breakdown(c){
-      if(c.manual||c.fault||c.rescue)return;
+      if(c.telemetry||c.external||c.manual||c.fault||c.rescue)return;
       if(c.model==='V02'&&!s.units.some(v=>v!==c&&v.model==='V02'&&!v.fault&&!v.manual))return;
       release(c);
       c.failedAt=s.time;c.reviewAt=s.time+12;c.wait=null;
@@ -200,14 +200,34 @@ const Patrol = (() => {
     function resume(c){
       c.manual=false;
       log(c.id+' 交回自动调度');
-      if(!s.working&&!c.fault)start(c,'back','',plan(c,c.home));
+      if(!c.telemetry&&!s.working&&!c.fault)start(c,'back','',plan(c,c.home));
     }
     function freeOccupiedJobs(){
       for(const c of s.units){
-        if(c.phase==='travel'&&occupied(c,c.route.at(-1)))release(c);
+        if(!c.external&&c.phase==='travel'&&occupied(c,c.route.at(-1)))release(c);
       }
     }
+    // Tablet ownership is transient. No change to the 64 IDs or the local order book.
+    function external(c,sample){
+      if(!sample){
+        if(c.external){
+          delete c.external;
+          reset(c);
+          if(!s.working)start(c,'back','',plan(c,c.home));
+          dispatch();
+        }
+        return;
+      }
+      if(c.manual||c.fault||c.rescue||s.paused)return;
+      if(!c.external){
+        release(c);
+        c.external=true;
+        dispatch();
+      }
+      Object.assign(c,sample);
+    }
     function takeover(c){
+      delete c.external;
       const previous=s.units.find(v=>v.manual);
       if(previous)resume(previous);
       if(previous!==c){
@@ -288,7 +308,7 @@ const Patrol = (() => {
       Object.assign(a,b);
     }
     function manualMove(c,d,degrees){
-      if(!c?.manual||c.fault||s.paused)return false;
+      if(!(c?.manual||c?.telemetry)||c.fault||s.paused)return false;
       // Use the midpoint heading when driving through a turn.
       const a=(c.pose.deg+degrees/2)*rad;
       c.pose.deg+=degrees;
@@ -398,14 +418,14 @@ const Patrol = (() => {
           s.time+=step;
           if(s.time>=s.nextFailure){
             if(!s.units.some(c=>c.fault)){
-              const pool=s.units.filter(c=>!c.manual&&!c.rescue&&!c.active);
+              const pool=s.units.filter(c=>!c.telemetry&&!c.external&&!c.manual&&!c.rescue&&!c.active);
               if(pool.length)breakdown(pool[s.failures++%pool.length]);
             }
             s.nextFailure+=105;
           }
         }
         for(const c of s.units){
-          if(c.manual)continue;
+          if(c.telemetry||c.manual||c.external)continue;
           if(c.fault){
             if(s.working&&!c.servicing&&s.time>=c.reviewAt){
               c.reviewAt=s.time+12;
@@ -419,8 +439,9 @@ const Patrol = (() => {
         }
       }
     }
+    for(const c of s.units)if(c.external)external(c);
     boot();
-    return {...book,boot,current,dispatch,car,tick,takeover,breakdown,command,drive,follow,pause,toggle};
+    return {...book,external,boot,current,dispatch,car,tick,takeover,breakdown,command,drive,follow,pause,toggle};
   }
   return {initial,roster,machine,status,groupOf,gap};
 })();

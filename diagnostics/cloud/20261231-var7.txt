@@ -1,0 +1,37 @@
+2026-12-31T16:08:18.767 checking 07 status
+2026-12-31T16:08:18.785 screen ('fresh', '上报有效', 1798704495000, 0, 0, 'READY', 0)
+2026-12-31T16:08:18.979 screen ('fresh', '上报有效', 1798704498000, 0, 0, 'READY', 0)
+2026-12-31T16:08:19.317 idle 1798704498000 READY
+2026-12-31T16:08:20.198 screen ('fresh', '上报有效', 1798704499000, 0, 0, 'READY', 0)
+2026-12-31T16:08:21.410 idle 1798704501000 READY
+2026-12-31T16:08:21.418 screen ('fresh', '上报有效', 1798704501000, 0, 0, 'READY', 0)
+2026-12-31T16:08:21.981 MoveCtrl STOP 200 562 ms 0 success None False
+2026-12-31T16:08:22.815 screen ('fresh', '上报有效', 1798704502000, 0, 0, '成功', 0)
+2026-12-31T16:08:23.929 idle 1798704503000 OK
+2026-12-31T16:08:23.984 screen ('fresh', '上报有效', 1798704503000, 0, 0, '成功', 0)
+2026-12-31T16:08:24.343 EngineCtrl ON 200 407 ms 0 success None False
+2026-12-31T16:08:24.794 MoveCtrl 10 200 453 ms 0 success None False
+2026-12-31T16:08:25.235 MoveCtrl 10 200 422 ms 0 success None False
+2026-12-31T16:08:25.400 screen ('fresh', '上报有效', 1798704505000, 1, 10, '成功', 0)
+2026-12-31T16:08:25.619 MoveCtrl 10 200 344 ms 0 success None False
+2026-12-31T16:08:26.127 MoveCtrl 10 200 375 ms 0 success None False
+2026-12-31T16:08:26.589 screen ('fresh', '上报有效', 1798704506000, 1, 10, '成功', 0)
+2026-12-31T16:08:26.710 MoveCtrl 10 200 500 ms 0 success None False
+2026-12-31T16:08:27.049 MoveCtrl 10 200 328 ms 0 success None False
+2026-12-31T16:08:27.552 MoveCtrl 10 200 375 ms 0 success None False
+2026-12-31T16:08:27.818 screen ('fresh', '上报有效', 1798704507000, 1, 10, '成功', 0)
+2026-12-31T16:08:28.128 MoveCtrl 10 200 485 ms 0 success None False
+2026-12-31T16:08:28.492 MoveCtrl 10 200 375 ms 0 success None False
+2026-12-31T16:08:29.243 screen ('fresh', '上报有效', 1798704508000, 1, 10, '成功', 0)
+2026-12-31T16:08:30.467 screen ('fresh', '上报有效', 1798704509000, 1, 10, '成功', 0)
+2026-12-31T16:08:30.787 MoveCtrl TimeoutError 2219
+2026-12-31T16:08:30.787 duration 6.452999999979511
+2026-12-31T16:08:30.787 MoveCtrl CannotSendRequest 0
+2026-12-31T16:08:31.366 MoveCtrl STOP 200 578 ms 0 success None False
+2026-12-31T16:08:31.900 screen ('fresh', '上报有效', 1798704511000, 0, 0, '成功', 0)
+2026-12-31T16:08:31.949 EngineCtrl OFF 200 578 ms 0 success None False
+2026-12-31T16:08:33.128 screen ('fresh', '上报有效', 1798704512000, 0, 0, '成功', 0)
+2026-12-31T16:08:34.346 screen ('fresh', '上报有效', 1798704513000, 0, 0, '成功', 0)
+2026-12-31T16:08:35.768 screen ('fresh', '上报有效', 1798704515000, 0, 0, '成功', 0)
+2026-12-31T16:08:36.220 shadow 16:08:35 0 0 成功 age 1220
+2026-12-31T16:08:36.220 saw_drive_on_screen True stopped_cloud True stopped_screen True

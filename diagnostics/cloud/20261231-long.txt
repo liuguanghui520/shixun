@@ -1,0 +1,40 @@
+2026-12-31T16:00:52.652 screen ('fresh', 1798704050000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:00:53.110 verified shadow 16:00:52 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:00:53.239 screen ('fresh', 1798704052000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:00:53.617 QueryStatus None 200 500 ms 0 success None False
+2026-12-31T16:00:53.964 verified shadow 16:00:53 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:00:54.312 EnableCar None 200 343 ms 0 success None False
+2026-12-31T16:00:54.499 screen ('fresh', 1798704053000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:00:54.621 verified shadow 16:00:54 enabled 1 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:00:55.035 ArmDrive None 200 406 ms 0 success None False
+2026-12-31T16:00:55.392 verified shadow 16:00:55 enabled 1 driveEnabled 1 moving 0 PWM 0 0
+2026-12-31T16:00:55.685 Drive None 200 297 ms 0 success None False
+2026-12-31T16:00:55.852 screen ('fresh', 1798704055000, 1, 1, 0, 0, 0, 0)
+2026-12-31T16:00:55.965 Drive None 200 282 ms 0 success None False
+2026-12-31T16:00:56.254 Drive None 200 281 ms 0 success None False
+2026-12-31T16:00:56.550 Drive None 200 297 ms 0 success None False
+2026-12-31T16:00:56.840 Drive None 200 297 ms 0 success None False
+2026-12-31T16:00:57.069 screen ('fresh', 1798704055000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:00:57.100 Drive None 200 265 ms 0 success None False
+2026-12-31T16:00:57.485 Drive None 200 375 ms 0 success None False
+2026-12-31T16:00:57.810 Drive None 200 328 ms 0 success None False
+2026-12-31T16:00:58.686 screen ('fresh', 1798704057000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:00:59.198 Drive None 200 1391 ms 1 fail None False
+2026-12-31T16:00:59.198 test duration 3.81 seconds
+2026-12-31T16:00:59.522 StopDrive None 200 328 ms 0 success None False
+2026-12-31T16:00:59.827 StopCar None 200 297 ms 0 success None False
+2026-12-31T16:00:59.876 screen ('fresh', 1798704059000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:01:01.280 screen ('fresh', 1798704060000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:01:02.512 screen ('fresh', 1798704062000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:01:03.612 verified shadow 16:01:02 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:01:03.612 dashboard seen movement True stopped_screen True
+dashboard motions 2 {
+  status: 'V02 运动 · PWM 12/12% · 估算',
+  readOnly: true,
+  motion: {
+    speed: 0.96,
+    turn: 0,
+    until: 1798704061000,
+    label: 'PWM 12/12% · 估算'
+  }
+} { status: 'V02 已上报 · 只读', slow: true, readOnly: true }

@@ -117,6 +117,7 @@ class Feed:
         project, instance, ids, auth = config
         stop = self.cancel
         next_lookup = 0
+        backoff = 1
         while not stop.is_set():
             delay, at, fields, problem = 3, 0, {}, ""
             detail = None
@@ -142,13 +143,13 @@ class Feed:
                     payload = detail.get("body") if detail else None
                     if isinstance(payload, dict) and payload.get("error_code") == "IOTDA.000004":
                         problem = "访问令牌无效"
-                    delay = 0 if code in (400,401,403,404) else 30
+                    delay = 0 if code in (400,401,403,404) else 30 if code == 429 else backoff
             except iam.AuthError as exc:
                 problem, delay = str(exc), 0
             except ValueError:
-                problem, delay = "影子无有效上报", 10
+                problem, delay = "影子无有效上报", backoff
             except Exception:
-                problem, delay = "云端连接异常", 12
+                problem, delay = "云端连接异常", backoff
             with self.lock:
                 if stop.is_set():
                     return
@@ -162,6 +163,7 @@ class Feed:
                     if cockpit and not problem:
                         self.latest["SmartCockpit"] = cockpit["at"]
                     self.cockpit = cockpit if not problem else None
+                backoff = min(15, backoff * 2) if problem else 1
                 if detail:
                     self.errors[car] = detail
                 else:

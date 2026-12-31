@@ -1,0 +1,79 @@
+1798708190134 V07 start vary=false fixed18=true
+1798708190631 V07 report=1798708189000 output=0 safe=true armed=false
+1798708190909 V07 EngineCtrl {"action":"ON"} accepted=true latency=769
+1798708191116 V07 report=1798708190000 output=0 safe=true armed=false
+1798708191407 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=497
+1798708191553 V07 report=1798708191000 output=0 safe=true armed=false
+1798708191859 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=556
+1798708192138 V07 report=1798708192000 output=18 safe=true armed=false
+1798708192481 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=780
+1798708192669 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=576
+1798708193899 V07 stop 续令超时
+1798708193996 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=1508
+1798708194005 V07 report=1798708193000 output=18 safe=true armed=false
+1798708194402 V07 MoveCtrl {"direction":"FORWARD","pwmPct":18,"leaseMs":1000} accepted=true latency=1520
+1798708194454 V07 report=1798708194000 output=18 safe=true armed=false
+1798708195384 V07 report=1798708195000 output=0 safe=true armed=false
+1798708196441 V07 report=1798708196000 output=0 safe=true armed=false
+1798708198401 V07 report=1798708197000 output=0 safe=true armed=false
+1798708198406 V07 confirmed zero
+1798708211930 V10 start vary=true fixed18=false
+1798708212140 V10 report=1798708211000 output=0 safe=true armed=false
+1798708212363 V10 enGin {"engin":"ON"} accepted=true latency=425
+1798708213174 V10 report=1798708212000 output=0 safe=true armed=false
+1798708214117 V10 report=1798708214000 output=0 safe=true armed=false
+1798708214638 V10 CarSpeed {"speed":"ADD"} accepted=true latency=505
+1798708215704 V10 report=1798708215000 output=12 safe=true armed=false
+1798708217082 V10 report=1798708216000 output=12 safe=true armed=false
+1798708218231 V10 report=1798708217000 output=12 safe=true armed=false
+1798708219653 V10 report=1798708219000 output=12 safe=true armed=false
+1798708220645 V10 report=1798708220000 output=12 safe=true armed=false
+1798708222109 V10 report=1798708221000 output=12 safe=true armed=false
+1798708222743 V10 CarSpeed {"speed":"ADD"} accepted=true latency=593
+1798708223616 V10 report=1798708223000 output=24 safe=true armed=false
+1798708224526 V10 report=1798708224000 output=24 safe=true armed=false
+1798708225993 V10 report=1798708225000 output=24 safe=true armed=false
+1798708227406 V10 report=1798708227000 output=24 safe=true armed=false
+1798708228376 V10 report=1798708228000 output=24 safe=true armed=false
+1798708229857 V10 report=1798708229000 output=24 safe=true armed=false
+1798708230531 V10 CarSpeed {"speed":"DEC"} accepted=true latency=396
+1798708231374 V10 report=1798708230000 output=12 safe=true armed=false
+1798708232367 V10 report=1798708232000 output=12 safe=true armed=false
+1798708233773 V10 report=1798708233000 output=12 safe=true armed=false
+1798708234853 V10 report=1798708234000 output=12 safe=true armed=false
+1798708236431 V10 report=1798708236000 output=12 safe=true armed=false
+1798708237536 V10 report=1798708237000 output=12 safe=true armed=false
+1798708239004 V10 report=1798708238000 output=12 safe=true armed=false
+1798708239767 V10 CarSpeed SocketTimeoutException latency=1618
+1798708239777 V10 stop CarSpeed 通信超时
+1798708240141 V10 report=1798708240000 output=24 safe=true armed=false
+1798708240800 V10 report=1798708240000 output=0 safe=true armed=false
+1798708242294 V10 report=1798708242000 output=0 safe=true armed=false
+1798708242310 V10 confirmed zero
+1798708330528 V10 start vary=true fixed18=false
+1798708331133 V10 enGin {"engin":"ON"} accepted=true latency=586
+1798708331285 V10 report=1798708331000 output=0 safe=true armed=false
+1798708332797 V10 report=1798708332000 output=0 safe=true armed=false
+1798708333366 V10 CarSpeed {"speed":"ADD"} accepted=true latency=563
+1798708334435 V10 report=1798708334000 output=12 safe=true armed=false
+1798708335476 V10 report=1798708335000 output=12 safe=true armed=false
+1798708336816 V10 report=1798708336000 output=12 safe=true armed=false
+1798708338184 V10 report=1798708337000 output=12 safe=true armed=false
+1798708339553 V10 report=1798708339000 output=12 safe=true armed=false
+1798708340908 V10 report=1798708340000 output=12 safe=true armed=false
+1798708341166 V10 CarSpeed {"speed":"ADD"} accepted=true latency=358
+1798708342332 V10 report=1798708341000 output=24 safe=true armed=false
+1798708343277 V10 report=1798708343000 output=24 safe=true armed=false
+1798708344769 V10 report=1798708344000 output=24 safe=true armed=false
+1798708345831 V10 report=1798708345000 output=24 safe=true armed=false
+1798708347232 V10 report=1798708346000 output=24 safe=true armed=false
+1798708348635 V10 report=1798708348000 output=24 safe=true armed=false
+1798708349232 V10 CarSpeed {"speed":"DEC"} accepted=true latency=421
+1798708349653 V10 report=1798708349000 output=12 safe=true armed=false
+1798708351099 V10 report=1798708350000 output=12 safe=true armed=false
+1798708352558 V10 report=1798708352000 output=12 safe=true armed=false
+1798708353606 V10 stop 平板停车
+1798708353916 V10 report=1798708353000 output=12 safe=true armed=false
+1798708354368 V10 report=1798708354000 output=0 safe=true armed=false
+1798708355708 V10 report=1798708355000 output=0 safe=true armed=false
+1798708355724 V10 confirmed zero

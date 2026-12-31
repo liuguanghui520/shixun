@@ -5,12 +5,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
 from threading import Thread
+from contextlib import ExitStack
 from urllib.parse import urlsplit
 
 import vehicle_feed as vehicles
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from start_gpu import Dashboard, gateway_origin, launch
+from start_gpu import Dashboard, launch
+from backend import lan
 
 
 def dashboard_state(snapshot):
@@ -79,24 +81,50 @@ class Api(LocalOnly, BaseHTTPRequestHandler):
 
 class Screen(LocalOnly, Dashboard):
     def do_GET(self):
-        if urlsplit(self.path).path == "/api/state":
-            self.server.feed.follow(self.headers.get("X-Follow-Model"))
+        url = urlsplit(self.path)
+        if getattr(self.server, "cloud_only", False) and url.path in ("/", "/index.html"):
+            from urllib.parse import parse_qs
+            if parse_qs(url.query).get("live") != ["1"]:
+                self.send_response(302)
+                self.send_header("Location", "/?live=1")
+                self.end_headers()
+                return
+        if url.path == "/station/fleet" and getattr(self.server, "station", None):
+            body = json.dumps(self.server.station.read(url.path, {})).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if url.path in ("/api/state", "/station/vehicles"):
+            for car in vehicles.SERVICES:
+                self.server.feed.follow(car)
+            return Api.do_GET(self)
         super().do_GET()
 
 
 def main():
-    parser = argparse.ArgumentParser(description="本机车辆只读监测")
+    parser = argparse.ArgumentParser(description="华为云实车只读大屏")
     parser.add_argument("--no-browser", action="store_true")
-    parser.add_argument("--port", type=int, default=8081, help="本机大屏端口")
-    parser.add_argument("--api-port", type=int, default=5286, help="本机只读接口端口")
+    parser.add_argument("--port", type=int, default=8080, help="本机大屏端口")
+    parser.add_argument("--api-port", type=int, help="可选兼容旧版只读接口，默认不另开端口")
+    lan.options(parser)
     args = parser.parse_args()
     feed = vehicles.Feed()
-    with ThreadingHTTPServer(("127.0.0.1", args.api_port), Api) as api, \
-            ThreadingHTTPServer(("127.0.0.1", args.port), Screen) as screen:
-        api.feed = feed
+    with ExitStack() as stack:
+        screen = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", args.port), Screen))
         screen.feed = feed
-        screen.gateway = gateway_origin(f"http://127.0.0.1:{api.server_port}")
-        Thread(target=api.serve_forever, daemon=True).start()
+        screen.cloud_only = True
+        if args.lan:
+            args.api_port = args.api_port or 5286
+            stack.enter_context(lan.attach(screen, args, feed, lambda: dashboard_state(feed.snapshot())))
+        elif args.api_port:
+            api = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", args.api_port), Api))
+            api.feed = feed
+            Thread(target=api.serve_forever, daemon=True).start()
+            stack.callback(api.shutdown)
         url = f"http://127.0.0.1:{screen.server_port}/?live=1"
         try:
             feed.start()
@@ -111,7 +139,6 @@ def main():
             pass
         finally:
             feed.stop()
-            api.shutdown()
 
 
 if __name__ == "__main__":

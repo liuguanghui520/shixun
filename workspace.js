@@ -24,6 +24,10 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
     scheduled=true;queueMicrotask(()=>{scheduled=false;save()});
   }
   window.addEventListener('pagehide',save);
+  function bindPhysical(){
+    if(live)for(const c of sim.units)if(Object.hasOwn(fleet,c.id))c.telemetry=true;
+  }
+  bindPhysical();
   const runner=Patrol.machine(sim,site,D,persist,Vue.toRaw);
   const focusId=ref(sim.units?.find(c=>c.manual)?.id||'V02');
   const unit=computed(()=>runner.car(focusId.value));
@@ -41,6 +45,16 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   const manual=computed(()=>sim.units?.find(c=>c.manual));
   const keyboard=ref('');
   const gateway=bindGateway(manual,runner,auth,keyboard,onShadow);
+  // These three poses are estimates from fresh shadows only. They never generate commands.
+  const readers=new Map(defaults.map(id=>[id,motionReader(id)])),cloudMotion=new Map();
+  function followReports(data){
+    cloudMotion.clear();
+    if(!live||!data?.readOnly||data.control)return;
+    for(const [id,read] of readers){
+      const result=read(data);
+      if(result.motion)cloudMotion.set(id,result.motion);
+    }
+  }
   const driver=computed(()=>unit.value?.manual&&!unit.value.fault&&!sim.paused&&!gateway.emergency?unit.value:null);
   let driveKeys;
   watch([activeFrame,driver],([frame,c],_,cleanup)=>{
@@ -276,7 +290,7 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   function applyEnv(){Object.assign(sim.env,environment);runner.log('更新环境参数');message('已应用仿真环境')}
   function reset(){
     if(!local)return;
-    Object.assign(sim,Patrol.initial(site));runner.boot();focusId.value='V02';fleetQuery.value='';sync();Object.assign(environment,sim.env);
+    Object.assign(sim,Patrol.initial(site));bindPhysical();runner.boot();focusId.value='V02';fleetQuery.value='';sync();Object.assign(environment,sim.env);
     filter.value='';selected.value='';detailId.value=null;open('');save();camera('panorama');resetDialog.value.close();message('本地仿真已复位');
   }
   // Derive live overlays only from validated, fresh, explicitly mapped readings.
@@ -316,6 +330,7 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
       angles:new Map(angleOrders.value.map(a=>[+a.device.slice(1),a.offset*(1-D.progress(sim,a)*(a.fail ? .4 : 1))])),
       markers:markers.value,light:!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
   }
+  Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync));
   watch([panel,group,fleetQuery,fleetMode],sync);
   watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
@@ -352,6 +367,11 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
       const before=unit.value.phase;
       driveKeys?.step();
       gateway.step(dt);
+      for(const [id,m] of cloudMotion){
+        const c=runner.car(id);
+        if(Date.now()>=m.until)cloudMotion.delete(id);
+        else if(!c.manual&&!document.hidden)runner.follow(c,m.speed,m.turn,dt);
+      }
       runner.tick(dt);sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&view.value!=='map'&&view.value!=='arm')camera('follow');
     }
@@ -364,6 +384,6 @@ function workspace({renderer,live,cars,select,auth,onShadow}){
   },{immediate:true});
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
-  return {motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
+  return {followReports,motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

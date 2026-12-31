@@ -250,6 +250,7 @@ createApp({
       const now=ready.value?Math.max(data.now,Date.now()+offset):data.now;
       offset=now-Date.now();tick.value=now;
       source.value=data.source;testDevice.value=!!data.testDevice;
+      screen.followReports(data);
       const incoming=prepareCars(data,preview);
       for(const car of incoming)for(const service of car.services){
         if(now-service.at>6000)service.stale=true;
@@ -288,7 +289,7 @@ createApp({
         const body=await response.json();
         if(request===epoch&&!screen.gateway?.sharing) receive(body);
       }catch(e){
-        if(request===epoch&&!screen.gateway?.sharing){resetJog();error.value='网关连接异常';state.value=[];history.value.clear()}
+        if(request===epoch&&!screen.gateway?.sharing){screen.followReports(null);resetJog();error.value='网关连接异常';state.value=[];history.value.clear()}
       }finally{clearTimeout(timeout);busy.value=false}
     }
     function pair(){secret=code.value.trim();code.value='';poll()}
@@ -298,7 +299,7 @@ createApp({
       task?.catch(()=>{});
     }
     setInterval(()=>{tick.value=Date.now()+offset},1000);
-    setInterval(poll,2000);
+    setInterval(poll,live?500:2000);
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});

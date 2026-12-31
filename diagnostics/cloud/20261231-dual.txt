@@ -1,0 +1,172 @@
+2026-12-31T16:02:17.041 screen ('fresh', 1798704134000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:02:17.538 verified shadow 16:02:16 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:02:17.676 screen ('fresh', 1798704136000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:02:18.094 QueryStatus None 200 547 ms 0 success None False
+2026-12-31T16:02:18.657 QueryStatus None 200 562 ms 0 success None False
+2026-12-31T16:02:18.847 screen ('fresh', 1798704138000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:02:18.901 verified shadow 16:02:18 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:02:19.373 EnableCar None 200 469 ms 0 success None False
+2026-12-31T16:02:20.784 verified shadow 16:02:19 enabled 1 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:02:20.900 screen ('fresh', 1798704139000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:02:21.300 ArmDrive None 200 516 ms 0 success None False
+2026-12-31T16:02:22.044 verified shadow 16:02:21 enabled 1 driveEnabled 1 moving 0 PWM 0 0
+2026-12-31T16:02:22.300 screen ('fresh', 1798704141000, 1, 1, 0, 0, 0, 0)
+2026-12-31T16:02:22.333 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:22.614 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:22.762 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:22.978 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:23.202 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:23.487 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:23.666 screen ('fresh', 1798704142000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:23.681 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:23.850 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:24.110 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:24.332 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:24.615 Drive None 200 391 ms 0 success None False
+2026-12-31T16:02:24.730 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:25.019 Drive None 200 343 ms 0 success None False
+2026-12-31T16:02:25.068 screen ('fresh', 1798704144000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:25.378 Drive None 200 485 ms 0 success None False
+2026-12-31T16:02:25.486 Drive None 200 375 ms 0 success None False
+2026-12-31T16:02:25.720 Drive None 200 329 ms 0 success None False
+2026-12-31T16:02:26.249 Drive None 200 641 ms 0 success None False
+2026-12-31T16:02:26.620 Drive None 200 797 ms 0 success None False
+2026-12-31T16:02:26.716 Drive None 200 454 ms 0 success None False
+2026-12-31T16:02:26.901 screen ('fresh', 1798704146000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:26.983 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:27.401 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:27.401 Drive None 200 531 ms 0 success None False
+2026-12-31T16:02:27.747 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:27.892 Drive None 200 265 ms 0 success None False
+2026-12-31T16:02:28.124 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:28.352 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:28.638 Drive None 200 359 ms 0 success None False
+2026-12-31T16:02:28.923 Drive None 200 422 ms 0 success None False
+2026-12-31T16:02:29.064 Drive None 200 343 ms 0 success None False
+2026-12-31T16:02:29.340 screen ('fresh', 1798704148000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:29.406 Drive None 200 469 ms 0 success None False
+2026-12-31T16:02:29.491 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:29.884 Drive None 200 468 ms 0 success None False
+2026-12-31T16:02:29.953 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:30.170 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:30.386 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:30.655 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:30.855 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:31.024 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:31.290 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:31.496 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:31.678 Drive None 200 265 ms 0 success None False
+2026-12-31T16:02:31.914 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:31.966 screen ('fresh', 1798704150000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:32.224 Drive None 200 375 ms 0 success None False
+2026-12-31T16:02:32.387 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:32.630 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:32.783 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:33.011 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:33.141 screen ('fresh', 1798704152000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:33.229 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:33.461 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:33.654 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:33.922 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:34.154 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:34.356 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:34.617 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:34.786 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:35.004 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:35.232 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:35.452 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:35.678 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:35.847 screen ('fresh', 1798704154000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:35.868 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:36.137 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:36.358 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:36.649 Drive None 200 391 ms 0 success None False
+2026-12-31T16:02:36.810 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:37.016 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:37.082 screen ('fresh', 1798704156000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:37.283 Drive None 200 359 ms 0 success None False
+2026-12-31T16:02:37.414 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:37.641 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:37.853 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:38.054 Drive None 200 265 ms 0 success None False
+2026-12-31T16:02:38.313 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:38.601 Drive None 200 375 ms 0 success None False
+2026-12-31T16:02:38.762 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:38.948 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:39.174 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:39.385 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:39.622 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:39.718 screen ('fresh', 1798704158000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:39.796 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:40.051 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:40.270 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:40.476 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:40.674 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:40.944 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:41.097 screen ('fresh', 1798704160000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:41.118 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:41.400 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:41.592 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:41.784 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:42.009 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:42.240 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:42.444 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:42.685 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:42.893 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:43.086 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:43.384 Drive None 200 343 ms 0 success None False
+2026-12-31T16:02:43.502 screen ('fresh', 1798704162000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:43.533 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:43.754 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:43.973 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:44.154 Drive None 200 234 ms 0 success None False
+2026-12-31T16:02:44.402 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:44.620 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:44.877 screen ('fresh', 1798704164000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:44.881 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:45.066 Drive None 200 265 ms 0 success None False
+2026-12-31T16:02:45.335 Drive None 200 329 ms 0 success None False
+2026-12-31T16:02:45.526 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:45.719 Drive None 200 266 ms 0 success None False
+2026-12-31T16:02:45.919 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:46.187 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:46.428 Drive None 200 328 ms 0 success None False
+2026-12-31T16:02:46.665 Drive None 200 344 ms 0 success None False
+2026-12-31T16:02:46.846 Drive None 200 297 ms 0 success None False
+2026-12-31T16:02:47.018 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:47.234 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:47.516 screen ('fresh', 1798704166000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:47.516 Drive None 200 312 ms 0 success None False
+2026-12-31T16:02:47.764 Drive None 200 343 ms 0 success None False
+2026-12-31T16:02:48.134 Drive None 200 500 ms 0 success None False
+2026-12-31T16:02:48.171 Drive None 200 313 ms 0 success None False
+2026-12-31T16:02:48.420 Drive None 200 282 ms 0 success None False
+2026-12-31T16:02:48.638 Drive None 200 281 ms 0 success None False
+2026-12-31T16:02:48.712 screen ('fresh', 1798704168000, 1, 1, 1, 12, 12, 0)
+2026-12-31T16:02:48.824 Drive None 200 250 ms 0 success None False
+2026-12-31T16:02:49.152 Drive None 200 359 ms 0 success None False
+2026-12-31T16:02:49.481 Drive None 200 469 ms 0 success None False
+2026-12-31T16:02:49.586 Drive None 200 360 ms 0 success None False
+2026-12-31T16:02:50.130 Drive None 200 437 ms 0 success None False
+2026-12-31T16:02:50.130 Drive None 200 656 ms 0 success None False
+2026-12-31T16:02:50.467 Drive None 200 329 ms 0 success None False
+2026-12-31T16:02:51.119 Drive None 200 766 ms 1 fail None False
+2026-12-31T16:02:51.119 Drive None 200 547 ms 1 fail None False
+2026-12-31T16:02:51.127 window device or transport error issued 127 duration 29.08
+2026-12-31T16:02:51.503 StopDrive None 200 375 ms 0 success None False
+2026-12-31T16:02:51.973 StopCar None 200 469 ms 0 success None False
+2026-12-31T16:02:52.110 screen ('fresh', 1798704171000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:02:53.551 screen ('fresh', 1798704172000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:02:54.739 screen ('fresh', 1798704174000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:02:55.817 verified shadow 16:02:54 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:02:55.817 dashboard seen movement True stopped_screen True
+dashboard motions 14 {
+  status: 'V02 运动 · PWM 12/12% · 估算',
+  readOnly: true,
+  motion: {
+    speed: 0.96,
+    turn: 0,
+    until: 1798704148000,
+    label: 'PWM 12/12% · 估算'
+  }
+} { status: 'V02 已上报 · 只读', slow: true, readOnly: true }

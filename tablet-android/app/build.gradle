@@ -1,0 +1,22 @@
+apply plugin: 'com.android.application'
+android {
+    compileSdkVersion 32
+    buildToolsVersion '30.0.1'
+    // Reuse the local Android SDK debug identity across isolated builds.
+    if (project.hasProperty('cspDebugStore')) {
+        signingConfigs.debug.storeFile = file(project.property('cspDebugStore'))
+    }
+    defaultConfig {
+        applicationId 'com.chongqing.cspstation.cloud'
+        minSdkVersion 30
+        targetSdkVersion 32
+        versionCode 14
+        versionName '1.4.4-cloud'
+        resConfigs 'zh'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes { release { minifyEnabled false } }
+}

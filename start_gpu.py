@@ -1,6 +1,7 @@
 """Serve the dashboard on loopback, optionally relaying its single read-only endpoint."""
 import argparse
 import http.client
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
@@ -71,10 +72,44 @@ class Dashboard(SimpleHTTPRequestHandler):
             return None
         return super().send_head()
 
+    def log_request(self, code="-", size="-"):
+        if getattr(self, "path", None) != "/station/link":
+            super().log_request(code, size)
+
+    def do_POST(self):
+        # This publication endpoint never runs on the LAN socket.
+        station = getattr(self.server, "station", None)
+        if self.path != "/station/link" or station is None:
+            return self.send_error(501)
+        host = f"127.0.0.1:{self.server.server_port}"
+        if (self.headers.get_all("Host") != [host] or self.headers.get_all("Origin") != ["http://" + host]
+                or self.headers.get_content_type() != "application/json"
+                or self.headers.get_all("Transfer-Encoding")
+                or len(self.headers.get_all("Content-Length", [])) != 1):
+            return self.send_error(403)
+        from backend.tablet.station import RequestError, encode
+        self.connection.settimeout(3)
+        try:
+            length = int(self.headers["Content-Length"])
+            if not 0 < length <= 65536:
+                return self.send_error(413)
+            body = encode(station.exchange(json.loads(self.rfile.read(length)))).encode()
+        except RequestError as error:
+            return self.send_error(error.status)
+        except (ValueError, OverflowError, RecursionError):
+            return self.send_error(400)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path == "/tuanjie/available":
-            body = b"true" if player_build() else b"false"
+        if path in ("/tuanjie/available", "/station/link"):
+            enabled = player_build() if path == "/tuanjie/available" else getattr(self.server, "station", None)
+            body = b"true" if enabled else b"false"
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-store")
@@ -132,6 +167,8 @@ def main():
     parser.add_argument("--gateway", type=gateway_origin, help="Existing HTTP(S) gateway origin")
     parser.add_argument("--port", type=int, help="Loopback port (default 8080 or an available port)")
     parser.add_argument("--no-browser", action="store_true")
+    from backend import lan
+    lan.options(parser)
     args = parser.parse_args()
     try:
         server = ThreadingHTTPServer(("127.0.0.1", 8080 if args.port is None else args.port), Dashboard)
@@ -139,7 +176,7 @@ def main():
         if args.port is not None:
             raise
         server = ThreadingHTTPServer(("127.0.0.1", 0), Dashboard)
-    with server:
+    with server, lan.attach(server, args):
         server.gateway = args.gateway
         url = f"http://127.0.0.1:{server.server_port}/" + ("?live=1" if args.gateway else "")
         print(f"HELIOS TWIN  {url}   [Ctrl+C to stop]", flush=True)

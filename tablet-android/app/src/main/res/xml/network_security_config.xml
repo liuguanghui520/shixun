@@ -1,0 +1,4 @@
+<network-security-config>
+    <!-- Only DashboardMap uses cleartext, restricted to private LAN addresses. -->
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>

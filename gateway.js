@@ -28,7 +28,9 @@ function shadowMotion(model,car,svc,now){
       label='PWM '+left+'/'+right+'% · 估算';
     }else return;
   }
-  return {speed,turn,until:at+6000,label};
+  // Device timestamps have one-second resolution. During takeover the backend
+  // polls faster. Stop integrating old PWM before the generic telemetry TTL.
+  return {speed,turn,until:at+(model==='V10'?6000:2500),label};
 }
 
 // Only external command pulses require a sequence baseline after connecting.

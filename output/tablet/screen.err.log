@@ -1,0 +1,2112 @@
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /screen.css?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /fleet.js?v=lan1 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /gateway.js?v=follow1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /renderer.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /tablet.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /workspace.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /app.js?v=render1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /scene/index.html?dashboard=1&fleet=1&v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /scene/station.css HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /scene/station.js?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /fleet.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:30:47] "GET /scene/space.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:30:49] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:50] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:51] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:52] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:53] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:54] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:55] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:56] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:57] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:58] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:30:59] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:00] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:01] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:02] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:03] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:04] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:05] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:06] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:07] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:08] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:09] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:10] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:11] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:11] "GET /?live=1 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:31:11] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:31:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:12] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:13] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:14] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:15] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:16] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:17] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:17] "GET /scene/detail/Pickup02.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:31:17] "GET /scene/detail/Pickup02.1.txt HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:31:17] "GET /scene/detail/Pickup02.0.txt HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:31:17] "GET /scene/detail/Pickup02.2.txt HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:31:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:18] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:19] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:20] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:21] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:22] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:23] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:24] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:25] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:26] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:26] "GET /scene/detail/Observer07.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:31:27] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:28] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:29] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:30] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:31] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:32] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:33] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:34] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:35] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:36] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:37] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:38] "GET /scene/detail/Cleaner10.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:31:38] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:39] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:40] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:41] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:42] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:43] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:44] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:45] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:46] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:47] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:48] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:49] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:50] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:51] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:52] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:53] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:54] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:55] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:56] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:57] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:58] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:31:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:31:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:31:59] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:00] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:01] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:02] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:03] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:04] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:05] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:06] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:07] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:08] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:09] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:10] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:11] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:12] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:13] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:14] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:15] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:16] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:17] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:18] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:19] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:20] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:21] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:22] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:23] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:24] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:25] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:26] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:27] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:28] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:29] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:30] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:31] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:32] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:33] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:34] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:35] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:36] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:37] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:38] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:39] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:40] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:41] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:42] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:43] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:43] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:32:43] "GET /fleet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:32:44] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:44] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:45] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:45] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:46] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:46] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:46] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:47] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:47] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:48] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:48] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:49] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:49] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:50] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:51] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:52] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:32:53] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:54] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:32:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:32:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:33:44] code 409, message Conflict
+127.0.0.1 - - [31/Dec/2026 15:33:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:33:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:34:23] "GET /scene/detail/dish0.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:34:23] "GET /scene/detail/base0.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /screen.css?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /fleet.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /gateway.js?v=follow1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /renderer.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /tablet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /app.js?v=render1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /workspace.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /scene/index.html?dashboard=1&fleet=1&v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /scene/station.css HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /fleet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /scene/space.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:50:40] "GET /scene/station.js?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET /fleet.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET /tablet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET /workspace.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET /app.js?v=render1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:13] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 15:58:14] "GET /scene/index.html?dashboard=1&fleet=1&v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:14] "GET /fleet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:14] "GET /scene/station.js?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:14] "GET /scene/space.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 15:58:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:58:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:58:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 15:59:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 15:59:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:00:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:00:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:01:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:01:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:02:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:02:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:03:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:03:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:04:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:04:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:05:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:05:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:06:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:06:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:07:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:07:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:08:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:08:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:09:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:09:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:10:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:10:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:11:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:11:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:12:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:12:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:13:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:13:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:14:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:14:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:15:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:15:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:16:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:16:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:17:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:17:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:18:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:18:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:19:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:19:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:20:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:20:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:21:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:21:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:22:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:22:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:23:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:23:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:24:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:24:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:25:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:25:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /?live=1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /screen.css?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /fleet.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /gateway.js?v=follow1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /tablet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /renderer.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /workspace.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /app.js?v=render1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /scene/index.html?dashboard=1&fleet=1&v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /scene/station.css HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /fleet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /scene/tracking.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /scene/space.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:40] "GET /scene/station.js?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:26:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:26:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:26:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:27:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:27:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:28:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:28:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:12] "GET /?live=1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:29:12] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:29:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:12] "GET /scene/service-tools.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:29:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:29:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:29:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:30:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:30:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:31:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:31:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:46] "GET /?live=1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:32:46] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:32:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:32:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:32:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:33:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:33:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:34:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:34:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:35:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:35:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:36:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:36:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:03] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:03] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:07] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:07] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:09] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:09] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:11] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:11] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:13] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:13] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:15] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:15] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:17] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:17] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:19] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:19] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:21] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:21] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:23] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:23] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:25] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:25] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:27] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:27] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:29] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:29] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:31] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:31] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:33] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:33] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:35] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:35] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:37] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:37] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:39] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:39] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:41] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:41] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:43] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:43] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:45] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:45] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:47] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:47] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:49] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:49] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:51] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:51] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:53] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:53] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:55] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:55] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:57] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:57] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:37:59] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:37:59] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:38:01] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:38:01] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:38:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:38:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:38:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:38:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:05] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:05] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /?live=1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /fleet.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /tablet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /app.js?v=render1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /workspace.js?v=lan1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /tuanjie/available HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /scene/index.html?dashboard=1&fleet=1&v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /fleet.js HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /scene/station.js?v=telemetry1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:08] "GET /scene/space.js?v=motion1 HTTP/1.1" 304 -
+127.0.0.1 - - [31/Dec/2026 16:39:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:12] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:12] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:14] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:14] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:16] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:16] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:18] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:18] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:20] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:20] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:22] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:22] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:24] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:24] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:26] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:26] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:28] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:28] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:30] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:30] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:32] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:32] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:34] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:34] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:36] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:36] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:38] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:38] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:40] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:40] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:42] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:42] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:44] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:46] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:46] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:48] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:48] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:50] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:50] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:52] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:52] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:54] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:54] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:56] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:56] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:39:58] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:39:58] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:00] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:00] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:02] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:02] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:04] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:04] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:06] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:06] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:08] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:08] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:10] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:10] "GET /api/state HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 16:40:44] code 503, message Start with --gateway to enable live mode
+127.0.0.1 - - [31/Dec/2026 16:40:44] "GET /api/state HTTP/1.1" 503 -

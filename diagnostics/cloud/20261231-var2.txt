@@ -1,0 +1,28 @@
+2026-12-31T16:08:18.822 screen ('fresh', 1798704497000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:08:19.386 verified shadow 16:08:19 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:08:20.258 QueryStatus None 200 859 ms 0 success None False
+2026-12-31T16:08:20.669 screen ('fresh', 1798704500000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:08:20.993 QueryStatus None 200 735 ms 0 success None False
+2026-12-31T16:08:21.234 verified shadow 16:08:21 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:08:21.604 EnableCar None 200 375 ms 0 success None False
+2026-12-31T16:08:21.930 screen ('fresh', 1798704501000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:08:23.130 screen ('fresh', 1798704501000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:08:24.350 screen ('fresh', 1798704503000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:08:24.371 verified shadow 16:08:23 enabled 1 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:08:24.755 ArmDrive None 200 390 ms 0 success None False
+2026-12-31T16:08:25.050 verified shadow 16:08:25 enabled 1 driveEnabled 1 moving 0 PWM 0 0
+2026-12-31T16:08:25.400 Drive 12 200 359 ms 0 success None False
+2026-12-31T16:08:25.536 Drive 12 200 313 ms 0 success None False
+2026-12-31T16:08:25.600 screen ('fresh', 1798704505000, 1, 1, 0, 0, 0, 0)
+2026-12-31T16:08:27.009 screen ('fresh', 1798704506000, 1, 0, 0, 0, 0, 0)
+2026-12-31T16:08:27.013 window dashboard interlock issued 4 duration 1.97
+2026-12-31T16:08:27.221 Drive TimeoutError 1594
+2026-12-31T16:08:27.425 Drive TimeoutError 2000
+2026-12-31T16:08:27.425 StopDrive CannotSendRequest 0
+2026-12-31T16:08:27.952 StopDrive None 200 516 ms 0 success None False
+2026-12-31T16:08:27.952 StopCar CannotSendRequest 0
+2026-12-31T16:08:28.516 StopCar None 200 546 ms 0 success None False
+2026-12-31T16:08:29.406 screen ('fresh', 1798704508000, 0, 0, 0, 0, 0, 0)
+2026-12-31T16:08:32.339 verified shadow 16:08:30 enabled 0 driveEnabled 0 moving 0 PWM 0 0
+2026-12-31T16:08:32.339 dashboard seen movement False stopped_screen False
+dashboard motions 0 undefined { status: 'V02 已上报 · 只读', slow: true, readOnly: true }

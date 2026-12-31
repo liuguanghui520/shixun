@@ -1,0 +1,2 @@
+rootProject.name='CSPStation'
+include ':app'

@@ -67,7 +67,8 @@ test('takeover follows an already moving V07 on the first shadow, without replay
   const read=motionReader('V07'),first=patrol();
   assert.equal(read(first,now).motion.speed,2);
   first.now+=1000;
-  assert.equal(read(first,first.now).motion.until,now+6000);
+  assert.equal(read(first,first.now).motion.until,now+2500);
+  assert.equal(motionReader("V07")(first,now+2500).motion,undefined);
   assert.equal(read(patrol(75,now+1500),now+1500).motion.speed,6);
   assert.equal(read(patrol(0,now+2000),now+2000).motion,undefined);
   assert.equal(read(first,now+2001).motion,undefined);
