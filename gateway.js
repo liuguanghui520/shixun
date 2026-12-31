@@ -1,36 +1,24 @@
 'use strict';
-// A shadow describes sustained motion. Re-reading it never extends its lifetime.
-function shadowMotion(model,car,svc,now){
+// The two PWM controllers report output even when the wheels stall.
+function driveOutput(model,svc){
   const f=svc.fields;
+  if(f['急停标志']!==0||f['运动标志']!==1)return;
   const pwm=n=>Number.isFinite(n)&&Math.abs(n)<=100;
-  let speed,turn=0,label,at=svc.at;
-  if(model==='V10'){
-    const cabin=car.services.find(s=>s?.id==='SmartCockpit');
-    const kmh=cabin?.fields?.['车速 km/h'];
-    if(cabin?.stale||!Number.isSafeInteger(cabin?.at)||cabin.at>now||
-      !Number.isFinite(kmh)||kmh<=0||kmh>300)return;
-    at=Math.min(at,cabin.at);
-    speed=kmh/3.6;
-    label=kmh+' km/h';
-  }else{
-    if(f['急停标志']!==0||f['运动标志']!==1)return;
-    // PWM is not a tachometer. Scale to the same limits as keyboard driving.
-    if(model==='V07'){
-      const duty=f['驱动占空比 %'];
-      if(svc.id!=='PatrolVehicle'||!pwm(duty)||duty<=0)return;
-      speed=8*duty/100;
-      label='估算 '+(+speed.toFixed(2))+' m/s';
-    }else if(model==='V02'){
-      const left=f['左轮PWM'],right=f['右轮PWM'];
-      if(f['行驶授权状态']!==1||!pwm(left)||!pwm(right)||(!left&&!right))return;
-      speed=8*(left+right)/200;
-      turn=90*(left-right)/200;
-      label='PWM '+left+'/'+right+'% · 估算';
-    }else return;
+  if(model==='V07'&&svc.id==='PatrolVehicle'){
+    const duty=f['驱动占空比 %'];
+    if(pwm(duty)&&duty>0)return 'PWM '+duty+'%';
+  }else if(model==='V02'&&f['行驶授权状态']===1){
+    const left=f['左轮PWM'],right=f['右轮PWM'];
+    if(pwm(left)&&pwm(right)&&(left||right))return 'PWM '+left+'/'+right+'%';
   }
-  // Device timestamps have one-second resolution. During takeover the backend
-  // polls faster. Stop integrating old PWM before the generic telemetry TTL.
-  return {speed,turn,until:at+(model==='V10'?6000:2500),label};
+}
+
+function cleanerMotion(car,svc,now){
+  const cabin=car.services.find(s=>s?.id==='SmartCockpit');
+  const kmh=cabin?.fields?.['车速 km/h'];
+  if(cabin?.stale||!Number.isSafeInteger(cabin?.at)||cabin.at>now||
+    !Number.isFinite(kmh)||kmh<=0||kmh>300)return;
+  return {speed:kmh/3.6,turn:0,until:Math.min(svc.at,cabin.at)+6000,label:kmh+' km/h'};
 }
 
 // Only external command pulses require a sequence baseline after connecting.
@@ -57,10 +45,22 @@ function motionReader(model='V02'){
       seq=null;
       if(svc.at<shadowAt||svc.at>now||now-svc.at>=6000)return {status:'等待 '+model+' 最新上报'};
       shadowAt=svc.at;
-      const motion=shadowMotion(model,car,svc,Math.min(now,data.now));
+      const output=driveOutput(model,svc);
+      if(output){
+        const result={status:model+' '+output,output,readOnly:true};
+        // Only the two bench profiles confirmed to turn the wheels. The
+        // animation scale matches keyboard driving, not measured odometry.
+        const duty=model==='V07'?f['驱动占空比 %']:f['左轮PWM'];
+        const running=model==='V07'?duty===60:duty===40&&f['右轮PWM']===40;
+        const until=svc.at+(model==='V07'?2500:3500);
+        if(running&&until>Math.max(now,data.now))
+          result.motion={speed:8*duty/100,turn:0,until,label:output};
+        return result;
+      }
+      const motion=model==='V10'&&cleanerMotion(car,svc,Math.min(now,data.now));
       if(motion&&motion.until>Math.max(now,data.now))
-        return {status:model+' 运动 · '+motion.label,readOnly:true,motion};
-      if(f['运动标志']===1)return {status:model+' 已报运动 · 缺少有效驱动反馈',readOnly:true,slow:true};
+        return {status:model+' · '+motion.label,readOnly:true,motion};
+      if(f['运动标志']===1)return {status:model+' 驱动反馈不完整',readOnly:true,slow:true};
     }
     if(!valid||ctrl?.vehicle!==model||!Number.isSafeInteger(m?.seq)||m.seq<0||!Number.isSafeInteger(m.at)){
       seq=null;

@@ -26,6 +26,7 @@ final class MonitorPage {
     private String lastOrderStatus="";
     MonitorPage(MainActivity h,boolean environment){
         host=h;v=h.v;env=environment;
+        stamp.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));
         LinearLayout page=v.col();v.pad(page,h.wide?32:16,24);
         root=v.scroll(page);
         LinearLayout top=v.row();
@@ -116,6 +117,10 @@ final class MonitorPage {
         link.setText(screen.monitorStatus());
         link.setTextColor(screen.fresh()&&data!=null?BLUE:AMBER);
         JSONArray rows=data==null?null:data.optJSONArray(env?"environment":"devices");
+        if(env&&screen.fresh()&&data!=null&&
+                (rows==null||rows.optJSONObject(0)==null&&rows.optJSONObject(1)==null&&rows.optJSONObject(2)==null)){
+            link.setText("大屏未发布环境读数");link.setTextColor(AMBER);
+        }
         for(int i=0;i<3;i++){
             JSONObject row=rows==null?null:rows.optJSONObject(i);
             long at=row==null?0:row.optLong("at");
@@ -124,8 +129,8 @@ final class MonitorPage {
                 String src=row==null?"":row.optString("source");
                 value[i].setText(number(row==null?null:row.opt("value"),UNITS[3][i]));
                 source[i].setText(row==null?"暂无数据":"weather".equals(src)?
-                        data.optString("point")+" · 气象估算"+(i==2?" DNI":""):src+" 上报");
-                status[i].setText(time);
+                        data.optString("point")+" · 气象"+(i==2?" DNI":""):src+" 上报");
+                status[i].setText(time.isEmpty()?"":(screen.fresh()?"":"上次 · ")+time+" 北京时间");
             }else{
                 if(row!=null&&!IDS[i].equals(row.optString("id")))row=null;
                 String key=row==null?"waiting":row.optString("status");

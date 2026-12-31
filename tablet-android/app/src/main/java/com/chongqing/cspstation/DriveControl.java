@@ -9,6 +9,16 @@ import static com.chongqing.cspstation.IoTCloud.obj;
 
 /** Process-wide guard. Only a fresh foreground confirmation can create a session. */
 final class DriveControl {
+    static final int TEST_MS=3000;
+    // Each V07 command also triggers two MQTT publications in main.c.
+    // Give the board time to finish one cycle. Allow one overlap only for
+    // slow responses, with 350 ms left before the 1 s watchdog.
+    static boolean renewalDue(boolean repair,long gap,int pending){
+        if(pending>=2)return false;
+        return gap>=(repair?240:pending==0?510:650);
+    }
+    // Match the cloud parsers in repair_cloud.c and patrol.c, not the motor driver limits.
+    static int maxPwm(String id){return "V07".equals(id)?60:"V02".equals(id)?40:0;}
     static final String[] IDS={"V07","V02","V10"};
     interface Transport {
         Sample sample(String car) throws Exception;
@@ -57,7 +67,7 @@ final class DriveControl {
         JSONObject p=r.getJSONObject("properties");
         if(car.equals("V07")){
             int duty=p.getInt("pwmPct");
-            boolean ok=duty>=0&&(duty<=14||duty==18)&&match(p,"patrolActive",0,"hatchOpen",0,"alarmOn",0,
+            boolean ok=duty>=0&&duty<=maxPwm(car)&&match(p,"patrolActive",0,"hatchOpen",0,"alarmOn",0,
                     "seeking",0,"emergency",0,"controlMode","MANUAL","patrolState","IDLE",
                     "pwmPct",duty,"moving",duty==0?0:1);
             return new Sample(at,date,requested,ok,match(p,"moving",0,"pwmPct",0),false,false,duty,"PWM "+duty+"%");
@@ -65,7 +75,7 @@ final class DriveControl {
         if(car.equals("V02")){
             int duty=p.getInt("leftPwm");
             boolean en=match(p,"enabled",1), arm=match(p,"driveEnabled",1);
-            boolean ok=duty>=0&&duty<=16&&match(p,"taskId",0,"hasTask",0,"emergency",0,"repairState",0,
+            boolean ok=duty>=0&&duty<=maxPwm(car)&&match(p,"taskId",0,"hasTask",0,"emergency",0,"repairState",0,
                     "canOnline",0,"fanSpeed",0,"coolingMode",0,"canOverflow",0,"leftPwm",duty,"rightPwm",duty,
                     "enabled",en?1:0,"driveEnabled",arm?1:0,"moving",duty==0?0:1);
             return new Sample(at,date,requested,ok,match(p,"enabled",0,"driveEnabled",0,"moving",0,"leftPwm",0,"rightPwm",0),
@@ -78,7 +88,7 @@ final class DriveControl {
                 "armState","STOWED","interlockCode",0)&&match(c,"doorSt","OFF")
                 &&speed.matches("0|12|24")&&c.getString("egnSt").matches("OFF|ON");
         return new Sample(at,date,requested,ok,speed.equals("0")&&match(c,"egnSt","OFF"),match(c,"egnSt","ON"),
-                false,Integer.parseInt(speed),"档位换算 "+speed+" km/h");
+                false,Integer.parseInt(speed),"档位 "+speed+" km/h");
     }
 
     private final Transport cloud;
@@ -92,7 +102,10 @@ final class DriveControl {
     private Future<Long> stopping;
     private long started,heartbeat,lastIssue,after,retry,runAt;
     private int step,target;
-    private boolean high,variable,fixed18;
+    enum Profile { LOW, VARIABLE, TEST, CONTINUOUS }
+    private Profile profile;
+    private String selected="";
+    private int fixedPwm;
     private volatile boolean monitoring;
     private String car="",reason="",message="";
     private enum Stage {IDLE, ARM, RUN, STOP}
@@ -113,24 +126,37 @@ final class DriveControl {
         }
     }
     void visible(boolean value){monitoring=value;}
+    // Start fast reads in the confirmation dialog, before sending EnableCar.
+    synchronized void select(String id){
+        if(!selected.equals(id)){selected=id;notifyAll();}
+    }
+    private synchronized boolean focused(String id){
+        return id.equals(car)||id.equals(selected);
+    }
+    private synchronized int pollDelay(String id,Sample s){
+        if(!focused(id))return s.fresh()?1800:3000;
+        // V02 reports about every two seconds. Avoid repeatedly fetching the
+        // same shadow alongside renewals. Keep fast reads for arm and brake.
+        return stage==Stage.RUN&&id.equals("V02")&&s.speed>0?750:350;
+    }
     private void poll(String id){
         long nextLookup=0;
         String status="";
         int delay=1000;
         while(!Thread.currentThread().isInterrupted()){
-            boolean focused=id.equals(activeCar());
+            boolean focused=focused(id);
             int wait=400;
             if(monitoring||focused){
                 try{
                     Sample s=cloud.sample(id);
-                    if(!s.fresh()&&now()>=nextLookup){
+                    if(!s.fresh()&&!id.equals(activeCar())&&now()>=nextLookup){
                         nextLookup=now()+15000;
                         status=cloud.device(id);
                     }
                     if(s.fresh()){status="";nextLookup=0;}
                     update(id,s,status);
                     delay=1000;
-                    wait=focused?350:s.fresh()?1800:3000;
+                    wait=pollDelay(id,s);
                 }catch(Exception e){
                     synchronized(this){
                         samples.remove(id);
@@ -142,7 +168,14 @@ final class DriveControl {
                     wait=delay;delay=Math.min(15000,delay*2);
                 }
             }
-            try{Thread.sleep(wait);}catch(InterruptedException e){return;}
+            synchronized(this){
+                long until=now()+wait;
+                while(focused==focused(id)){
+                    long left=until-now();
+                    if(left<=0)break;
+                    try{wait(left);}catch(InterruptedException e){return;}
+                }
+            }
         }
     }
     synchronized void update(String id,Sample s,String status){
@@ -160,13 +193,15 @@ final class DriveControl {
         Sample s=samples.get(id);
         if(s==null)return faults.getOrDefault(id,"正在读取华为云");
         if(!s.fresh())return faults.getOrDefault(id,"上报过期");
+        if(s.safe&&s.idle&&stage==Stage.IDLE&&!ready(id))return "等待更新 · "+s.text;
         return (s.safe?(s.idle?"可用":"已启用"):"联锁限制")+" · "+s.text;
     }
     synchronized long reported(String id){Sample s=samples.get(id);return s==null?0:s.at;}
     synchronized boolean fresh(String id){Sample s=samples.get(id);return s!=null&&s.fresh();}
     synchronized boolean ready(String id){
         Sample s=samples.get(id);
-        return stage==Stage.IDLE&&s!=null&&s.safe&&s.idle&&s.fresh();
+        // Reserve time for another poll before the unchanged 5 s expiry.
+        return stage==Stage.IDLE&&s!=null&&s.safe&&s.idle&&s.fresh()&&now()-s.earliest<=3500;
     }
     synchronized String activeCar(){return car;}
     synchronized boolean driving(){return stage==Stage.ARM||stage==Stage.RUN;}
@@ -177,12 +212,15 @@ final class DriveControl {
     synchronized String status(){return message;}
     synchronized void clear(){if(stage==Stage.IDLE)message="";}
     synchronized void pulse(){if(driving()&&now()-heartbeat<550)heartbeat=now();}
-    synchronized boolean begin(String id,boolean vary,boolean boost){
-        if(boost&&(!"V07".equals(id)||vary))return false;
-        if(!ready(id)||!monitoring)return false;
-        car=id;stage=Stage.ARM;variable=vary;fixed18=boost;
+    synchronized boolean begin(String id,Profile mode){
+        if(mode==null||!ready(id)||!monitoring)return false;
+        boolean pwm=mode==Profile.CONTINUOUS||mode==Profile.TEST;
+        if(pwm?maxPwm(id)==0:!"V10".equals(id))return false;
+        car=id;stage=Stage.ARM;profile=mode;
+        fixedPwm=maxPwm(id);
+        notifyAll();
         step=target=0;after=lastIssue=0;started=heartbeat=now();
-        record(id+" start vary="+vary+" fixed18="+fixed18);
+        record(id+" start profile="+profile+" fixedPwm="+fixedPwm+" maxAgeMs="+(started-samples.get(id).earliest));
         message=id+" 正在申请驱动授权";
         return true;
     }
@@ -192,7 +230,11 @@ final class DriveControl {
         if(s==null)return faults.getOrDefault(car,"未收到车辆上报");
         if(!s.fresh())return faults.getOrDefault(car,"上报过期");
         if(!s.safe)return "车辆联锁状态不符";
-        if(car.equals("V07")&&!fixed18&&s.speed>14)return "PWM 超出当前档位";
+        if(profile==Profile.TEST&&stage==Stage.RUN&&t-runAt>=TEST_MS)return "起转测试结束";
+        if(fixedPwm>0&&s.speed!=0){
+            if(stage==Stage.ARM)return "授权期间已有驱动输出";
+            if(s.speed!=fixedPwm)return "PWM 与所选档位不符";
+        }
         return null;
     }
     private synchronized boolean valid(){
@@ -200,8 +242,11 @@ final class DriveControl {
     }
     private void issue(String name,JSONObject args){
         String id=car;
+        long previous=lastIssue;
         lastIssue=now();
         final long issued=lastIssue;
+        if(stage==Stage.RUN&&!id.equals("V10"))
+            record(id+" issue "+name+" gapMs="+(previous==0?0:issued-previous)+" pending="+pending.size());
         pending.add(move.submit(()->{
             try{
                 if(!valid())return "已撤销";
@@ -288,8 +333,11 @@ final class DriveControl {
             }
             stage=Stage.RUN;runAt=t;lastIssue=0;
         }
-        high=variable&&((t-runAt)/8000)%2==1;
-        message=car+" 实车巡检 · "+s.text+" · 剩余 "+(60-(t-started)/1000)+" 秒";
+        boolean high=profile==Profile.VARIABLE&&((t-runAt)/8000)%2==1;
+        long left=60000-(t-started);
+        if(profile==Profile.TEST)left=Math.min(left,TEST_MS-(t-runAt));
+        message=car+" · "+s.text
+                +" · 剩余 "+((left+999)/1000)+" 秒";
         if(clean){
             if(!s.enabled){stop("引擎关闭");return;}
             if(!pending.isEmpty()||s.earliest<=after)return;
@@ -303,12 +351,15 @@ final class DriveControl {
         if(repair&&(!s.enabled||!s.armed)){stop("车端撤销授权");return;}
         // A zero output may require braking. Use the later bound here, unlike positive confirmations.
         if(s.latest>runAt+1500&&s.speed==0){stop("运动上报归零");return;}
-        if(lastIssue!=0&&t-lastIssue>=(repair?500:1000)){stop("续令超时");return;}
-        if(pending.size()<2&&(lastIssue==0||t-lastIssue>=(repair?190:380))){
-            if(repair){
-                int duty=high?16:12;
-                issue("Drive",obj("taskId",0,"left",duty,"right",duty));
-            }else issue("MoveCtrl",obj("direction","FORWARD","pwmPct",fixed18?18:high?14:10,"leaseMs",1000));
+        int lease=repair?500:1000;
+        if(lastIssue!=0&&t-lastIssue>=lease){
+            record(car+" renewal gapMs="+(t-lastIssue)+" leaseMs="+lease+" pending="+pending.size());
+            stop("续令超时");return;
+        }
+        // Keep two in-flight requests at most. Never replay a missed renewal.
+        if(lastIssue==0||renewalDue(repair,t-lastIssue,pending.size())){
+            if(repair)issue("Drive",obj("taskId",0,"left",fixedPwm,"right",fixedPwm));
+            else issue("MoveCtrl",obj("direction","FORWARD","pwmPct",fixedPwm,"leaseMs",lease));
         }
     }
     void closeForTest(){guard.shutdownNow();move.shutdownNow();brake.shutdownNow();}

@@ -36,7 +36,7 @@ const StationWeather=(()=>{
       const row=rows.find(r=>r.number&&keys.includes(r.key)&&within(+r.value,min,max));
       if(row)return {value:row.value,source:row.preview?'网关模拟':row.car+' 上报',at:row.at,car:row.car};
       const value=sample?.values[i];
-      return value==null?{value:'—',source:'暂无数据'}:{value,source:i===2?'气象估算 · DNI':'气象估算',estimated:true,at:sample.at};
+      return value==null?{value:'—',source:'暂无数据'}:{value,source:i===2?'气象 · DNI':'气象',estimated:true,at:sample.at};
     });
   }
 

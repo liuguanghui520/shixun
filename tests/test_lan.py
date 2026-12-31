@@ -142,6 +142,22 @@ class LanTest(unittest.TestCase):
         self.store.updated -= 4
         self.assertFalse(read()["fresh"])
 
+    def test_environment_follows_fleet_with_independent_sample_time(self):
+        self.store.positions_only = True
+        now = st.now_ms()
+        devices = [dict(id=car, status="fresh", at=now, values=[None]*3) for car in ("V02","V07","V10")]
+        readings = [dict(source="weather", at=now-900000, value=v) for v in (-6.7,58,0)]
+        monitor = dict(devices=devices, environment=readings, point="敦煌")
+        self.store.exchange(dict(self.frame, monitor=monitor))
+        read = lambda: self.store.read("/station/fleet", {"monitor":"1"})
+        self.assertEqual(read()["monitor"]["environment"], readings)
+        readings[0].update(source="V02", at=now-6100)
+        readings[1].update(at=now-1800001)
+        self.store.exchange(dict(self.frame, monitor=monitor))
+        self.assertEqual(read()["monitor"]["environment"], [None, None, readings[2]])
+        self.store.updated -= 4
+        self.assertNotIn("monitor", read())
+
     def test_live_fleet_is_read_only_and_fresh(self):
         self.store.positions_only=True
         self.store.exchange(self.frame)

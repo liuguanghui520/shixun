@@ -97,7 +97,7 @@ final class OrdersPage extends LinearLayout {
         if(!external.isEmpty()){
             JSONObject car=Views.car(host.data,external);
             String location=host.data.has("dashboardFleet")?String.format(Locale.CHINA,
-                    "\n估算位置  %.1f m，%.1f m  ·  %s",car.optDouble("x"),car.optDouble("y"),screen.status()):"";
+                    "\n地图坐标  %.1f m，%.1f m  ·  %s",car.optDouble("x"),car.optDouble("y"),screen.status()):"";
             vehicleInfo.setText(name(external)+"    "+host.drive.label(external)+location);
         }
         if(!initialized||book!=screen.orders){

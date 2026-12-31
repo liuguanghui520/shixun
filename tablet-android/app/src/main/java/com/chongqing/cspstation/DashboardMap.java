@@ -40,7 +40,7 @@ final class DashboardMap {
         return monitor==null?"请更新联调大屏":"大屏已同步";
     }
     String status(){
-        return fresh()?"64 辆 · 位置估算":notice;
+        return fresh()?"64 辆 · 已同步":notice;
     }
     void close(){worker.shutdownNow();}
     void display(WorkRoute route,String id,double progress,boolean preview){

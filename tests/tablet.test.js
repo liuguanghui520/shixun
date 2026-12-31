@@ -70,3 +70,53 @@ test('tablet receives all dashboard orders but no notes or event text',()=>{
   });
   assert.deepEqual(s,snapshot);
 });
+
+test('LAN monitor uses the displayed sample including negative temperature and zero DNI',()=>{
+  const weather=require('../weather'),sample={at:1798714800000,values:[-6.7,58,0]};
+  const send=rows=>Tablet.monitor([],[],rows,'敦煌',null,null,sample).environment;
+  const readings=weather.readings([],sample);
+  const expected=sample.values.map(value=>({source:'weather',at:sample.at,value}));
+  assert.deepEqual(send(readings),expected);
+  const older=readings.map(({at,...r})=>r);
+  assert.deepEqual(send(older),expected);
+  older[0].value=-5;
+  assert.equal(send(older)[0],null);
+  const sensor={key:'环境温度 ℃',value:21.4,number:true,at:sample.at+10000,car:'V02'};
+  assert.deepEqual(send(weather.readings([sensor],sample))[0],{source:'V02',value:21.4,at:sensor.at});
+  assert.deepEqual(send(weather.readings([],null)),[null,null,null]);
+});
+
+test('live routes ignore tablet timing, preview remains animated',()=>{
+  for(const id of ['V02','V07','V10']){
+    const display=Tablet.presentation(),c={id,telemetry:true,pose:{x:3,y:4,deg:90}};
+    const data={car:id,path:[[0,0],[10,0]],progress:.8,session:'live',preview:false};
+    display.receive(data,1000);
+    const drawn=display.draw(c,1100);
+    assert.deepEqual(drawn.pose,c.pose);
+    assert.ok(display.pathFor(c,1100));
+    assert.equal(display.pathFor(c,3000),undefined);
+    display.receive({...data,session:'demo',preview:true},1200);
+    assert.equal(display.draw(c,1300).pose.x,8);
+    assert.equal(display.draw(c,3300),c);
+  }
+});
+
+test('a live cloud vehicle moves in both views and keeps its last pose on route release',()=>{
+  for(const id of ['V02','V07','V10']){
+    const {s,r}=setup(),c=r.car(id),display=Tablet.presentation();
+    c.telemetry=true;
+    const before={...c.pose};
+    assert.ok(r.follow(c,4,0,.25));
+    assert.notDeepEqual(c.pose,before);
+    const {x,y}=c.pose;
+    const data={car:id,path:[[x,y],[x+1,y],[x+1,y+4]],progress:.9,session:'live',preview:false};
+    display.receive(data,1000);
+    r.follow(c,4,0,.5,display.pathFor(c,1100));
+    display.receive(data,1200);
+    assert.equal(display.draw(c,1200).index,2);
+    assert.equal(c.pose.x,x+1);
+    assert.equal(c.pose.y,y+1);
+    display.receive(null);
+    assert.equal(Tablet.frame(site,s,'client',display).cars.find(o=>o.id===id).y,y+1);
+  }
+});

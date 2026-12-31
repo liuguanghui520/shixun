@@ -63,21 +63,44 @@ function patrol(pwm=25,at=now){
       fields:{'运动标志':1,'急停标志':0,'驱动占空比 %':pwm,'风速 m/s':9}}]}]};
 }
 
-test('takeover follows an already moving V07 on the first shadow, without replay or expiry extension',()=>{
-  const read=motionReader('V07'),first=patrol();
-  assert.equal(read(first,now).motion.speed,2);
-  first.now+=1000;
-  assert.equal(read(first,first.now).motion.until,now+2500);
-  assert.equal(motionReader("V07")(first,now+2500).motion,undefined);
-  assert.equal(read(patrol(75,now+1500),now+1500).motion.speed,6);
-  assert.equal(read(patrol(0,now+2000),now+2000).motion,undefined);
-  assert.equal(read(first,now+2001).motion,undefined);
-  assert.equal(read(null,now+2002).motion,undefined);
-  assert.equal(read(patrol(50,now+3000),now+3000).motion.speed,4);
-  assert.equal(motionReader('V07')(first,now+6000).motion,undefined);
+test('V07 shows PWM without inventing speed, even for high duty or repeated reports',()=>{
+  const read=motionReader('V07');
+  for(const pwm of [10,18,22,75,100]){
+    const data=patrol(pwm);
+    assert.equal(read(data,now).motion,undefined);
+    assert.equal(read(data,now).output,'PWM '+pwm+'%');
+  }
+  assert.equal(read(patrol(0),now).output,undefined);
+  assert.equal(read(patrol(22,now+1000),now+1000).output,'PWM 22%');
+  assert.equal(read(patrol(),now+1001).output,undefined);
+  assert.equal(read(patrol(22,now+1000),now+7000).output,undefined);
 });
 
-test('only valid, moving V07 shadows provide continuous motion',()=>{
+test('live PWM follows only authorized high output and never renews from cached samples',()=>{
+  for(const id of ['V02','V07']){
+    const read=motionReader(id),repair=id==='V02',data=repair?report(1):patrol(60);
+    delete data.control;
+    data.readOnly=true;
+    const fields=data.cars[0].services[0].fields;
+    if(repair)fields['左轮PWM']=fields['右轮PWM']=40;
+    const end=now+(repair?3500:2500);
+    assert.equal(read(data,now).motion.speed,repair?3.2:4.8);
+    data.now=end-1;
+    assert.equal(read(data,end-1).motion.until,end);
+    assert.equal(read(data,end).motion,undefined);
+    fields['运动标志']=0;
+    assert.equal(read(data,end-1).motion,undefined);
+    fields['运动标志']=1;
+    fields['急停标志']=1;
+    assert.equal(read(data,end-1).motion,undefined);
+    fields['急停标志']=0;
+    if(repair)fields['行驶授权状态']=0;
+    else data.cars[0].status='offline';
+    assert.equal(read(data,end-1).motion,undefined);
+  }
+});
+
+test('only valid V07 shadows show drive output',()=>{
   for(const mutate of [
     d=>d.testDevice=true,d=>d.source='demo',d=>d.readOnly=false,d=>d.control={vehicle:'V02'},
     d=>d.cars[0].status='stale',d=>d.cars[0].id='V10',
@@ -88,22 +111,23 @@ test('only valid, moving V07 shadows provide continuous motion',()=>{
   ]){
     const data=patrol(),svc=data.cars[0].services[0];
     mutate(data,svc,svc.fields);
-    assert.equal(motionReader('V07')(data,now).motion,undefined,String(mutate));
+    assert.equal(motionReader('V07')(data,now).output,undefined,String(mutate));
   }
 });
 
-test('repair requires drive authorization and uses signed wheel outputs',()=>{
+test('V02 displays authorized signed PWM without assuming translation or rotation',()=>{
   const d=report(1),f=d.cars[0].services[0].fields,read=motionReader('V02');
   d.readOnly=true;
   delete d.control;
   f['左轮PWM']=-50;
   f['右轮PWM']=-50;
-  assert.equal(read(d,now).motion.speed,-4);
-  f['左轮PWM']=50;
-  assert.equal(read(d,now).motion.speed,0);
-  assert.equal(read(d,now).motion.turn,45);
-  f['行驶授权状态']=0;
   assert.equal(read(d,now).motion,undefined);
+  assert.equal(read(d,now).output,'PWM -50/-50%');
+  f['左轮PWM']=50;
+  assert.equal(read(d,now).motion,undefined);
+  assert.equal(read(d,now).output,'PWM 50/-50%');
+  f['行驶授权状态']=0;
+  assert.equal(read(d,now).output,undefined);
 });
 
 test('cleaner follows only its own fresh cockpit speed in km/h',()=>{

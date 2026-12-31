@@ -46,14 +46,15 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const manual=computed(()=>sim.units?.find(c=>c.manual));
   const keyboard=ref('');
   const gateway=bindGateway(manual,runner,auth,keyboard,onShadow);
-  // These three poses are estimates from fresh shadows only. They never generate commands.
-  const readers=new Map(defaults.map(id=>[id,motionReader(id)])),cloudMotion=new Map();
+  const outputs=reactive(new Map());
+  const readers=new Map(defaults.map(id=>[id,motionReader(id)])),cloudMotion=reactive(new Map());
   function followReports(data){
-    cloudMotion.clear();
+    cloudMotion.clear();outputs.clear();
     if(!live||!data?.readOnly||data.control)return;
     for(const [id,read] of readers){
       const result=read(data);
       if(result.motion)cloudMotion.set(id,result.motion);
+      if(result.output)outputs.set(id,result.output);
     }
   }
   const driver=computed(()=>unit.value?.manual&&!unit.value.fault&&!sim.paused&&!gateway.emergency?unit.value:null);
@@ -66,14 +67,17 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const current=computed(()=>runner.current(unit.value)),queue=computed(runner.queue);
   const openOrders=computed(()=>sim.orders.filter(o=>['active','pending','help'].includes(o.status)));
   function vehicleStatus(c){
-    if(showing.value?.car===c.id&&!c.manual&&!c.fault)
-      return (showing.value.preview?'路线预演':'台架联动')+' · '+Math.floor(showing.value.progress*100)+'%';
+    if(showing.value?.car===c.id&&!c.manual&&!c.fault){
+      if(showing.value.preview)return '路线预演 · '+Math.floor(showing.value.progress*100)+'%';
+      return cloudMotion.get(c.id)?.label||'等待驱动';
+    }
     if(c.manual){
       if(keyboard.value)return '键盘 · '+keyboard.value;
       if(c.fault)return '故障停车';
       if(gateway.emergency)return '急停';
       if(gateway.motion)return gateway.blocked?'接管 · 受阻':'接管 · 云端同步';
     }
+    if(!c.fault&&outputs.has(c.id))return outputs.get(c.id);
     return Patrol.status(c);
   }
   const stage=computed(()=>sim.paused?'已暂停':unit.value?vehicleStatus(unit.value):'');
@@ -335,7 +339,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       markers:markers.value,light:!live?sim.env.light:envValues.value[2]==='—'?680:Math.min(1500,Math.max(0,+envValues.value[2]))});
   }
   const readMonitor=()=>Tablet.monitor(cars.value,liveRows.value,envReadings.value,
-    weather?.selected?.name||'自定义气象点',canFault.value,inspection.value);
+    weather?.selected?.name||'自定义气象点',canFault.value,inspection.value,weather?.sample);
   function onDisplay(data,changed){
     const was=showing.value;
     showing.value=data||null;
@@ -343,7 +347,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       focusId.value=data.car;
       showPath.value=true;
       sync();camera('route');
-      message(data.car+(data.preview?' · 路线预演':' · 台架联动'));
+      message(data.car+(data.preview?' · 路线预演':' · 实车联动'));
     }else if(was||data)sync();
   }
   Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync,backgroundStep,live?readMonitor:null,display,onDisplay));
@@ -375,7 +379,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!resetDialog.value?.open)open('')});
   let last=0,frameId;
-  const advancing=computed(()=>!sim.paused&&(!!keyboard.value||!!gateway.motion||sim.working||sim.units.some(c=>c.phase!=='idle')));
+  const advancing=computed(()=>!sim.paused&&(!!keyboard.value||!!gateway.motion||cloudMotion.size>0||sim.working||sim.units.some(c=>c.phase!=='idle')));
   function advance(now,background){
     const dt=Math.max(0,Math.min(background?1.2:.25,(now-last)/1000));
     last=now;
@@ -388,7 +392,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       for(const [id,m] of cloudMotion){
         const c=runner.car(id);
         if(Date.now()>=m.until)cloudMotion.delete(id);
-        else if(!c.manual)runner.follow(c,m.speed,m.turn,Math.min(.25,dt));
+        else if(!c.manual)runner.follow(c,m.speed,m.turn,Math.min(.25,dt),display?.pathFor(c));
       }
       runner.tick(dt);
       if(background)return;

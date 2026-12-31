@@ -120,6 +120,7 @@ final class IoTCloud implements DriveControl.Transport {
             if(body!=null)post(c,body,valid);
             int code=c.getResponseCode();
             if(code==401){synchronized(this){if(current.equals(token))token=null;}}
+            if(code==429)throw new Failure("云端限流 (429)");
             if(code!=200)throw new Failure("IoTDA HTTP "+code);
             JSONObject result=read(c);
             if(body==null&&!ids.getString(car).equals(result.optString("device_id")))throw new Failure("设备不匹配");

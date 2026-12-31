@@ -10,8 +10,8 @@ android {
         applicationId 'com.chongqing.cspstation.cloud'
         minSdkVersion 30
         targetSdkVersion 32
-        versionCode 17
-        versionName '1.6.1-cloud'
+        versionCode 22
+        versionName '1.6.6-cloud'
         resConfigs 'zh'
     }
     compileOptions {

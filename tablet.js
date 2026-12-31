@@ -7,7 +7,7 @@ const Tablet = (() => {
     V07:['巡检圈次','驱动占空比 %','风速 m/s'],
     V10:['水位 %','水压 MPa','清洁剂 %']
   };
-  function monitor(cars,rows,readings,point,fault,inspection){
+  function monitor(cars,rows,readings,point,fault,inspection,sample){
     const devices=ids.map(id=>{
       const car=cars.find(c=>c.id===id&&!c.preview);
       const status=car?.viewStatus||'waiting';
@@ -17,8 +17,14 @@ const Tablet = (() => {
       });
       return {id,status,at:car?.services.find(s=>s.id!=='SmartCockpit')?.at||0,values};
     });
-    const environment=readings.map(r=>!r.at||r.source==='网关模拟'?null:
-      {value:+r.value,at:r.at,source:r.estimated?'weather':r.car});
+    // Older weather.js versions omitted timestamps on the display rows.
+    // Only recover one from the same model sample, never from the fleet clock.
+    const environment=readings.map((r,i)=>{
+      if(r.source==='网关模拟'||r.value==null||r.value===''||!Number.isFinite(+r.value))return null;
+      const at=r.at??(r.estimated&&sample?.values[i]===r.value?sample.at:null);
+      const source=r.estimated?'weather':r.car;
+      return Number.isSafeInteger(at)&&at>0&&source?{value:+r.value,at,source}:null;
+    });
     return {devices,environment,point,fault:fault?.device,inspection};
   }
   // Publish only fields used by the read-only list. Never forward logs or free-form notes.
@@ -45,14 +51,22 @@ const Tablet = (() => {
           if(i)length+=Math.hypot(x-list[i-1][0],y-list[i-1][1]);
           return {x,y,length};
         });
-        active={session:data.session,route,length,car:data.car,preview:data.preview};
+        active={session:data.session,route,length,car:data.car,preview:data.preview,index:1};
       }
       active.from=changed?data.progress:value(now);
       active.at=now;active.to=data.progress;
       return changed;
     }
+    function visible(c,now){
+      return active&&now-active.at<2000&&active.car===c.id&&!c.manual&&!c.fault&&c.telemetry;
+    }
+    // A live overlay supplies geometry only. The gateway supplies all movement.
+    function pathFor(c,now=performance.now()){
+      if(visible(c,now)&&!active.preview)return active;
+    }
     function draw(c,now=performance.now()){
-      if(!active||now-active.at>=2000||active.car!==c.id||c.manual||c.fault||!c.telemetry)return c;
+      if(!visible(c,now))return c;
+      if(!active.preview)return {...c,route:active.route,index:active.index};
       const ratio=value(now),meters=ratio*active.length,route=active.route;
       let i=1;
       while(i<route.length-1&&route[i].length<=meters)i++;
@@ -60,7 +74,7 @@ const Tablet = (() => {
       return {...c,route,index:i,ratio,phase:'travel',pose:{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,
         deg:Math.atan2(b.x-a.x,b.y-a.y)*180/Math.PI}};
     }
-    return {receive,draw};
+    return {receive,draw,pathFor};
   }
   function frame(site,sim,client,display){
     return {client,mapVersion:site.version,cars:sim.units.map(c=>display?display.draw(c):c).map(c=>({

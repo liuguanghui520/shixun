@@ -126,8 +126,7 @@ final class RoutePanel {
         }
         if(rehearsing&&!host.screen.fresh())stopPreview();
         if(rehearsing||linked){
-            if(rehearsing||car.equals(host.drive.movingCar()))
-                progress+=Math.min(250,now-last)/(rehearsing?25000d:45000d);
+            if(rehearsing)progress+=Math.min(250,now-last)/25000d;
             last=now;
             if(rehearsing&&progress>1.08)stopPreview();
         }
@@ -139,7 +138,7 @@ final class RoutePanel {
         boolean usable=selected!=null&&selected.length>1;
         String label=points.size()+" 个作业点";
         if(linked||rehearsing)label=host.screen.displayError.isEmpty()?
-                (rehearsing?"预演 ":"联动 ")+(int)Math.min(100,progress*100)+"%":host.screen.displayError;
+                (linked?(car.equals(host.drive.movingCar())?"驱动中":"等待驱动"):"预演 "+(int)Math.min(100,progress*100)+"%"):host.screen.displayError;
         title.setText(label);
         for(int i=0;i<cars.length;i++){
             boolean on=DriveControl.IDS[i].equals(car);

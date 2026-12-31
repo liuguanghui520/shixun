@@ -332,8 +332,22 @@ const Patrol = (() => {
       if(!Number.isFinite(dt)||dt<=0||![-1,0,1].includes(forward)||![-1,0,1].includes(turn))return false;
       return follow(c,forward*8,turn*90,dt);
     }
-    function follow(c,speed,turn,dt){
+    function follow(c,speed,turn,dt,path){
       if(![speed,turn,dt].every(Number.isFinite)||dt<=0)return false;
+      if(path){
+        if(!c?.telemetry||c.manual||c.fault||s.paused||speed<=0)return false;
+        let remaining=speed*dt;
+        while(remaining>0&&path.index<path.route.length){
+          const next=path.route[path.index],length=dist(c.pose,next);
+          if(length<1e-6){path.index++;continue}
+          const deg=heading(c.pose,next);
+          if(move(c,next,remaining))return false;
+          c.pose.deg=deg;
+          if(remaining>=length)path.index++;
+          remaining-=length;
+        }
+        return true;
+      }
       return manualMove(c,speed*dt,turn*dt);
     }
     function arrive(c,phase){

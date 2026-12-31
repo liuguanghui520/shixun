@@ -61,7 +61,7 @@ function vehicleReadings(id,rows,following=false) {
       flag('CAN 在线','CAN 接收',inactive,'在线'),get('环境湿度') || get('风扇输出'),
       source && {label:'温度来源',display:source.display},get('剩余任务'),flag('车辆已启用','车辆状态','未启用','已启用')];
   } else if(id==='V07') {
-    items=following?[flag('运动标志','运动状态','静止','行驶中'),get('驱动占空比 %'),get('控制模式')]:
+    items=following?[flag('运动标志','驱动输出','关闭','开启'),get('驱动占空比 %'),get('控制模式')]:
       [get('巡检状态'),get('风速 m/s') || get('控制模式'),flag('巡检灯','巡检灯','关','开'),
       get('驱动占空比 %'),get('巡检圈次')];
   } else {
@@ -129,7 +129,7 @@ function contextOf(id,rows,preview) {
   }
   if (id==='V07' && value('巡检镜位')) return '镜位 · '+value('巡检镜位');
   if (id==='V10' && value('水泵')!=null) return '水泵 · '+value('水泵');
-  if (value('运动标志')!=null) return +value('运动标志')?'行驶中':'静止';
+  if (value('运动标志')!=null) return +value('运动标志')?'驱动中':'静止';
   return rows.length ? rows.length+' 项字段' : '—';
 }
 function graph(data,now) {
@@ -236,7 +236,7 @@ createApp({
     const blocks=computed(()=>active.value.services.map(s=>({...s,items:filtered.value.filter(e=>e.service===s.id)})).filter(s=>s.items.length));
     Vue.watch(()=>cars.value[0].viewStatus,status=>{if(status!=='fresh')resetJog()});
     function select(id){chosen.value=id;choice.value='';query.value=''}
-    function clear(){resetJog();control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
+    function clear(){screen.followReports(null);resetJog();control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
     function receive(data) {
       if(!['demo','cloud','can'].includes(data.source)||!Number.isFinite(data.now)||!Array.isArray(data.cars)) throw Error();
       // Offline launchers remain usable in a new page, but never replace an active board session.
