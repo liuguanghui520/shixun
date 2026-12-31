@@ -1,6 +1,37 @@
 # HELIOS TWIN · 光热电站数字孪生大屏
 
-Vue 3 和 Three.js 展示全站 25,594 面定日镜。场景中的多车运动由本地仿真生成。车辆只读服务用于核对华为云上报的设备状态。
+大屏用 Vue 3 管理 25,594 面定日镜、仿真车队和工单。三维画面自动选择团结引擎（Unity WebGPU）或 Three.js。车辆只读服务用于核对华为云上报的设备状态。
+
+## 启动大屏与选择渲染引擎
+
+**无需为 Unity 另开端口。** 安装 Python 3.10 或更高版本，按数据来源选择一个入口。两种渲染引擎都从当前大屏的地址加载，切换视角不会刷新页面，场区概览、设备管理、车辆管理、工单和筛选共用同一份状态。
+
+| 用途 | Windows 启动文件 | 默认地址 |
+| --- | --- | --- |
+| 本地仿真 | [start-gpu.cmd](start-gpu.cmd) | [http://127.0.0.1:8080/](http://127.0.0.1:8080/) |
+| 华为云联调 | [backend/start.cmd](backend/start.cmd) | [http://127.0.0.1:8081/?live=1](http://127.0.0.1:8081/?live=1) |
+
+**本机没有团结构建**时，直接启动即可。默认使用 Three.js，WebGL 2 硬件加速不可用时显示二维图。联调前请按下方章节配置车辆服务。联调使用的 `5286` 仅提供车辆只读数据，与三维渲染无关。
+
+### 队友配置团结引擎
+
+1. 准备本项目兼容的团结引擎 WebGPU 导出包。已验证的版本是 `0a907e23a13d93d4`。找到同时包含 `webgpu.loader.js`、`webgpu.framework.js`、`webgpu.wasm`、`webgpu.data` 的 **Build 目录**。四个文件应来自同一次构建，使用未压缩版本。只安装 Unity 或团结编辑器无法提供这些文件。开发构建带有 `Not for release` 标记，仓库不分发构建文件。
+2. 在本项目根目录打开 PowerShell，按实际路径修改下方命令并运行一次。若 `shixun` 和 `simulation` 在同一目录下，可直接使用这个示例。
+
+   ```powershell
+   Set-Content -Encoding UTF8 -Path .\tuanjie\build.path -Value '..\simulation\CSP-WebGPU-Team\build\cinema\0a907e23a13d93d4\Build'
+   ```
+
+   `tuanjie/build.path` 只写一行本机目录，可填绝对路径或相对项目根目录的路径。也可省略这个配置文件，把四个文件直接放在 `tuanjie/0a907e23a13d93d4/` 下。配置文件优先，两者均已加入 Git 忽略列表。
+3. 用上表的入口启动，在启用硬件加速的新版 Edge 或 Chrome 打开大屏。已启动的页面刷新即可。无需运行 Unity 的 Build And Run，也无需打开导出包的 HTML。点击 **通信诊断**，看到 **团结引擎 · WebGPU** 即表示加载成功。可在 **系统设置 → 团结引擎光影设置** 调整画质。
+
+当前团结构建提供预设机位。**全景、全站、吸热塔** 优先使用团结引擎。**车队、跟随、设备定位、路线、机械臂、俯视和二维图** 需要仿真坐标或交互图层，自动使用原有场景。关闭平移并启用全部图层后，点全景即可回到高精度画面。团结展示机位中的车辆是预设模型，实际仿真位置以交互视图和车辆卡片为准。
+
+### 检查加载问题
+
+- 在当前大屏的同一地址打开 `/tuanjie/available`，例如 [本地仿真检测](http://127.0.0.1:8080/tuanjie/available) 或 [联调检测](http://127.0.0.1:8081/tuanjie/available)。返回 `true` 表示服务已找到全部四个文件。返回 `false` 时，检查路径是否直接指向文件所在目录、文件名是否匹配、文件是否完整。
+- 文件齐全但仍显示 Three.js 时，先点 **全景**，再检查 **通信诊断**、浏览器 WebGPU 支持和显卡驱动。引擎初始化失败、超时或设备中断时，大屏自动回退。排查后刷新即可重试。
+- 默认无需加参数。临时使用 Three.js 可打开 `/?engine=three`，联调用 `/?live=1&engine=three`。旧链接 `?engine=tuanjie` 仍可用。移除参数即可恢复自动选择。
 
 ## 华为云车辆联调
 
@@ -33,7 +64,7 @@ Vue 3 和 Three.js 展示全站 25,594 面定日镜。场景中的多车运动�
 
 Windows 安装 Python 3.10 或更高版本后，双击 [start-gpu.cmd](start-gpu.cmd)。脚本启动仅监听本机的 Web 服务，用独立的浏览器配置目录打开 Edge 或 Chrome 并请求高性能 GPU。默认地址为 [本机大屏](http://127.0.0.1:8080/)，端口已占用时以启动窗口打印的地址为准。按 Ctrl+C 停止该服务。
 
-在 **通信诊断** 查看 WebGL 2 实际使用的显卡。若显示集显，可在 Windows 的“设置 → 系统 → 屏幕 → 显示卡”中将浏览器设置为高性能后重新启动。浏览器还需要支持 DecompressionStream。无法获得硬件加速时，场景退回二维图。
+使用 Three.js 时，在 **通信诊断** 查看 WebGL 2 实际使用的显卡。若显示集显，可在 Windows 的“设置 → 系统 → 屏幕 → 显示卡”中将浏览器设置为高性能后重新启动。浏览器还需要支持 DecompressionStream。无法获得硬件加速时，场景退回二维图。
 
 也可在项目根目录手动启动静态服务并自行打开页面。
 
@@ -124,13 +155,9 @@ python -B start_gpu.py --port 8080 --no-browser
 ## 回归测试
 
 ```powershell
-node --test tests/dispatch.test.js tests/fleet.test.js tests/gateway.test.js tests/keyboard.test.js tests/weather.test.js
+node --test tests/dispatch.test.js tests/fleet.test.js tests/gateway.test.js tests/keyboard.test.js tests/weather.test.js tests/renderer.test.js tests/service-tools.test.js
 python -B -m unittest discover -s tests
 python -B -m unittest discover -s backend
 ```
-
-## 可选的团结引擎视图
-
-`tuanjie/` 保留大屏的 WebGPU 播放器界面。当前开发构建带有 `Not for release` 标记，未随仓库分发。若有可用的对应构建，可在本地将 `webgpu.loader.js`、`webgpu.framework.js`、`webgpu.wasm` 和 `webgpu.data` 放进 `tuanjie/0a907e23a13d93d4/`，用 [WebGPU 入口](http://127.0.0.1:8080/?engine=tuanjie) 查看。加载失败会切回 Three.js。
 
 第三方库的许可见 [Vue](Vue-LICENSE.txt) 和 [Three.js](scene/THREE-LICENSE.txt)。

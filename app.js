@@ -154,26 +154,13 @@ createApp({
   setup() {
     const options = new URLSearchParams(location.search);
     const live = options.get('live') === '1';
-    const engine=options.get('engine')==='tuanjie';
-    // Only the separate engine view uses fixed vehicle positions.
-    const sceneUrl = engine ? './tuanjie/index.html' : './scene/index.html?dashboard=1&fleet=1&v=motion1';
-    const scene=ref(null);
-    function focusScene(id) {
-      if(engine)scene.value?.contentWindow?.postMessage({type:'focusVehicle',id},location.origin);
-      else screen.camera('object',id);
-    }
-    function onSceneLoad() { if(engine&&chosen.value) focusScene(chosen.value) }
     const testDevice=ref(false),source=ref(''),ready=ref(false),state=ref([]),error=ref(''),needCode=ref(false),code=ref(''),paired=ref(false),busy=ref(false);
     const tick=ref(Date.now()),query=ref(''),chosen=ref(''),choice=ref(''),history=ref(new Map());
     const control=ref(null);
     const jog=ref(null), trail=ref([]);
-    let jogFastUntil=0, jogSequence=null, previewing=false;
-    function haltPreview(){
-      if(previewing)scene.value?.contentWindow?.postMessage({type:'jog02',speed:0},location.origin);
-      previewing=false;
-    }
+    let jogFastUntil=0, jogSequence=null;
     function resetJog(){
-      haltPreview();jog.value=null;trail.value=[];jogSequence=null;jogFastUntil=0;
+      jog.value=null;trail.value=[];jogSequence=null;jogFastUntil=0;
     }
     function updateJog(data) {
       const ctrl=control.value, m=ctrl?.motion;
@@ -182,22 +169,16 @@ createApp({
         ![m.x,m.y,m.heading,m.at].every(Number.isFinite)||Math.abs(m.x)>5000||Math.abs(m.y)>5000||
         !['','前进','后退','左转','右转'].includes(m.direction)) {resetJog();return}
       if(car.status!=='fresh'||svc?.stale!==false||!Number.isFinite(svc.at)||data.now-svc.at>6000||data.now<svc.at){
-        haltPreview();jog.value=null;return;
+        jog.value=null;return;
       }
       if(ctrl.busy||f['行驶授权状态']===1)jogFastUntil=Date.now()+2400;
       if(jogSequence!==null&&m.seq<jogSequence)resetJog();
-      const changed=jogSequence!==null&&m.seq>jogSequence;
       const moving=!!(m.seq&&data.now>=m.at&&data.now-m.at<500&&f['运动标志']===1&&f['行驶授权状态']===1&&
         f['左轮PWM']===m.left&&f['右轮PWM']===m.right&&f['急停标志']===0);
       if(jogSequence!==m.seq){
         trail.value=[...trail.value.slice(-18),{x:m.x,y:m.y}];
         jogSequence=m.seq;
       }
-      if(engine&&changed&&moving&&m.left===16&&m.right===16&&(chosen.value||'V02')==='V02'){
-        scene.value?.contentWindow?.postMessage({type:'jog02',speed:9,ms:Math.min(420,500-(data.now-m.at))},location.origin);
-        previewing=true;
-      }
-      if(!moving)haltPreview();
       const points=trail.value;
       const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x));
       const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
@@ -254,7 +235,7 @@ createApp({
     const filtered=computed(()=>entries.value.filter(r=>(r.key+' '+r.service).toLowerCase().includes(query.value.toLowerCase())));
     const blocks=computed(()=>active.value.services.map(s=>({...s,items:filtered.value.filter(e=>e.service===s.id)})).filter(s=>s.items.length));
     Vue.watch(()=>cars.value[0].viewStatus,status=>{if(status!=='fresh')resetJog()});
-    function select(id,move=true){chosen.value=id;choice.value='';query.value='';if(move)focusScene(id)}
+    function select(id){chosen.value=id;choice.value='';query.value=''}
     function clear(){resetJog();control.value=null;state.value=[];history.value.clear();source.value='';ready.value=false;offset=0;tick.value=Date.now()}
     function receive(data) {
       if(!['demo','cloud','can'].includes(data.source)||!Number.isFinite(data.now)||!Array.isArray(data.cars)) throw Error();
@@ -321,9 +302,9 @@ createApp({
     setInterval(()=>{if(!document.hidden && jog.value && (Date.now()<jogFastUntil || jog.value.seq===0&&control.value?.busy))poll()},160);
     setInterval(()=>{if(!document.hidden && jog.value && Date.now()>=jogFastUntil)poll()},650);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick.value=Date.now()+offset;poll()}});
-    const screen=workspace({scene,live,engine,cars,select,active,onShadow:live?receive:null,auth:{get:()=>secret,set:value=>{secret=value}}});
+    const screen=workspace({renderer:stationRenderer(options.get('engine')),live,cars,select,onShadow:live?receive:null,auth:{get:()=>secret,set:value=>{secret=value}}});
     poll();
-    return {...screen,live,sceneUrl,scene,jog,receipt,onSceneLoad,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
+    return {...screen,live,jog,receipt,source,sourceText,labels,ready,error,needCode,code,busy,pair,paired,forget,poll,clockText,dateText,cars,chosen,select,fresh,active,format,
       configured,connectionText,metric,chart,numeric,choice:computed({get:()=>metric.value?.token||"",set:v=>choice.value=v}),query,filtered,entries,blocks,readings,fullscreenAvailable:document.fullscreenEnabled,toggleFullscreen};
   }
 }).component('glyph',{props:['name'],template:'<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true" v-html="paths[name]"></svg>',setup:()=>({paths:icons})}).mount('#app');

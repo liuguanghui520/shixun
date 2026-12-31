@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+PLAYER = Path("tuanjie/0a907e23a13d93d4")
+PLAYER_FILES = ("webgpu.loader.js", "webgpu.framework.js", "webgpu.wasm", "webgpu.data")
 GPU_FLAGS = ["--force_high_performance_gpu", "--force-high-performance-gpu",
              "--use-angle=d3d11", "--enable-gpu"]
 
@@ -22,16 +24,45 @@ def gateway_origin(value):
     return url
 
 
+def player_build():
+    """An optional local path points at a trusted export, never a second server."""
+    config = ROOT / "tuanjie/build.path"
+    try:
+        folder = ROOT / PLAYER
+        if config.is_file():
+            directory = config.read_text(encoding="utf-8-sig").strip()
+            if not directory:
+                return None
+            folder = ROOT / directory
+        if all((folder / name).is_file() and (folder / name).stat().st_size for name in PLAYER_FILES):
+            return folder.resolve()
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 class Dashboard(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm",
+                      ".data": "application/octet-stream"}
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def list_directory(self, path):
         self.send_error(404)
 
+    def translate_path(self, path):
+        local = Path(super().translate_path(path))
+        # Only the four known filenames may be mapped outside the dashboard.
+        if local.parent == ROOT / PLAYER and local.name in PLAYER_FILES:
+            folder = player_build()
+            if folder:
+                return str(folder / local.name)
+        return str(local)
+
     def send_head(self):
         # Both the standalone and live dashboards must keep backend config private.
-        path = Path(self.translate_path(self.path)).resolve()
+        path = Path(super().translate_path(self.path)).resolve()
         static_root = path.parent == ROOT and path.suffix.lower() in {".html", ".js", ".css"}
         asset = (path.is_relative_to(ROOT / "scene") or path.is_relative_to(ROOT / "tuanjie"))
         if not (path == ROOT or static_root or
@@ -41,7 +72,17 @@ class Dashboard(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def do_GET(self):
-        if urlsplit(self.path).path != "/api/state":
+        path = urlsplit(self.path).path
+        if path == "/tuanjie/available":
+            body = b"true" if player_build() else b"false"
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path != "/api/state":
             return super().do_GET()
         origin = self.server.gateway
         if not origin:
