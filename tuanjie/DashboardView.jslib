@@ -2,7 +2,7 @@ mergeInto(LibraryManager.library, {
   CarTwinDashboardReady__sig: 'v',
   CarTwinDashboardReady: function () {
     var host = Module['carTwinInput'];
-    if (host && host.live()) host.emit('car-dashboard-ready', {mirrorFocus:true,routeView:true,fleetView:true,mirrorInteraction:true});
+    if (host && host.live()) host.emit('car-dashboard-ready', {mirrorFocus:true,routeView:true,fleetView:true,mirrorInteraction:true,facilityInteraction:true});
   },
   CarTwinDashboardFleetProjection__sig: 'vffff',
   CarTwinDashboardFleetProjection: function (x, y, east, north) {
@@ -13,5 +13,10 @@ mergeInto(LibraryManager.library, {
   CarTwinDashboardMirrorPicked: function (mirror) {
     var host = Module['carTwinInput'];
     if (host && host.live()) host.emit('car-dashboard-mirror-picked', {mirror:mirror});
+  },
+  CarTwinDashboardFacilityPicked__sig: 'vi',
+  CarTwinDashboardFacilityPicked: function (id) {
+    var host = Module['carTwinInput'];
+    if (host && host.live()) host.emit('car-dashboard-facility-picked', {id:UTF8ToString(id)});
   }
 });

@@ -87,6 +87,24 @@ def patch_source(path, replacements):
         path.write_text(code, encoding='utf-8')
 
 
+def bind_facility_ids(layout, items):
+    anchors = {}
+    for group in layout['pieces']:
+        for point in group['points']:
+            point.pop('dashboardId', None)
+            key = group['name'], point['x'], point['z']
+            if key in anchors:
+                raise ValueError(f'厂区模型坐标重复：{key}')
+            anchors[key] = point
+    for item in items:
+        if item['kind'] != 'facility':
+            continue
+        point = anchors.get((item['asset'], item['x'], item['y']))
+        if point is None or 'dashboardId' in point:
+            raise ValueError(f"厂区设备无唯一模型坐标：{item['id']}")
+        point['dashboardId'] = item['id']
+
+
 def prepare_project():
     if not PROJECT.exists():
         PROJECT.parent.mkdir(parents=True, exist_ok=True)
@@ -98,11 +116,19 @@ def prepare_project():
     assets = PROJECT / 'Assets'
     runtime = assets / 'CarRuntime'
     plugins = assets / 'Plugins' / 'WebGL'
+    layout_path = assets / 'Resources' / 'Works' / 'Layout.json'
+    layout = json.loads(layout_path.read_text(encoding='utf-8'))
+    site = (ROOT / 'scene' / 'site-data.js').read_text(encoding='utf-8').strip()
+    bind_facility_ids(layout, json.loads(site.removeprefix('window.CSP_SITE=').removesuffix(';'))['items'])
+    layout_text = json.dumps(layout, indent=2) + '\n'
+    if layout_text != layout_path.read_text(encoding='utf-8'):
+        layout_path.write_text(layout_text, encoding='utf-8')
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
     shutil.copyfile(HOST / 'DashboardMirrorView.cs', runtime / 'DashboardMirrorView.cs')
     shutil.copyfile(HOST / 'DashboardMirrorInteraction.cs', runtime / 'DashboardMirrorInteraction.cs')
+    shutil.copyfile(HOST / 'DashboardFacility.cs', runtime / 'DashboardFacility.cs')
     shutil.copyfile(HOST / 'DashboardRoute.cs', runtime / 'DashboardRoute.cs')
     shutil.copyfile(HOST / 'DashboardFleet.cs', runtime / 'DashboardFleet.cs')
     shutil.copyfile(HOST / 'DashboardRoute.shader', assets / 'Resources' / 'DashboardRoute.shader')
@@ -140,9 +166,12 @@ def prepare_project():
         ('            WashFeedback(dt);',
          '            if(dashboardService) DashboardWashFeedback();\n'
          '            else WashFeedback(dt);'),
-        ('                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);',
+        (('                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);\n'
+          '            // Escort',
+          '                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);\n'
+          '            if (DashboardMirrorInput) Site.DrawDashboardMirrorMarkers();\n            // Escort'),
          '                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);\n'
-         '            if (DashboardMirrorInput) Site.DrawDashboardMirrorMarkers();'),
+         '            if (DashboardObjectInput) Site.DrawDashboardMirrorMarkers();\n            // Escort'),
         ('            track?.Dispose();', '            DisposeDashboardRoute();\n            track?.Dispose();'),
     ))
     patch_source(runtime / 'TestField.cs', (
@@ -185,6 +214,31 @@ def prepare_project():
          'var surveyed=new Vector3(r.ReadSingle(),0,r.ReadSingle());\n'
          '                var p=dashboardSurvey?surveyed:DriveDSite.Position(j,surveyed);'),
         ('        routeGuide.Dispose();', '        DisposeDashboardMirrorMarkers();\n        routeGuide.Dispose();'),
+        ('works=new ElectricalWorks();', 'works=new ElectricalWorks(dashboardSurvey);'),
+        ('works.Draw(eye,planes,tier,Mode);', 'works.Draw(eye,planes,tier,Mode,DashboardFacilityId);'),
+    ))
+    patch_source(runtime / 'ElectricalWorks.cs', (
+        ('internal sealed class ElectricalWorks {', 'internal sealed partial class ElectricalWorks {'),
+        ('internal sealed class Batch {', 'internal sealed partial class Batch {'),
+        ('public float x=0,z=0; }', 'public float x=0,z=0; public string dashboardId; }'),
+        ('public ElectricalWorks(){', 'public ElectricalWorks(bool dashboardSurvey){'),
+        ('new Batch(plans[i]);', 'new Batch(plans[i],dashboardSurvey);'),
+        ('public Batch(Design design){', 'public Batch(Design design,bool dashboardSurvey){'),
+        ('models[i]=Read(r,plan.name+" L"+i,sign,i);', 'models[i]=Read(r,plan.name+" L"+i,sign,i,dashboardSurvey && i==2);'),
+        ('models[i]=pack.Read(plan.name+" L"+i);', 'models[i]=pack.Read(plan.name+" L"+i,dashboardSurvey && i==2);'),
+        ('internal Mesh Read(string title){', 'internal Mesh Read(string title,bool readable=false){'),
+        ('int lod=0){', 'int lod=0,bool readable=false){'),
+        ('int n,int ic){\n            mesh.subMeshCount=1;', 'int n,int ic,bool readable){\n            mesh.subMeshCount=1;'),
+        ('\n                    Finish(mesh,min,max,n,ic);', '\n                    Finish(mesh,min,max,n,ic,readable);'),
+        ('\n                Finish(mesh,min,max,n,ic);', '\n                Finish(mesh,min,max,n,ic,readable);'),
+        ('mesh.UploadMeshData(true);', 'mesh.UploadMeshData(!readable);'),
+        ('string shot,bool instanced,ref int instances)', 'string shot,string focusId,bool instanced,ref int instances)'),
+        ('bool featured=shot==plan.name && (i==0 || d<16);',
+         'bool featured=(focusId!=null && focusId==plan.points[i].dashboardId) || shot==plan.name && (i==0 || d<16);'),
+        ('public void Draw(Vector3 eye,Plane[] planes,int tier,string shot){',
+         'public void Draw(Vector3 eye,Plane[] planes,int tier,string shot,string focusId){'),
+        ('group.Draw(finish,eye,planes,tier,shot,instanced,ref instances);',
+         'group.Draw(finish,eye,planes,tier,shot,focusId,instanced,ref instances);'),
     ))
     patch_source(runtime / 'ServiceRig.cs', (
         ('public void Pose(Transform body,float time){\n        float step',

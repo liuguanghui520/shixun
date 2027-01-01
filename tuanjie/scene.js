@@ -19,9 +19,10 @@
   let observer, resizeTimer, startupTimer, controlFrame;
   let lastPose, pendingPose, poseTimer, nextPose = 0;
   let dashboardReady = false, dashboardFollowing = false, mirrorReady = false, mirrorId = null, mirrorFrame;
+  let facilityInteraction=false, facilityId=null, facilityFrame;
   let routeReady = false, dashboardRouting = false, routeFrame, routePath, routeDistances;
   let fleetReady=false, dashboardFleet=false, fleetFrame, dashboardVehicle=null;
-  let mirrorInteraction=false, mirrorMarkers, sentMarkers, lastMarkerData, mirrorPointer;
+  let mirrorInteraction=false, mirrorMarkers, sentMarkers, lastMarkerData, pickPointer;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
   function progress(value, text) {
@@ -58,7 +59,7 @@
   function size(force=false) {
     if (closed || !canvas.clientWidth || !canvas.clientHeight) return;
     const w=canvas.clientWidth, h=canvas.clientHeight, tier=+$('tier').value;
-    const interactive=flowF&&(dashboardFollowing||mirrorId!==null||dashboardFleet);
+    const interactive=flowF&&(dashboardFollowing||mirrorId!==null||facilityId!==null||dashboardFleet);
     const limit = (interactive?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
     const ratio = (interactive?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
     const scale = (budget?.scale??tierFactor) * Math.min(ratio,Math.sqrt(limit/(w*h)),4096/w,4096/h);
@@ -121,6 +122,13 @@
     mirrorFrame={x,y,width,height};
     send('SetDashboardMirror',{enabled:true,mirror:Number(id.slice(1)),...mirrorFrame});
   }
+  function setFacilityFrame(id,frame={x:.5,y:.5,width:1,height:1}){
+    if(!id||id!==facilityId||closed)return;
+    const {x,y,width,height}=frame;
+    if(facilityFrame?.x===x&&facilityFrame.y===y&&facilityFrame.width===width&&facilityFrame.height===height)return;
+    facilityFrame={x,y,width,height};
+    send('SetDashboardFacility',{enabled:true,id,frame:facilityFrame});
+  }
   function setRouteFrame(id,frame={x:.5,y:.5,width:1,height:1}) {
     if(!dashboardRouting||id!==dashboardVehicle||closed)return;
     const {x,y,width,height}=frame;
@@ -141,6 +149,7 @@
     const route=id==='dashboard-route'&&routeReady&&car;
     const follow=route||id==='dashboard-follow'&&dashboardReady&&car;
     const locate=id==='dashboard-mirror'&&mirrorReady&&/^H\d{5}$/.test(target);
+    const facility=id==='dashboard-facility'&&facilityInteraction&&/^[A-Z]\d{2}$/.test(target);
     const overview=id==='dashboard-fleet'&&fleetReady;
     const changingCar=target!==dashboardVehicle||model!==vehicle;
     if(dashboardFleet&&!overview){
@@ -169,6 +178,11 @@
       mirrorId=mirrorFrame=null;
       resetResolution();
     }
+    if(facilityId&&!facility){
+      send('SetDashboardFacility',{enabled:false});
+      facilityId=facilityFrame=null;
+      resetResolution();
+    }
     if(overview){
       view='normal';
       updateCamera();
@@ -185,6 +199,15 @@
       view='normal';
       updateCamera();
       setMirrorFrame(target,frame);
+      return;
+    }
+    if(facility){
+      if(!facilityId)resetResolution();
+      if(facilityId!==target)facilityFrame=null;
+      facilityId=target;
+      view='normal';
+      updateCamera();
+      setFacilityFrame(target,frame);
       return;
     }
     if (follow) {
@@ -223,12 +246,13 @@
   }
   window.stationPaused=value=>{
     frameHidden=value;
-    if(value)mirrorPointer=null;
+    if(value)pickPointer=null;
     updatePause();
   };
-  document.addEventListener('visibilitychange',()=>{mirrorPointer=null;updatePause();});
-  window.stationCamera=(id,target,frame,model)=>{mirrorPointer=null;panel(false);select(id,target,frame,model)};
+  document.addEventListener('visibilitychange',()=>{pickPointer=null;updatePause();});
+  window.stationCamera=(id,target,frame,model)=>{pickPointer=null;panel(false);select(id,target,frame,model)};
   window.stationMirrorFrame=setMirrorFrame;
+  window.stationFacilityFrame=setFacilityFrame;
   window.stationRouteFrame=setRouteFrame;
   window.stationFleetFrame=setFleetFrame;
   window.stationFleet=(...args)=>fleet.update(...args);
@@ -305,35 +329,37 @@
       panel(false);
     }
   });
-  function canPickMirror(){return mirrorInteraction&&shown&&!closed&&!frameHidden&&!document.hidden;}
-  function moved(e){return Math.hypot(e.clientX-mirrorPointer.x,e.clientY-mirrorPointer.y)>5;}
+  function canPick(){return mirrorInteraction&&shown&&!closed&&!frameHidden&&!document.hidden;}
+  function moved(e){return Math.hypot(e.clientX-pickPointer.x,e.clientY-pickPointer.y)>5;}
   canvas.addEventListener('pointerdown',e=>{
     panel(false);
-    mirrorPointer=canPickMirror()&&e.button===0&&e.isPrimary
+    pickPointer=canPick()&&e.button===0&&e.isPrimary
       ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
   });
   canvas.addEventListener('pointermove',e=>{
-    if(mirrorPointer?.id===e.pointerId&&moved(e))mirrorPointer=null;
+    if(pickPointer?.id===e.pointerId&&moved(e))pickPointer=null;
   });
   canvas.addEventListener('pointerup',e=>{
-    if(mirrorPointer?.id!==e.pointerId)return;
-    const pick=canPickMirror()&&!moved(e);
-    mirrorPointer=null;
+    if(pickPointer?.id!==e.pointerId)return;
+    const pick=canPick()&&!moved(e);
+    pickPointer=null;
     if(!pick)return;
     const rect=canvas.getBoundingClientRect();
     const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
-    if(x>=0&&x<=1&&y>=0&&y<=1)send('PickDashboardMirror',{x,y});
+    if(x>=0&&x<=1&&y>=0&&y<=1)send(facilityInteraction?'PickDashboardObject':'PickDashboardMirror',{x,y});
   });
   for(const type of ['pointercancel','lostpointercapture','wheel'])
-    canvas.addEventListener(type,()=>{mirrorPointer=null;});
+    canvas.addEventListener(type,()=>{pickPointer=null;});
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
   $('more').onchange=e=>{
-    mirrorPointer=null;
+    pickPointer=null;
     const previousMirror=mirrorId;
+    const previousFacility=facilityId;
     const previousRoute=dashboardRouting?dashboardVehicle:null;
     const previousFleet=dashboardFleet;
     select(e.target.value);
     if(previousMirror)notify('mirror-exit',previousMirror);
+    if(previousFacility)notify('facility-exit',previousFacility);
     if(previousRoute)notify('route-exit',previousRoute);
     if(previousFleet)notify('fleet-exit');
   };
@@ -382,13 +408,20 @@
     routeReady=detail.routeView===true;
     fleetReady=detail.fleetView===true;
     mirrorInteraction=flowF&&detail.mirrorInteraction===true;
-    if(mirrorInteraction)canvas.setAttribute('aria-label','团结引擎光热电站。单击查看镜位，拖动旋转，滚轮缩放。');
+    facilityInteraction=mirrorInteraction&&detail.facilityInteraction===true;
+    if(mirrorInteraction)canvas.setAttribute('aria-label',facilityInteraction
+      ? '团结引擎光热电站。单击查看定日镜或厂区设备，拖动旋转，滚轮缩放。'
+      : '团结引擎光热电站。单击查看镜位，拖动旋转，滚轮缩放。');
     sendMirrorMarkers();
-    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady});
+    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady,facilityInteraction});
   });
   listen('car-dashboard-mirror-picked',({mirror})=>{
-    if(canPickMirror()&&Number.isInteger(mirror)&&mirror>=0&&mirror<100000)
+    if(canPick()&&Number.isInteger(mirror)&&mirror>=0&&mirror<100000)
       parent.postMessage({type:'station',event:'mirror-picked',value:'H'+String(mirror).padStart(5,'0')},location.origin);
+  });
+  listen('car-dashboard-facility-picked',({id})=>{
+    if(canPick()&&facilityInteraction&&typeof id==='string'&&/^[A-Z]\d{2}$/.test(id))
+      parent.postMessage({type:'station',event:'facility-picked',value:id},location.origin);
   });
   listen('car-dashboard-fleet',detail=>fleet.project(detail));
   listen('car-helios',d=>{
@@ -402,7 +435,7 @@
   listen('car-metrics',d=>{
     if(!shown||paused||!Number.isFinite(d.fps)||d.fps<=0)return;
     if(budget){
-      if(budget.update(d.fps,dashboardFollowing||mirrorId||dashboardFleet?'drive':'overview'))scheduleSize();
+      if(budget.update(d.fps,dashboardFollowing||mirrorId||facilityId||dashboardFleet?'drive':'overview'))scheduleSize();
       return;
     }
     slow=d.fps<22?slow+1:0;

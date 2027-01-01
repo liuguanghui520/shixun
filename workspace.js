@@ -5,7 +5,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
 
   const ids=mirrors.map((_,i)=>D.idOf(i));
   const local=!live;
-  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,routeFocus,fleetFocus}=renderer;
+  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,facilityFocus,routeFocus,fleetFocus}=renderer;
   const roster=Patrol.roster(site);
   const assets=[...site.items.filter(o=>o.kind==='facility'),...roster];
   const key='helios-patrol-'+site.version;
@@ -150,7 +150,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   // Keep the scene full bleed, with the camera aimed at the unobstructed area.
   function frameScene(){
     const overlay=toolset.value;
-    if(mirrorFocus.value||routeFocus.value||fleetFocus.value){
+    if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value){
       const below=fleetFocus.value&&overlay&&getComputedStyle(overlay).getPropertyValue('--overlay').trim()==='bottom';
       const box=overlay?.getBoundingClientRect();
       const right=Math.max(innerWidth*.34,(below?innerWidth:box?.left??innerWidth)-8);
@@ -162,6 +162,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
         width:right/innerWidth,height:(bottom-top)/innerHeight};
       viewFrame.value=frame;
       if(mirrorFocus.value)renderer.frameMirror(frame);
+      else if(facilityFocus.value)renderer.frameFacility(frame);
       else if(routeFocus.value)renderer.frameRoute(frame);
       else renderer.frameFleet(frame);
       return;
@@ -176,8 +177,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       ? {width:left,height:innerHeight,top:0}
       : {width:innerWidth,height:Math.max(1,top-header),top:header});
   }
-  watch([panel,gpu,mirrorFocus,routeFocus,fleetFocus],frameScene,{flush:'post'});
-  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||routeFocus.value||fleetFocus.value)frameScene()});
+  watch([panel,gpu,mirrorFocus,facilityFocus,routeFocus,fleetFocus],frameScene,{flush:'post'});
+  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value)frameScene()});
   watch(toolset,el=>{toolsSize.disconnect();if(el)toolsSize.observe(el)});
   window.addEventListener('resize',frameScene);
   let timer;
@@ -203,7 +204,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       focusId.value=id;
       sync();
     }
-    const target=name==='object'?(kind==='mirror'?id:null):id||focusId.value;
+    const target=name==='object'?id:id||focusId.value;
     const model=name==='follow'||name==='route'?runner.car(target)?.model:undefined;
     if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,viewFrame.value,model)){
       view.value=name;planView.value=false;angle.value='';
@@ -419,7 +420,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     const {event,value}=e.data;
     if(event==='escape')return open('');
     if(engine.value){
-      if(event==='mirror-picked'&&typeof value==='string'&&layers.mirror&&objectOf(value)?.kind==='mirror')pick(value,false);
+      const kind=event==='mirror-picked'?'mirror':event==='facility-picked'?'facility':null;
+      if(kind&&typeof value==='string'&&layers[kind]&&objectOf(value)?.kind===kind)pick(value,false);
       if(fleetFocus.value&&event==='selected'&&typeof value==='string'&&
         (fleetMode.value?visibleIds.value.has(value):roster.some(c=>c.id===value)))pick(value);
       return;
@@ -461,7 +463,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       if(background)return;
       sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&
-        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!routeFocus.value&&!fleetFocus.value)camera('follow');
+        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!facilityFocus.value&&!routeFocus.value&&!fleetFocus.value)camera('follow');
     }
   }
   let nextRead=0;

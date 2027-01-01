@@ -13,7 +13,7 @@ const site=(()=>{
 })();
 
 function setup(available=true){
-  const window=Object.assign(new EventTarget(),{isSecureContext:true});
+  const window=Object.assign(new EventTarget(),{isSecureContext:true,CSP_SITE:site});
   const context=vm.createContext({window,navigator:{gpu:{requestAdapter(){}}},location:{origin:'http://127.0.0.1:8080'},
     AbortController,clearTimeout,setTimeout,fetch:async (url,opts)=>{
       if(url==='./tuanjie/available')return {ok:true,json:async()=>available};
@@ -188,6 +188,39 @@ test('Flow F switches from the target mirror to its route and the current vehicl
   assert.equal(r.mirrorFocus.value,null);
   r.ready('GPU')({camera:(...args)=>calls.push(args)});
   assert.deepEqual(calls.at(-1),['object','H02323']);
+});
+
+test('Flow F uses each facility ID and carries it into the lightweight scene after GPU loss',async t=>{
+  const ctx=setup(),r=ctx.stationRenderer('flow-f'),calls=[];
+  const player={stationCamera:(...args)=>calls.push(args),stationFacilityFrame:(...args)=>calls.push(args),stationPaused(){}};
+  r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
+  t.after(()=>{r.cinema.value=null});
+  await settle();
+  function signal(event,value){
+    ctx.window.dispatchEvent(Object.assign(new Event('message'),{source:player,origin:ctx.location.origin,
+      data:{type:'tuanjie',event,value}}));
+  }
+  signal('ready');
+  const frame={x:.35,y:.52,width:.7,height:.8};
+  assert.equal(r.showShot('object','M02',frame),false);
+  signal('dashboard-ready',{facilityInteraction:true,mirrorFocus:true});
+  assert.equal(r.showShot('object','M99',frame),false);
+  assert.equal(r.showShot('object','R01',frame),false);
+  assert.equal(r.showShot('object','M01',frame),true);
+  assert.deepEqual(calls.at(-1),['dashboard-facility','M01',frame]);
+  assert.equal(r.showShot('object','M02',frame),true);
+  signal('facility-exit','M01');
+  assert.equal(r.facilityFocus.value,'M02');
+  r.frameFacility({...frame,x:.42});
+  assert.deepEqual(calls.at(-1),['M02',{...frame,x:.42}]);
+  assert.equal(r.showShot('object','H00000',frame),true);
+  assert.equal(r.facilityFocus.value,null);
+  assert.equal(r.mirrorFocus.value,'H00000');
+  assert.equal(r.showShot('object','B04',frame),true);
+  signal('fallback','device lost');
+  assert.equal(r.facilityFocus.value,null);
+  r.ready('GPU')({camera:(...args)=>calls.push(args)});
+  assert.deepEqual(calls.at(-1),['object','B04']);
 });
 
 test('the Flow F fleet uses the roster model for an individual vehicle and keeps updating its own pose',async t=>{

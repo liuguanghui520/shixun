@@ -9,7 +9,7 @@ namespace CarTwin.Runtime
     public sealed partial class CarBridge
     {
         [Serializable]
-        sealed class DashboardMirrorClick
+        sealed class DashboardClick
         {
             public float x, y;
         }
@@ -20,7 +20,7 @@ namespace CarTwin.Runtime
             public SolarPark.DashboardMirrorMarker[] items;
         }
 
-        bool DashboardMirrorInput => Site != null && track.DashboardSurvey && currentShot == 0 && !DrivingD;
+        bool DashboardObjectInput => Site != null && track.DashboardSurvey && currentShot == 0 && !DrivingD;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")]
@@ -28,17 +28,32 @@ namespace CarTwin.Runtime
 #endif
 
         [Preserve]
-        public void PickDashboardMirror(string json)
+        public void PickDashboardMirror(string json) => HandleDashboardPick(json, false);
+
+        [Preserve]
+        public void PickDashboardObject(string json) => HandleDashboardPick(json, true);
+
+        void HandleDashboardPick(string json, bool includeFacilities)
         {
-            if (!DashboardMirrorInput || string.IsNullOrEmpty(json) || json.Length > 128) return;
-            DashboardMirrorClick click;
-            try { click = JsonUtility.FromJson<DashboardMirrorClick>(json); }
+            if (!DashboardObjectInput || string.IsNullOrEmpty(json) || json.Length > 128) return;
+            DashboardClick click;
+            try { click = JsonUtility.FromJson<DashboardClick>(json); }
             catch (ArgumentException) { return; }
             if (click == null || !(click.x >= 0 && click.x <= 1 && click.y >= 0 && click.y <= 1)) return;
 
-            int mirror = Site.PickDashboardMirror(new Vector2(click.x, 1f - click.y));
+            var point = new Vector2(click.x, 1f - click.y);
+            int mirror = Site.PickDashboardMirrorMarker(point);
+            string facility = null;
+            if (mirror < 0)
+            {
+                Ray ray = view.ViewportPointToRay(point);
+                float limit = view.farClipPlane / Vector3.Dot(ray.direction, view.transform.forward);
+                if (includeFacilities) facility = Site.PickDashboardFacility(ray, ref limit);
+                mirror = Site.PickDashboardMirror(ray, limit);
+            }
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (mirror >= 0) CarTwinDashboardMirrorPicked(mirror);
+            else if (facility != null) CarTwinDashboardFacilityPicked(facility);
 #endif
         }
 
@@ -75,7 +90,7 @@ namespace CarTwin.Runtime
 
         Vector3 DashboardMarkerPosition(int mirror) => centres[mirror] + Vector3.up * 5.9f;
 
-        internal int PickDashboardMirror(Vector2 point)
+        internal int PickDashboardMirrorMarker(Vector2 point)
         {
             int picked = -1;
             float closest = DashboardMarkerRadius, depth = float.PositiveInfinity;
@@ -89,11 +104,14 @@ namespace CarTwin.Runtime
                 depth = pin.z;
                 picked = id;
             }
-            if (picked >= 0 || !ready) return picked;
+            return picked;
+        }
 
+        internal int PickDashboardMirror(Ray ray, float limit)
+        {
+            if (!ready) return -1;
             // Intersect the oriented dish bounds in nearby render tiles only on a click.
-            Ray ray = view.ViewportPointToRay(point);
-            float limit = view.farClipPlane / Vector3.Dot(ray.direction, view.transform.forward);
+            int picked = -1;
             var dish = meshes[2,1].bounds;
             foreach (var tile in tiles)
             {
