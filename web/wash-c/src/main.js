@@ -1,0 +1,15 @@
+import { createApp } from 'vue'
+import App from './App.vue'
+import './style.css'
+import './quality.css'
+import './field.css'
+import './rs.css'
+import './pv.css'
+import './station.css'
+import './repair.css'
+import './helios.css'
+import './film.css'
+import './washC.css'
+import './driveD.css'
+
+createApp(App).mount('#app')

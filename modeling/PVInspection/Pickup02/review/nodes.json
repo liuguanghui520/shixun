@@ -1,0 +1,1158 @@
+{
+  "name": "Pickup02",
+  "coordinate": "Blender XYZ m, +Y forward",
+  "bounds": [
+    [
+      -1.137806,
+      -2.6625,
+      0.0
+    ],
+    [
+      1.137806,
+      2.6625,
+      1.865
+    ],
+    [
+      2.275611,
+      5.325,
+      1.865
+    ]
+  ],
+  "tris": 493695,
+  "pivots": {
+    "Pickup02": {
+      "parent": "",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_FL": {
+      "parent": "Pickup02",
+      "position": [
+        -0.9160000085830688,
+        1.0134999752044678,
+        0.7200000286102295
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_RL": {
+      "parent": "Pickup02",
+      "position": [
+        -0.9160000085830688,
+        -0.11349999904632568,
+        0.7200000286102295
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_FR": {
+      "parent": "Pickup02",
+      "position": [
+        0.9160000085830688,
+        1.0134999752044678,
+        0.7200000286102295
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Door_RR": {
+      "parent": "Pickup02",
+      "position": [
+        0.9160000085830688,
+        -0.11349999904632568,
+        0.7200000286102295
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_FL": {
+      "parent": "Pickup02",
+      "position": [
+        -0.7674999833106995,
+        1.6675000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FL": {
+      "parent": "Knuckle_FL",
+      "position": [
+        -0.7674999833106995,
+        1.6675000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_RL": {
+      "parent": "Pickup02",
+      "position": [
+        -0.7749999761581421,
+        -1.4175000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RL": {
+      "parent": "Knuckle_RL",
+      "position": [
+        -0.7749999761581421,
+        -1.4175000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_FR": {
+      "parent": "Pickup02",
+      "position": [
+        0.7674999833106995,
+        1.6675000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FR": {
+      "parent": "Knuckle_FR",
+      "position": [
+        0.7674999833106995,
+        1.6675000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Knuckle_RR": {
+      "parent": "Pickup02",
+      "position": [
+        0.7749999761581421,
+        -1.4175000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RR": {
+      "parent": "Knuckle_RR",
+      "position": [
+        0.7749999761581421,
+        -1.4175000190734863,
+        0.38815000653266907
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SpeedNeedle": {
+      "parent": "Pickup02",
+      "position": [
+        -0.30399999022483826,
+        0.7254999279975891,
+        1.1239999532699585
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SteeringWheel": {
+      "parent": "Pickup02",
+      "position": [
+        -0.40400001406669617,
+        0.5774999856948853,
+        1.0759999752044678
+      ],
+      "euler": [
+        -0.3141592741012573,
+        0.0,
+        0.0
+      ]
+    },
+    "Tailgate": {
+      "parent": "Pickup02",
+      "position": [
+        0.0,
+        -2.500499963760376,
+        0.8100000023841858
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AxleDatum": {
+      "parent": "Pickup02",
+      "position": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "meshes": {
+    "Tyre_FL": [
+      "Wheel_FL",
+      25580
+    ],
+    "Rim_FL": [
+      "Wheel_FL",
+      7512
+    ],
+    "BrakeDisc_FL": [
+      "Wheel_FL",
+      3024
+    ],
+    "Caliper_FL": [
+      "Knuckle_FL",
+      1104
+    ],
+    "Tyre_RL": [
+      "Wheel_RL",
+      25580
+    ],
+    "Rim_RL": [
+      "Wheel_RL",
+      7512
+    ],
+    "BrakeDisc_RL": [
+      "Wheel_RL",
+      3024
+    ],
+    "Caliper_RL": [
+      "Knuckle_RL",
+      1104
+    ],
+    "Tyre_FR": [
+      "Wheel_FR",
+      25580
+    ],
+    "Rim_FR": [
+      "Wheel_FR",
+      7512
+    ],
+    "BrakeDisc_FR": [
+      "Wheel_FR",
+      3024
+    ],
+    "Caliper_FR": [
+      "Knuckle_FR",
+      1104
+    ],
+    "Tyre_RR": [
+      "Wheel_RR",
+      25580
+    ],
+    "Rim_RR": [
+      "Wheel_RR",
+      7512
+    ],
+    "BrakeDisc_RR": [
+      "Wheel_RR",
+      3024
+    ],
+    "Caliper_RR": [
+      "Knuckle_RR",
+      1104
+    ],
+    "Cabin_Floor_Trim": [
+      "Pickup02",
+      4044
+    ],
+    "Seat_Front_L": [
+      "Pickup02",
+      11932
+    ],
+    "Seat_Front_R": [
+      "Pickup02",
+      11932
+    ],
+    "Seat_Rear_Bench": [
+      "Pickup02",
+      10432
+    ],
+    "Centre_Console": [
+      "Pickup02",
+      3426
+    ],
+    "Speed_Pointer": [
+      "SpeedNeedle",
+      158
+    ],
+    "Cockpit_Dashboard": [
+      "Pickup02",
+      14672
+    ],
+    "Steering_Column": [
+      "Pickup02",
+      620
+    ],
+    "Steering_Grip": [
+      "SteeringWheel",
+      7403
+    ],
+    "DoorCard_FL": [
+      "Door_FL",
+      2778
+    ],
+    "DoorCard_FR": [
+      "Door_FR",
+      2474
+    ],
+    "DoorCard_RL": [
+      "Door_RL",
+      2082
+    ],
+    "DoorCard_RR": [
+      "Door_RR",
+      2082
+    ],
+    "Pickup_Bed": [
+      "Pickup02",
+      49388
+    ],
+    "Rear_Clusters": [
+      "Pickup02",
+      28160
+    ],
+    "Tailgate_Panel": [
+      "Tailgate",
+      20570
+    ],
+    "Laminated windshield": [
+      "Pickup02",
+      1024
+    ],
+    "Mirror stem": [
+      "Pickup02",
+      40
+    ],
+    "Mirror foot": [
+      "Pickup02",
+      588
+    ],
+    "Windshield frit": [
+      "Pickup02",
+      1632
+    ],
+    "Dashboard cowl": [
+      "Pickup02",
+      300
+    ],
+    "Flex wipers": [
+      "Pickup02",
+      480
+    ],
+    "Wiper arms": [
+      "Pickup02",
+      72
+    ],
+    "Crown press": [
+      "Pickup02",
+      4704
+    ],
+    "Roof liner": [
+      "Pickup02",
+      360
+    ],
+    "Reading light": [
+      "Pickup02",
+      588
+    ],
+    "Diffuser": [
+      "Pickup02",
+      588
+    ],
+    "Rear bulkhead": [
+      "Pickup02",
+      588
+    ],
+    "Rear trim": [
+      "Pickup02",
+      588
+    ],
+    "Cab rear glazing": [
+      "Pickup02",
+      320
+    ],
+    "Rear seal": [
+      "Pickup02",
+      1200
+    ],
+    "Demister": [
+      "Pickup02",
+      1152
+    ],
+    "Stop lamp": [
+      "Pickup02",
+      588
+    ],
+    "Rear lamp insert": [
+      "Pickup02",
+      588
+    ],
+    "Roof cap": [
+      "Pickup02",
+      576
+    ],
+    "Firewall": [
+      "Pickup02",
+      588
+    ],
+    "Cab floor": [
+      "Pickup02",
+      588
+    ],
+    "C pillar return": [
+      "Pickup02",
+      512
+    ],
+    "A pillar weatherstrip": [
+      "Pickup02",
+      1200
+    ],
+    "A pillar": [
+      "Pickup02",
+      1728
+    ],
+    "A pillar foot": [
+      "Pickup02",
+      1152
+    ],
+    "Roof knuckle": [
+      "Pickup02",
+      1152
+    ],
+    "Header": [
+      "Pickup02",
+      100
+    ],
+    "Rain gutter": [
+      "Pickup02",
+      1056
+    ],
+    "Roof frame": [
+      "Pickup02",
+      1584
+    ],
+    "B post": [
+      "Pickup02",
+      1000
+    ],
+    "Rocker": [
+      "Pickup02",
+      1176
+    ],
+    "Sill trim": [
+      "Pickup02",
+      1176
+    ],
+    "Step board": [
+      "Pickup02",
+      1176
+    ],
+    "Anti-slip": [
+      "Pickup02",
+      216
+    ],
+    "Anti-slip.001": [
+      "Pickup02",
+      864
+    ],
+    "Step frame": [
+      "Pickup02",
+      3528
+    ],
+    "Corners": [
+      "Pickup02",
+      1296
+    ],
+    "Stamped door": [
+      "Door_RL",
+      2418
+    ],
+    "Door inside": [
+      "Door_RL",
+      168
+    ],
+    "Jamb": [
+      "Door_RL",
+      76
+    ],
+    "Shut lines": [
+      "Door_RL",
+      456
+    ],
+    "Door return": [
+      "Door_RL",
+      140
+    ],
+    "Door gap": [
+      "Door_RL",
+      420
+    ],
+    "Belt seal": [
+      "Door_RL",
+      432
+    ],
+    "Side window": [
+      "Door_RL",
+      1088
+    ],
+    "Sash": [
+      "Door_RL",
+      204
+    ],
+    "Side seal": [
+      "Door_RL",
+      672
+    ],
+    "Sash.001": [
+      "Door_RL",
+      204
+    ],
+    "Quarter light": [
+      "Door_RL",
+      272
+    ],
+    "Door sash": [
+      "Door_RL",
+      774
+    ],
+    "Upper seal": [
+      "Door_RL",
+      468
+    ],
+    "Pull pocket": [
+      "Door_RL",
+      576
+    ],
+    "Door handle": [
+      "Door_RL",
+      588
+    ],
+    "Handle trim": [
+      "Door_RL",
+      588
+    ],
+    "Stamped door.001": [
+      "Door_FL",
+      2418
+    ],
+    "Door inside.001": [
+      "Door_FL",
+      168
+    ],
+    "Jamb.001": [
+      "Door_FL",
+      76
+    ],
+    "Shut lines.001": [
+      "Door_FL",
+      456
+    ],
+    "Door return.001": [
+      "Door_FL",
+      140
+    ],
+    "Door gap.001": [
+      "Door_FL",
+      420
+    ],
+    "Belt seal.001": [
+      "Door_FL",
+      432
+    ],
+    "Side window.001": [
+      "Door_FL",
+      1088
+    ],
+    "Sash.002": [
+      "Door_FL",
+      204
+    ],
+    "Side seal.001": [
+      "Door_FL",
+      672
+    ],
+    "Sash.003": [
+      "Door_FL",
+      204
+    ],
+    "Door sash.001": [
+      "Door_FL",
+      774
+    ],
+    "Upper seal.001": [
+      "Door_FL",
+      468
+    ],
+    "Pull pocket.001": [
+      "Door_FL",
+      576
+    ],
+    "Door handle.001": [
+      "Door_FL",
+      588
+    ],
+    "Handle trim.001": [
+      "Door_FL",
+      588
+    ],
+    "Mirror pedestal": [
+      "Door_FL",
+      113
+    ],
+    "Mirror pedestal outline": [
+      "Door_FL",
+      288
+    ],
+    "Mirror arm": [
+      "Door_FL",
+      72
+    ],
+    "Mirror lower": [
+      "Door_FL",
+      1152
+    ],
+    "Mirror cap": [
+      "Door_FL",
+      1024
+    ],
+    "Mirror glass": [
+      "Door_FL",
+      672
+    ],
+    "Repeater": [
+      "Door_FL",
+      216
+    ],
+    "Stamped door.002": [
+      "Door_RR",
+      2418
+    ],
+    "Door inside.002": [
+      "Door_RR",
+      168
+    ],
+    "Jamb.002": [
+      "Door_RR",
+      76
+    ],
+    "Shut lines.002": [
+      "Door_RR",
+      456
+    ],
+    "Door return.002": [
+      "Door_RR",
+      140
+    ],
+    "Door gap.002": [
+      "Door_RR",
+      420
+    ],
+    "Belt seal.002": [
+      "Door_RR",
+      432
+    ],
+    "Side window.002": [
+      "Door_RR",
+      1088
+    ],
+    "Sash.004": [
+      "Door_RR",
+      204
+    ],
+    "Side seal.002": [
+      "Door_RR",
+      672
+    ],
+    "Sash.005": [
+      "Door_RR",
+      204
+    ],
+    "Quarter light.001": [
+      "Door_RR",
+      272
+    ],
+    "Door sash.002": [
+      "Door_RR",
+      774
+    ],
+    "Upper seal.002": [
+      "Door_RR",
+      468
+    ],
+    "Pull pocket.002": [
+      "Door_RR",
+      576
+    ],
+    "Door handle.002": [
+      "Door_RR",
+      588
+    ],
+    "Handle trim.002": [
+      "Door_RR",
+      588
+    ],
+    "Stamped door.003": [
+      "Door_FR",
+      2418
+    ],
+    "Door inside.003": [
+      "Door_FR",
+      168
+    ],
+    "Jamb.003": [
+      "Door_FR",
+      76
+    ],
+    "Shut lines.003": [
+      "Door_FR",
+      456
+    ],
+    "Door return.003": [
+      "Door_FR",
+      140
+    ],
+    "Door gap.003": [
+      "Door_FR",
+      420
+    ],
+    "Belt seal.003": [
+      "Door_FR",
+      432
+    ],
+    "Side window.003": [
+      "Door_FR",
+      1088
+    ],
+    "Sash.006": [
+      "Door_FR",
+      204
+    ],
+    "Side seal.003": [
+      "Door_FR",
+      672
+    ],
+    "Sash.007": [
+      "Door_FR",
+      204
+    ],
+    "Door sash.003": [
+      "Door_FR",
+      774
+    ],
+    "Upper seal.003": [
+      "Door_FR",
+      468
+    ],
+    "Pull pocket.003": [
+      "Door_FR",
+      576
+    ],
+    "Door handle.003": [
+      "Door_FR",
+      588
+    ],
+    "Handle trim.003": [
+      "Door_FR",
+      588
+    ],
+    "Mirror pedestal.001": [
+      "Door_FR",
+      113
+    ],
+    "Mirror pedestal outline.001": [
+      "Door_FR",
+      288
+    ],
+    "Mirror arm.001": [
+      "Door_FR",
+      72
+    ],
+    "Mirror lower.001": [
+      "Door_FR",
+      1152
+    ],
+    "Mirror cap.001": [
+      "Door_FR",
+      1024
+    ],
+    "Mirror glass.001": [
+      "Door_FR",
+      672
+    ],
+    "Repeater.001": [
+      "Door_FR",
+      216
+    ],
+    "Bonnet pressing": [
+      "Pickup02",
+      8446
+    ],
+    "Bonnet nose": [
+      "Pickup02",
+      2016
+    ],
+    "Apron": [
+      "Pickup02",
+      5520
+    ],
+    "Hood seam": [
+      "Pickup02",
+      2232
+    ],
+    "Lower edge": [
+      "Pickup02",
+      528
+    ],
+    "Front fender": [
+      "Pickup02",
+      16560
+    ],
+    "Bumper corner": [
+      "Pickup02",
+      144
+    ],
+    "Fender corner": [
+      "Pickup02",
+      34
+    ],
+    "Bonnet fold": [
+      "Pickup02",
+      164
+    ],
+    "Flare trim": [
+      "Pickup02",
+      1680
+    ],
+    "Arch pinch": [
+      "Pickup02",
+      280
+    ],
+    "Wheelhouse": [
+      "Pickup02",
+      280
+    ],
+    "Mud apron": [
+      "Pickup02",
+      1176
+    ],
+    "Fog surround": [
+      "Pickup02",
+      436
+    ],
+    "Fog surround outline": [
+      "Pickup02",
+      1008
+    ],
+    "Fog bezel": [
+      "Pickup02",
+      152
+    ],
+    "Fog bezel outline": [
+      "Pickup02",
+      864
+    ],
+    "Lower wing trim": [
+      "Pickup02",
+      800
+    ],
+    "Air blade": [
+      "Pickup02",
+      1152
+    ],
+    "Optic barrel": [
+      "Pickup02",
+      768
+    ],
+    "Optic barrel.001": [
+      "Pickup02",
+      768
+    ],
+    "Optic barrel.002": [
+      "Pickup02",
+      768
+    ],
+    "Optic barrel.003": [
+      "Pickup02",
+      768
+    ],
+    "Optic barrel.004": [
+      "Pickup02",
+      768
+    ],
+    "Optic barrel.005": [
+      "Pickup02",
+      768
+    ],
+    "Headlamp housing": [
+      "Pickup02",
+      1258
+    ],
+    "Headlamp housing outline": [
+      "Pickup02",
+      1152
+    ],
+    "Turn prism": [
+      "Pickup02",
+      768
+    ],
+    "LED guide": [
+      "Pickup02",
+      576
+    ],
+    "Chrome underline": [
+      "Pickup02",
+      608
+    ],
+    "Light lens": [
+      "Pickup02",
+      1258
+    ],
+    "Light lens outline": [
+      "Pickup02",
+      1152
+    ],
+    "Intake": [
+      "Pickup02",
+      3624
+    ],
+    "Intake outline": [
+      "Pickup02",
+      864
+    ],
+    "Radiator frame": [
+      "Pickup02",
+      1152
+    ],
+    "Louver cells": [
+      "Pickup02",
+      7056
+    ],
+    "Intake vanes": [
+      "Pickup02",
+      1332
+    ],
+    "Brushed bridge": [
+      "Pickup02",
+      684
+    ],
+    "Centre badge": [
+      "Pickup02",
+      864
+    ],
+    "Centre bezel": [
+      "Pickup02",
+      768
+    ],
+    "Nose lettering": [
+      "Pickup02",
+      164
+    ],
+    "Skid plate": [
+      "Pickup02",
+      588
+    ],
+    "Skid vents": [
+      "Pickup02",
+      2100
+    ],
+    "Bumper plate": [
+      "Pickup02",
+      588
+    ],
+    "Enamel": [
+      "Pickup02",
+      588
+    ],
+    "Registration": [
+      "Pickup02",
+      452
+    ],
+    "Plate bolts": [
+      "Pickup02",
+      64
+    ],
+    "Powertrain": [
+      "Pickup02",
+      588
+    ],
+    "Engine shield": [
+      "Pickup02",
+      588
+    ],
+    "Fuel tank": [
+      "Pickup02",
+      588
+    ],
+    "Axle": [
+      "Pickup02",
+      160
+    ],
+    "Differential": [
+      "Pickup02",
+      1152
+    ],
+    "Damper": [
+      "Pickup02",
+      320
+    ],
+    "Coils": [
+      "Pickup02",
+      5280
+    ],
+    "Prop shaft": [
+      "Pickup02",
+      80
+    ],
+    "Ladder frame": [
+      "Pickup02",
+      1176
+    ],
+    "Rear springs": [
+      "Pickup02",
+      1632
+    ],
+    "Cross brace": [
+      "Pickup02",
+      3528
+    ],
+    "Spare": [
+      "Pickup02",
+      160
+    ],
+    "Spare.001": [
+      "Pickup02",
+      136
+    ],
+    "Tailpipe": [
+      "Pickup02",
+      600
+    ],
+    "Tip": [
+      "Pickup02",
+      80
+    ],
+    "Outlet": [
+      "Pickup02",
+      80
+    ]
+  },
+  "materials": [
+    "Alloy_FaceCut",
+    "Alloy_Groove",
+    "Alloy_SatinGraphite",
+    "Amber_Marker",
+    "Bed_AmberLens",
+    "Bed_BlackSatin",
+    "Bed_Brightwork",
+    "Bed_Burnished",
+    "Bed_ClearLens",
+    "Bed_Epdm",
+    "Bed_FenderGuard",
+    "Bed_GrainedPE",
+    "Bed_Phosphate",
+    "Bed_PlateReflector",
+    "Bed_Prism",
+    "Bed_RubyLens",
+    "Bed_Shadow",
+    "Bed_SmokedRuby",
+    "Bed_Steel",
+    "Bed_Titanium",
+    "Brake_Cast",
+    "Cabin_Dark_Metal",
+    "Cabin_Deep_Weave",
+    "Cabin_Elastomer",
+    "Cabin_Floor_Liner",
+    "Cabin_Grained_ABS",
+    "Cabin_Graphite_Leather",
+    "Cabin_Light_Ash",
+    "Cabin_Obsidian",
+    "Cabin_Satin_Alloy",
+    "Cabin_Screen_Substrate",
+    "Cabin_Slate_Cloth",
+    "Cabin_Turquoise_Thread",
+    "Cabin_Vermilion",
+    "Display_On",
+    "Glass_Laminated",
+    "Glass_Side",
+    "Graphite_Alloy",
+    "Intake_Shadow",
+    "Lens_Crystal",
+    "Light_Head_On",
+    "Light_Tail_On",
+    "Liner_Inside",
+    "Paint_PearlWhite",
+    "Piano_Graphite",
+    "Reflector_Chrome",
+    "Rubber_AT_Groove",
+    "Rubber_AT_Lugs",
+    "Rubber_AT_Typography",
+    "Rubber_Seals",
+    "Rubber_Tyre",
+    "Silver_Mirror",
+    "Steel_Hub",
+    "Steel_Lug",
+    "Steel_TurnedRotor",
+    "Trim_Satin"
+  ],
+  "lod": [
+    389586,
+    115178,
+    18832
+  ]
+}

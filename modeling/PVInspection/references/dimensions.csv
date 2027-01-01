@@ -1,0 +1,67 @@
+﻿车辆,来源,对象,标注项,数值或选项,单位,性质,适用范围,原始链接
+10 清洗车,A2,U500 平板车,长 × 宽 × 高,6160 × 2300 × 2933,mm,图纸,P1 车宽不含伸出后视镜，非清洗整车,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,轴距,3900,mm,图纸,P1 前后轴中心,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,轮距,1820,mm,图纸,P1 后视标注,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,前端至前轴,1120,mm,图纸,P1 未计前水箱,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,后轴至尾部外端,1140,mm,推算,6160 − 3900 − 1120，图内 1000 指向更靠前的另一端点,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,桥下离地,441,mm,图纸,P1 取图示载荷状态,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,车架顶高,1210,mm,图纸,P1 自地面,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,平台长 × 宽 × 栏高,3450 × 2200 × 400,mm,图纸,P1 货台轮廓，仅作上装布置参照,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,车身前端预留,70,mm,图纸,P1 驾驶室后方标注,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A2,U500 平板车,载荷示例 前轴 / 后轴,4200 / 5550,kg,图纸,P1 此图状态合计 9750，非额定载重,https://www.unimog.net/sales/u500brushfire/u500-long.pdf
+10 清洗车,A1,FWG 700,换装点横向极限,6300,mm,厂家,P8 自车中线，含伸缩,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWG 700,换装点高度极限,7000,mm,厂家,P8 自地面，非同一姿态的横纵坐标,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWG 700,伸缩 / 横移,750 / 600,mm,厂家,P8 右置主臂，两个独立自由度,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWG 700,前箱 / 后箱,650 / 2 × 800,L,厂家,P8 容积不能直接推罐体外形,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWB 3200 / 5000,刷宽 / 直径,3200 或 5000 / 1000,mm,厂家,P4、8 先选 3200 作为短刷,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWB 3200 / 5000,刷头质量,320 / 415,kg,厂家,P8 分别对应两档刷宽,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWB 3200 / 5000,刷辊转速,约 100,rpm,厂家,P8 演示参考，非主臂转速,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,FWB 3200 / 5000,液压回转机构范围,230,°,厂家,P8 总范围，不是正负各 230°,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,转场拖车,附加水量,4000,L,厂家,P6、8 独立拖车，不并入主车,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A1,清洗上装,收纳及作业外廓,待测,mm,待定,缺整车总布置和每根连杆的销轴坐标,https://www.mulag.de/fileadmin/content/media/02_strassenunterhaltung/spezialfahrzeuge/fwg700/mulag_fwg700_pv_panel_washer_dok0613_357en.pdf
+10 清洗车,A7,U500 NA 405.230,长 / 轴距,6160 / 3900,mm,对照,P16 2006 版单列，不混入 A2,https://www.unimog.net/sales/u500brushfire/2005u500-techdata.pdf
+10 清洗车,A7,U500 NA 405.230,宽 × 高 / 轮距 / 离地,2300 × 2945 / 1828 / 445,mm,对照,P17 轮胎与载荷会影响标星尺寸,https://www.unimog.net/sales/u500brushfire/2005u500-techdata.pdf
+10 清洗车,A7,U500 NA 405.230,轮胎,395/85 R20,规格,对照,P17 R34 仅供外形参考,https://www.unimog.net/sales/u500brushfire/2005u500-techdata.pdf
+10 清洗车,A7,U500 NA 405.230,轮胎名义外径,1179.5,mm,推算,20 × 25.4 + 2 × 395 × 0.85，非 A2 确认胎径,https://www.unimog.net/sales/u500brushfire/2005u500-techdata.pdf
+10 清洗车,A3,东风华神 T5,罐体容量,9.03,m³,对照,仅研究国产罐体和尾部实拍,https://www.chenglis.com/qingxiche/1495.html
+10 清洗车,A4,程力 CL5160GQX6HL,长 × 宽 × 高,8450 × 2500 × 3570,mm,对照,公告转录的独立车型，非华神 T5 照片标定,https://m.cn-truck.com/zhuanyongche/show_1198_424967.html
+10 清洗车,A4,程力 CL5160GQX6HL,轴距 / 胎规,4500 / 10.00R20 18PR,mm / 规格,对照,DFV2163GP6DJ 底盘,https://m.cn-truck.com/zhuanyongche/show_1198_424967.html
+10 清洗车,A4,程力 CL5160GQX6HL,方罐外形,3100 × 2300 × 1200,mm,对照,未确认有滚刷，不能移植为 FWG 水箱,https://m.cn-truck.com/zhuanyongche/show_1198_424967.html
+10 清洗车,A5,SolarCleano E1,刷长 / 直径,3000 / 480,mm,对照,P3 皮卡后部单车携刷先例，仅研究收纳,https://solarcleanrobotics.co.uk/wp-content/uploads/Datasheet-E1-EN-2025.pdf
+02 皮卡,B1,HiLux SR 双排 4×4 Pick-Up 定稿,长 × 宽 × 高,5325 × 1855 × 1865,mm,厂家,P2 最后一行及 P6 Double-Cab SR Pick-Up 约值,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4 Cab-Chassis 旧参考,长 × 宽 × 高,5265 × 1855 × 1865,mm,厂家,P6 Cab-Chassis 约值，P2 说明装车长度随托盘变化,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4,轴距,3085,mm,厂家,P2、6 与 B2 轴距一致,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4,前 / 后轮距,1535 / 1550,mm,厂家,P2 第三行及 P6,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4,轮胎,265/65 R17,规格,厂家,P6 不套用 SR5 的 18 英寸轮胎,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4,名义轮径 / 半径,776.3 / 388.15,mm,推算,17 × 25.4 + 2 × 265 × 0.65，带载滚动半径另定,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B1,HiLux SR 双排 4×4,座位 / 前后悬架,5 / 双叉臂、钢板弹簧整体桥,配置,厂家,P6 2.8 L 柴油,https://s3-ap-southeast-2.amazonaws.com/imotor-cms/files_cms/58453_toyota-specsheet-hilux-jun22-sv.pdf
+02 皮卡,B2,双排底盘示意,车头至前轴 / 后轴至图示车架端,1000 / 1005,mm,图纸,PDF P96，印刷 P90，端点口径不同，不拼成 5265,https://toyotamanuals.com.au/docs/hilux-body-builders-guide-jul-15-current/
+02 皮卡,B2,长轴四驱双排车架,后段图示宽度,1140,mm,图纸,PDF P96、100，不是后轮距,https://toyotamanuals.com.au/docs/hilux-body-builders-guide-jul-15-current/
+02 皮卡,B2,长轴四驱双排车架,纵向分段标注,1107.1 / 1950.2 / 217.4 / 814 / 421,mm,图纸,PDF P100，印刷 P94，须按引线逐段查,https://toyotamanuals.com.au/docs/hilux-body-builders-guide-jul-15-current/
+02 皮卡,B3,Hidrive 双排平台,可选长度 / 宽,1650 或 1800 / 1850,mm,厂家,PDF P39，印刷 P77，建议先核对 1800 版,https://hidrive.com.au/wp-content/uploads/2025/07/Hidrive-Ute-Service-Body-Brochure-2023.pdf
+02 皮卡,B3,Hidrive 设备柜,柜高选项,850 / 900 / 1000,mm,厂家,PDF P39，柜体自身高度,https://hidrive.com.au/wp-content/uploads/2025/07/Hidrive-Ute-Service-Body-Brochure-2023.pdf
+02 皮卡,B3,Hidrive 展示车,后抽屉长,1520,mm,对照,PDF P8 示例车，非必选件,https://hidrive.com.au/wp-content/uploads/2025/07/Hidrive-Ute-Service-Body-Brochure-2023.pdf
+02 皮卡,B5,AX400-4-NV,收拢 / 伸展,1480 / 4050,mm,图纸,P1 件号 41808，杆体标称高度,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+02 皮卡,B5,AX400-4-NV,净升程,2570,mm,推算,4050 − 1480，各节分配待核,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+02 皮卡,B5,AX400-4-NV,顶部标称载荷,45,kg,图纸,P1 仅示意，不能据此判断安装可行性,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+02 皮卡,B6,AX 系列,基管外径 / 壁厚,114.3 / 3.25,mm,厂家,外径 4.5 英寸换算,https://www.clarkmasts.com/products/telescopic-masts/ax-series/
+02 皮卡,B5,AX 系列,上座 / 下座孔距,120 × 70 / 100 × 75,mm,图纸,P1 每组 4 × Ø11,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+02 皮卡,B5,AX 系列,穿顶孔 / 盖外径,181 / 217,mm,图纸,P1 仅穿顶方案使用,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+02 皮卡,B9,Q8752-E Mk II,机头宽 × 深 / 整高,244 × 359 / 582,mm,图纸,P1 双光参考件，选型非 HiLux 原配,https://www.axis.com/dam/public/09/0f/70/dimension-drawing-axis-q8752-e-mk-ii-bispectral-ptz-camera-en-US-466868.pdf
+02 皮卡,B9,Q8752-E Mk II,底座宽 / 四孔直径,229 / 9.1,mm,图纸,P1 旋转包络另计,https://www.axis.com/dam/public/09/0f/70/dimension-drawing-axis-q8752-e-mk-ii-bispectral-ptz-camera-en-US-466868.pdf
+02 皮卡,B5,改装后整机,收拢 / 展开总高,待测,mm,待定,安装基面离地 + 杆高 + 转接座净高 + 云台高度，复核套入段,https://www.clarkmasts.com/media/dyn-docs/products/ax-range-technical-drawing-v2.pdf
+07 无人车,C1,Observer,长 × 宽 × 高,990 × 698 × 1074,mm,厂家,原版至天线，换单杆后重算,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C1,Observer,轴距 / 轮距,512 / 566,mm,厂家,固定轮，左右差速滑移,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C1,Observer,离地 / 前杠下缘,130 / 151,mm,图纸,不同测点,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C1,Observer,名义胎径 / 同侧轮间隙,336 / 176,mm,图纸,512 − 336 = 176,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C1,Observer,里程计有效半径,162.5,mm,厂家,仅用于里程估算，网格半径 168,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C1,Observer,标称最高速度,2,m/s,厂家,即 7.2 km/h，示意跟车需独立调速,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C2,A300 裸底盘,台面长 × 宽 / 高,740 × 420 / 372,mm,图纸,俯视图和正视图，非 Observer 整车高度,https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky/
+07 无人车,C4,A300 AMP,舱体上缘长 / 顶面离地,958 / 537.5,mm,图纸,P2，自地面测量，不能再加 372,https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_034190-b26a5099d30eed72302cd83f86f5a630.pdf
+07 无人车,C4,A300 AMP,后拱偏距 / 天线高度,402.8 / 1074.2,mm,图纸,P2，标准后拱自两轴中点向后，AMP 专用,https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_034190-b26a5099d30eed72302cd83f86f5a630.pdf
+07 无人车,C4,A300 AMP,导轨中心距 / 孔距,340 / 80,mm,图纸,P6、7，图上 22 × Ø5.6；手册概述 Ø5，按图分开记录,https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_034190-b26a5099d30eed72302cd83f86f5a630.pdf
+07 无人车,C1,Observer,轮胎件号,5100201,件号,厂家,Carlisle，见手册备件表,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/
+07 无人车,C7,Super Lug 5100201,胎规 / 胎宽,13×5.00-6 / 114.3,规格 / mm,对照,安装宽 4.5 英寸换算，整车轮径仍按 336,https://www.carlstar.com/our-products/product-detail/super-lug/
+07 无人车,C5,Q6225-LE,宽 × 深 × 高,330 × 211 × 313,mm,图纸,P1 可见光云台，热像头另计,https://www.axis.com/dam/public/e9/fc/3c/dimension-drawing-axis-q6225-le-ptz-camera-en-US-382943.pdf
+07 无人车,C5,Q6225-LE,基座直径 / 四孔直径,160 / 11,mm,图纸,P1 孔心相对轴线横纵各 36,https://www.axis.com/dam/public/e9/fc/3c/dimension-drawing-axis-q6225-le-ptz-camera-en-US-382943.pdf
+07 无人车,C1,项目改型,中置杆高与扫描包络,待定,mm,待定,仅在改为概念单杆时另核，非原版整机值,https://docs.clearpathrobotics.com/docs_robots/solutions/husky_a300_observer/

@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-30T15:19:51.318852+08:00",
+  "scope": "offline",
+  "version": "7b8c009b30eb2be8",
+  "manifestSHA256": "6cb021799cf8d40572f47b55bd952efdb9d6375f516e3e100dd78efc89e077a9",
+  "web": 5,
+  "engine": 4,
+  "entrySHA256": "de460f2703f9bc0bef1241abd2f695e34f90f44eac8b7ca63727b3af38c8161f",
+  "entryBytes": 3517,
+  "boundFields": [
+    "station-flow",
+    "flow-show",
+    "flow_pause",
+    "data-flow",
+    "data-flow-step",
+    "data-flow-paused",
+    "data-drive-ready",
+    "data-drive-frame",
+    "data-drive-mode",
+    "data-drive-vehicle",
+    "data-vehicle-id",
+    "data-curtain",
+    "data-api",
+    "data-build-id",
+    "data-status"
+  ],
+  "rejected": 3,
+  "initialCars": 3,
+  "adapter": {
+    "mode": "sim",
+    "replay": null,
+    "ingestAuth": "disabled"
+  },
+  "preferences": [
+    "--force-high-performance-gpu",
+    "--use-webgpu-power-preference=default-high-performance"
+  ],
+  "digests": {
+    "Start-FlowF-RTX.cmd": "ed5b57b8327566eade5683feea25341904a7a0296c6b7427891250e2d8208621",
+    "tools/wash_c/flow_f_manual.py": "91438b03ed6aa2cf7b9706250ee965d1cc3df882cbf0ebccbf5fc8c7fd38b1c7",
+    "tools/wash_c/drive_e_manual.py": "8a26e14cdf91bbb95f8baf711a5d2b4f584aba26099b302f7266155fc885b79b",
+    "tools/wash_c/run.py": "e4ebee16ac319da2b23afa8714df2faaa0ed898eb60df481a00318d99aa9fffa",
+    "tools/wash_c/release.py": "db5fc73ccf63989c1b9674a6ce4e23a9dbb344e0b6e978ad5956f3f724b7df56",
+    "tools/cinema_preview.py": "a202bbe01f85a37b0dc5c5162760c2b6bdb3f0e92dc44e946d54d55ee2df8b6e",
+    "tools/cinema_drive.py": "3d9d2bb7446eda4820a814afda5817fdf044a45e4e724805d65c85ac86429461",
+    "tools/open_cinema_drive.py": "697cda6dc10990f2d3903af3ee65094db3423dd54b605771b7ea1bdb593d8383",
+    "build/wash-c/active.txt": "0b17372878916dcc6b2fe62f75cabea908c1fcbb380085f8a335ede6ac63eb9f"
+  }
+}

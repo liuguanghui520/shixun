@@ -1,4 +1,4 @@
-"""Stage Flow F for the dashboard from the adjacent local delivery."""
+"""Stage Flow F for the dashboard from the repository's Flow F delivery."""
 
 import argparse
 import hashlib
@@ -15,8 +15,7 @@ import tempfile
 
 HOST = Path(__file__).resolve().parent
 ROOT = HOST.parent
-REFERENCE = ROOT.parent / 'solar-tower-flow-f-20261230'
-RELEASE = REFERENCE / 'build' / 'wash-c' / '7b8c009b30eb2be8'
+RELEASE = ROOT / 'build' / 'wash-c' / '7b8c009b30eb2be8'
 WORK = ROOT / '.cache' / 'flow-f'
 PROJECT = WORK / 'engine' / 'CarTwinWashC'
 OUTPUT = HOST / 'flow-f'
@@ -63,7 +62,7 @@ def preview():
         for name in FILES:
             source = build / name
             if name == 'webgpu.data' and not source.is_file():
-                restore = runpy.run_path(str(REFERENCE / 'Handoff' / 'restore.py'))
+                restore = runpy.run_path(str(ROOT / 'Handoff' / 'restore.py'))
                 record = next(item for item, dest, _ in restore['inventory']() if dest == source)
                 with (staged / name).open('wb') as stream:
                     restore['stitch'](record, stream)
@@ -213,7 +212,7 @@ def prepare_project():
         PROJECT.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=PROJECT.parent) as tmp:
             staged = Path(tmp) / PROJECT.name
-            shutil.copytree(REFERENCE / 'engine' / PROJECT.name, staged)
+            shutil.copytree(ROOT / 'engine' / PROJECT.name, staged)
             staged.rename(PROJECT)
 
     assets = PROJECT / 'Assets'
@@ -228,9 +227,9 @@ def prepare_project():
         layout_path.write_text(layout_text, encoding='utf-8')
     fleet_assets = assets / 'Resources' / 'DashboardFleet'
     fleet_assets.mkdir(exist_ok=True)
-    geometry = runpy.run_path(str(REFERENCE / 'tools' / 'pv_geometry.py'))
+    geometry = runpy.run_path(str(ROOT / 'tools' / 'pv_geometry.py'))
     for index, model in enumerate(('Cleaner10', 'Pickup02', 'Observer07'), 1):
-        source = REFERENCE / 'modeling' / 'PVInspection' / model / 'model' / f'{model}_LOD2.glb'
+        source = ROOT / 'modeling' / 'PVInspection' / model / 'model' / f'{model}_LOD2.glb'
         mesh = fleet_mesh(geometry['read_glb'], source)
         geometry['write'](fleet_assets / f'{index}.bytes', mesh)
         geometry['write'](fleet_assets / f'{index}-far.bytes', distant_fleet_mesh(mesh))

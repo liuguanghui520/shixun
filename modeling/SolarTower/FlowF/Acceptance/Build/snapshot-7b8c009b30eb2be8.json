@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-30T15:18:19.436+08:00",
+  "driveBridge": true,
+  "engineBytes": 309844847,
+  "entry": "/pv/index.html?renderer=webgpu&scene=station&tour=0&view=drive&quality=cinema&light=gold",
+  "frameworkDeltaBytes": 55,
+  "manifest": {
+    "api": "WebGPU",
+    "buildId": "7b8c009b30eb2be8",
+    "codeUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.wasm",
+    "dataUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.data",
+    "edition": "wash-c",
+    "frameworkUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.framework.js",
+    "loaderUrl": "/unity-webgpu/7b8c009b30eb2be8/Build/webgpu.loader.js",
+    "schema": 1,
+    "sha256": {
+      "Build/webgpu.data": "3db2dc771008e360ef74f7b3211f8985748fa336bb36f4d7a9fb4bfb9fedd666",
+      "Build/webgpu.framework.js": "33243a3e95f614cedff7b55cb8269ac2d4db0b029e56a9acd2ae4d4b2245ce30",
+      "Build/webgpu.loader.js": "cfc2836909bfc6f6169e549f8217805b3e7b7a9b3d8df3eb142e38e75fdd9000",
+      "Build/webgpu.wasm": "a0da9a268a834fce1b756651082d61b431bb525be347f4e0d6b8512073d04c15"
+    },
+    "streamingAssetsUrl": "/unity-webgpu/7b8c009b30eb2be8/StreamingAssets",
+    "webSha256": {
+      "assets/index-6r4mnaiE.js": "c4b9178ce82f2b73c9b3f99617d18134482c6d2a06a98f29fafdbdddb2214daf",
+      "assets/index-CzCdtqaH.css": "0b74ca41bbeda06916a5beab1537db0330f1f95eb4931d3063bf4e63d6ec4a61",
+      "assets/studio-CEPO3gu7.js": "1d7445369c81f398866c5e0ac34ab7dc3182c4da694f27934bdaa375e2ce99c4",
+      "index.html": "2c1aa41bf272b33e964be9662d418477f0c34809d2efa290f0fa408400910eb6",
+      "mark.svg": "e505b4d61ded1a22e42f47ae000ce6bf132638900ca2d6511accc8c3f719614f"
+    }
+  },
+  "manifestSHA256": "6cb021799cf8d40572f47b55bd952efdb9d6375f516e3e100dd78efc89e077a9",
+  "phase": "snapshot",
+  "prior": {
+    "manifest": {
+      "api": "WebGPU",
+      "buildId": "866928abc11581a1",
+      "codeUrl": "/unity-webgpu/866928abc11581a1/Build/webgpu.wasm",
+      "dataUrl": "/unity-webgpu/866928abc11581a1/Build/webgpu.data",
+      "edition": "wash-c",
+      "frameworkUrl": "/unity-webgpu/866928abc11581a1/Build/webgpu.framework.js",
+      "loaderUrl": "/unity-webgpu/866928abc11581a1/Build/webgpu.loader.js",
+      "schema": 1,
+      "sha256": {
+        "Build/webgpu.data": "e56e8d8b9689bf870c6893c8e54629e1b56cd9cc9048b56ae22885ddb3f972d1",
+        "Build/webgpu.framework.js": "95e31eed78fd1f988c77d2406837321e5399b96887467a09f1af300617a2b04e",
+        "Build/webgpu.loader.js": "cfc2836909bfc6f6169e549f8217805b3e7b7a9b3d8df3eb142e38e75fdd9000",
+        "Build/webgpu.wasm": "563ff9a4da55fcb14a8c86b3c60694ac0358a4b9936f4aca808ffe135b6e9a09"
+      },
+      "streamingAssetsUrl": "/unity-webgpu/866928abc11581a1/StreamingAssets",
+      "webSha256": {
+        "assets/index-DLeEiB5Z.css": "4eb6d8f222a6734c4b7da5f413199af9fec2521ac1ddaab3cb4f4572802fef74",
+        "assets/index-DpNZ0D2F.js": "2bd649ee4863aa022c4027d66d29582f3071f2c6ca931cfc71a8660b63e9b9f7",
+        "assets/studio-lwVPAtWh.js": "4541f823096bcdefc3e49798cd374e1e7db8068cdbe75fd4845a0f2222d8e9bd",
+        "index.html": "68b96f6dbf1003ac91b541f46f1de5de1ed74aa5402fc4bbcda10b25d6f3e4da",
+        "mark.svg": "e505b4d61ded1a22e42f47ae000ce6bf132638900ca2d6511accc8c3f719614f"
+      }
+    },
+    "manifestSHA256": "dd08da285008ee2967e9522da9334c1ce50fad3fef4730eb37783b05de87021a",
+    "pointer": "0b17372878916dcc6b2fe62f75cabea908c1fcbb380085f8a335ede6ac63eb9f",
+    "previousE": {
+      "api": "WebGPU",
+      "buildId": "fc90cc087f0f667d",
+      "codeUrl": "/unity-webgpu/fc90cc087f0f667d/Build/webgpu.wasm",
+      "dataUrl": "/unity-webgpu/fc90cc087f0f667d/Build/webgpu.data",
+      "edition": "wash-c",
+      "frameworkUrl": "/unity-webgpu/fc90cc087f0f667d/Build/webgpu.framework.js",
+      "loaderUrl": "/unity-webgpu/fc90cc087f0f667d/Build/webgpu.loader.js",
+      "schema": 1,
+      "sha256": {
+        "Build/webgpu.data": "9db06b07b03a8da1157c3c4cde266313b79afadccf153ea29e51625bd7196a17",
+        "Build/webgpu.framework.js": "10b460a136c482f314dddf5b457d351d52c69f43028a7ffa85e21fc5082a23a5",
+        "Build/webgpu.loader.js": "cfc2836909bfc6f6169e549f8217805b3e7b7a9b3d8df3eb142e38e75fdd9000",
+        "Build/webgpu.wasm": "ec31239f6e9b29de19645338f0ff1a334cd6b3350c0975a436bb56edca3f060e"
+      },
+      "streamingAssetsUrl": "/unity-webgpu/fc90cc087f0f667d/StreamingAssets",
+      "webSha256": {
+        "assets/index-DIr7y6uW.css": "49c17f9402c9ca90d0ce55c07402022fdaad19b53491ed8fcf5600ba26d6ae79",
+        "assets/index-DKMY0lwB.js": "f235dd53821e5d74163853a4ba17f27032735aac33ec055fc48b79b0c036a2b0",
+        "assets/studio-DCia5vu9.js": "5ee92d11e83a90342524ebeb039526c24d7db555379eb93a565c8c4c50011f7a",
+        "index.html": "34481df1bcd464443477ca4a078275552a4c4421e4f6ff83c8c152dd462fffdb",
+        "mark.svg": "e505b4d61ded1a22e42f47ae000ce6bf132638900ca2d6511accc8c3f719614f"
+      }
+    },
+    "previousESHA256": "70f72dd9f5b4b47dff4ec05167042d7ccb1ac7e588257e85fc6090223b5126e5"
+  },
+  "stagedFrameworkSHA256": "c55f60ca5c5c3db4457062edd6b7a1cbd947f6a388152d2cdf4dcaeb81aa0b6f",
+  "version": "7b8c009b30eb2be8",
+  "webBytesExcludingManifest": 852721
+}

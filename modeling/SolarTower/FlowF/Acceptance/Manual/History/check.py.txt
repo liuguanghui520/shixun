@@ -1,0 +1,67 @@
+"""Read-only release and launch entry verification. No GUI, socket or process."""
+from pathlib import Path
+from datetime import datetime
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(ROOT/'tools/wash_c'))
+import flow_f_manual as launch
+import run
+import drive_e_manual as owner
+
+
+def main():
+    check = run.rel.require
+    check(ROOT == launch.ROOT and launch.CACHE == ROOT/'.cache/flowF/manual' and
+          launch.DOWNLOADS == ROOT/'output/FlowF/Downloads', 'Drive or profile')
+    cmd = ROOT/'Start-FlowF-RTX.cmd'
+    paths = [cmd, Path(launch.__file__), Path(owner.__file__), Path(run.__file__),
+             Path(run.rel.__file__), Path(run.preview.__file__), ROOT/'tools/cinema_drive.py',
+             ROOT/'tools/open_cinema_drive.py', ROOT/'build/wash-c/active.txt']
+    digests = {p.relative_to(ROOT).as_posix(): run.rel.digest(p) for p in paths}
+    check('pythonw.exe" -I -B -X utf8 "%~dp0tools\\wash_c\\flow_f_manual.py"' in cmd.read_text(),
+          'Command')
+    check((ROOT/'.venv/Scripts/pythonw.exe').is_file() and run.find_edge().is_file(), 'Runtime')
+    check((ROOT/'build/wash-c/active.txt').read_text().strip() == '866928abc11581a1', 'D pointer')
+    meta, web, engine = run.rel.read(version=launch.VERSION)
+    check(run.rel.sha(web['/pv/manifest.json']) == launch.MANIFEST, 'Release manifest')
+    run.check_drive_release(meta, web, engine)
+    index = web['/pv/index.html']
+    page = launch.start_page(index, launch.VERSION)
+    before = run.rel.Index(index)
+    after = run.rel.Index(page)
+    check(before.links == after.links and before.scripts == after.scripts and
+          b'<script type="module"' in index and b' async' not in index and
+          b'<div id="app">' in index, 'Module order or references')
+    code = b'\n'.join(web[url] for url in before.scripts)
+    keys = ('station-flow','flow-show','flow_pause','data-flow','data-flow-step','data-flow-paused',
+            'data-drive-ready','data-drive-frame','data-drive-mode','data-drive-vehicle',
+            'data-vehicle-id','data-curtain','data-api','data-build-id','data-status')
+    check(all(k.encode() in code for k in keys), 'Flow F bindings')
+    check(launch.LANDING.encode() in page and page.count(b'button.click()') == 1 and
+          '巡检已启动'.encode() in page and b'scale:null' in page and b'history.replaceState' in page,
+          'One-shot entry')
+    for bad, version in ((index,b'xx'),(index+index,launch.VERSION.encode()),(b'',launch.VERSION.encode())):
+        try:
+            launch.start_page(bad,version.decode())
+        except ValueError:
+            continue
+        raise ValueError('Invalid page or build ID accepted')
+    adapter = json.loads(run.preview.ADAPTER)
+    check(adapter == dict(mode='sim',replay=None,ingestAuth='disabled') and
+          run.preview.HOST == '127.0.0.1', 'Simulator')
+    fleet = run.preview._fleet()
+    check(set(fleet.cars) == {'CAR_001','CAR_002','CAR_003'}, 'Fleet')
+    for car in fleet.cars.values():
+        check(car['source'] == 'sim' and car['online'] and car['engine'] and
+              not (car['speed'] or car['leftDoor'] or car['rightDoor']), 'Initial state')
+    return dict(time=datetime.now().astimezone().isoformat(), scope='offline', version=launch.VERSION,
+                manifestSHA256=launch.MANIFEST, web=len(web)-1, engine=len(engine),
+                entrySHA256=run.rel.sha(page), entryBytes=len(page), boundFields=keys,
+                rejected=3, initialCars=len(fleet.cars), adapter=adapter,
+                preferences=run.GPU_FLAGS, digests=digests)
+
+
+if __name__ == '__main__':
+    print(json.dumps(main(), indent=2, ensure_ascii=False))

@@ -1,0 +1,1315 @@
+{
+  "materials": [
+    {
+      "name": "Paint_GuardsRed",
+      "color": [
+        0.7893137335777283,
+        0.0014331345446407795,
+        0.006040593609213829,
+        1
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.24500000476837158,
+      "coat": 0.7200000286102295,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Rubber_Seals",
+      "color": [
+        0.0016869152896106243,
+        0.0022629532031714916,
+        0.003302703145891428,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5600000023841858,
+      "coat": 0,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Trim_Satin",
+      "color": [
+        0.007155037019401789,
+        0.00969632901251316,
+        0.012663720175623894,
+        1
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.33000001311302185,
+      "coat": 0.15000000596046448,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Amber_Marker",
+      "color": [
+        0.9406006932258606,
+        0.16364067792892456,
+        0.002932318253442645,
+        1
+      ],
+      "metallic": 0.2199999988079071,
+      "roughness": 0.20999999344348907,
+      "coat": 0.4000000059604645,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0.2821802191805922,
+        0.049092205329426264,
+        0.0008796955109887511
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Carbon_Weave",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.30000001192092896,
+      "coat": 0.3199999928474426,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "Carbon_Weave.png",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Decal_Black",
+      "color": [
+        0.0008046585135161877,
+        0.000992374261841178,
+        0.0014331345446407795,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.2800000011920929,
+      "coat": 0.2199999988079071,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Crest_Gold",
+      "color": [
+        0.6870307922363281,
+        0.3940831124782562,
+        0.06772459298372269,
+        1
+      ],
+      "metallic": 0.6100000143051147,
+      "roughness": 0.23000000417232513,
+      "coat": 0.25999999046325684,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Intake_Shadow",
+      "color": [
+        0.0002615437551867217,
+        0.0004925038083456457,
+        0.0008046585135161877,
+        1
+      ],
+      "metallic": 0.029999999329447746,
+      "roughness": 0.6899999976158142,
+      "coat": 0,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Carpet_Anthracite",
+      "color": [
+        0.003697239561006427,
+        0.0045597548596560955,
+        0.006040593609213829,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.9399999976158142,
+      "coat": 0,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Light_Head_On",
+      "color": [
+        0.7518950700759888,
+        0.9075471758842468,
+        1,
+        1
+      ],
+      "metallic": 0.1599999964237213,
+      "roughness": 0.16500000655651093,
+      "coat": 0.30000001192092896,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        2.0301167250583205,
+        2.450377418162688,
+        2.700000047683716
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Reflector_Chrome",
+      "color": [
+        0.4478708505630493,
+        0.47617727518081665,
+        0.49950528144836426,
+        1
+      ],
+      "metallic": 0.8500000238418579,
+      "roughness": 0.18000000715255737,
+      "coat": 0.3499999940395355,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Plate_SatinBlack",
+      "color": [
+        0.000992374261841178,
+        0.0014331345446407795,
+        0.0022629532031714916,
+        1
+      ],
+      "metallic": 0.11999999731779099,
+      "roughness": 0.4300000071525574,
+      "coat": 0.04500000178813934,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Plate_PorcelainWhite",
+      "color": [
+        0.9573695659637451,
+        0.9573695659637451,
+        0.9406006932258606,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "coat": 0.07999999821186066,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Graphite_Alloy",
+      "color": [
+        0.07805658876895905,
+        0.09626612067222595,
+        0.11657577753067017,
+        1
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.3100000023841858,
+      "coat": 0,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Lens_Crystal",
+      "color": [
+        0.17343904078006744,
+        0.29765263199806213,
+        0.40982574224472046,
+        0.20999999344348907
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.07999999821186066,
+      "coat": 0.800000011920929,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "BLEND",
+      "sheen": {}
+    },
+    {
+      "name": "Light_Tail_On",
+      "color": [
+        1,
+        0.000992374261841178,
+        0.0002615437551867217,
+        1
+      ],
+      "metallic": 0.09000000357627869,
+      "roughness": 0.1599999964237213,
+      "coat": 0.5199999809265137,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        2,
+        0.001984748523682356,
+        0.0005230875103734434
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Silver_Mirror",
+      "color": [
+        0.4151480793952942,
+        0.517401397228241,
+        0.6054843068122864,
+        1
+      ],
+      "metallic": 0.949999988079071,
+      "roughness": 0.07500000298023224,
+      "coat": 0.25,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Ruby_Lens",
+      "color": [
+        0.26317471265792847,
+        2.3328004317590967e-05,
+        0.002932318253442645,
+        1
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.18400000035762787,
+      "coat": 0.6200000047683716,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Glass_Side",
+      "color": [
+        0.010397802107036114,
+        0.032875917851924896,
+        0.04943345859646797,
+        0.3400000035762787
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.10899999737739563,
+      "coat": 0.6800000071525574,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "BLEND",
+      "sheen": {}
+    },
+    {
+      "name": "Glass_Laminated",
+      "color": [
+        0.025371277704834938,
+        0.06003160774707794,
+        0.08690125495195389,
+        0.38999998569488525
+      ],
+      "metallic": 0.2199999988079071,
+      "roughness": 0.10499999672174454,
+      "coat": 0.6499999761581421,
+      "coatRoughness": 0.10899999737739563,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "BLEND",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Gunmetal",
+      "color": [
+        0.06190747395157814,
+        0.06772459298372269,
+        0.08464150875806808,
+        1
+      ],
+      "metallic": 0.7400000095367432,
+      "roughness": 0.23000000417232513,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Rubber",
+      "color": [
+        0.0022629532031714916,
+        0.0025858255103230476,
+        0.0041161770932376385,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.6600000262260437,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Anodized_Aluminium",
+      "color": [
+        0.3157627582550049,
+        0.3440256714820862,
+        0.3889102637767792,
+        1
+      ],
+      "metallic": 0.8299999833106995,
+      "roughness": 0.27000001072883606,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Carbon_Satin",
+      "color": [
+        0.00902149174362421,
+        0.011881334707140923,
+        0.016988052055239677,
+        1
+      ],
+      "metallic": 0.41999998688697815,
+      "roughness": 0.28999999165534973,
+      "coat": 0.3799999952316284,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_RaceTex_Anthracite",
+      "color": [
+        0.030256519094109535,
+        0.032875917851924896,
+        0.041451890021562576,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.7699999809265137,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {
+        "sheenColorFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sheenRoughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cabin_Black_Leather",
+      "color": [
+        0.014310519210994244,
+        0.01606770046055317,
+        0.022012995555996895,
+        1
+      ],
+      "metallic": 0.029999999329447746,
+      "roughness": 0.4099999964237213,
+      "coat": 0.11999999731779099,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Red_Mesh_Liner",
+      "color": [
+        0.07805658876895905,
+        0.010397802107036114,
+        0.017936432734131813,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.7799999713897705,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {
+        "sheenColorFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sheenRoughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cabin_Felt",
+      "color": [
+        0.005028203595429659,
+        0.006040593609213829,
+        0.00902149174362421,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.9300000071525574,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {
+        "sheenColorFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sheenRoughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cabin_Guards_Red_Thread",
+      "color": [
+        0.6661169528961182,
+        0.0041161770932376385,
+        0.014310519210994244,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {
+        "sheenColorFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sheenRoughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cabin_Script",
+      "color": [
+        0.7154654264450073,
+        0.7154654264450073,
+        0.6870307922363281,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.44999998807907104,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Graphite",
+      "color": [
+        0.005028203595429659,
+        0.006040593609213829,
+        0.00902149174362421,
+        1
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.33000001311302185,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Red_Webbing",
+      "color": [
+        0.47617727518081665,
+        0.0012017395347356796,
+        0.005521744955331087,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5899999737739563,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {
+        "sheenColorFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sheenRoughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cabin_Black_Glass",
+      "color": [
+        0.0006381828570738435,
+        0.0014331345446407795,
+        0.003697239561006427,
+        1
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.1599999964237213,
+      "coat": 0.5,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Twill_Highlight",
+      "color": [
+        0.02899118699133396,
+        0.03561437129974365,
+        0.0477757528424263,
+        1
+      ],
+      "metallic": 0.3700000047683716,
+      "roughness": 0.3400000035762787,
+      "coat": 0.20000000298023224,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Display_On",
+      "color": [
+        0.7518950700759888,
+        0.8993844985961914,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.28999999165534973,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        1.3910058975671546,
+        1.6638613438459515,
+        1.850000023841858
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Centre_Mark",
+      "color": [
+        1,
+        0.5668097138404846,
+        0.017936432734131813,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.4699999988079071,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Pad",
+      "color": [
+        0.3799999952316284,
+        0.18799999356269836,
+        0.024000000208616257,
+        1
+      ],
+      "metallic": 0.6499999761581421,
+      "roughness": 0.46000000834465027,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_BrakeRed",
+      "color": [
+        0.6700000166893005,
+        0.004999999888241291,
+        0.008999999612569809,
+        1
+      ],
+      "metallic": 0.2199999988079071,
+      "roughness": 0.23000000417232513,
+      "coat": 0.36000001430511475,
+      "coatRoughness": 0.20000000298023224,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_BlackAnodized",
+      "color": [
+        0.008999999612569809,
+        0.010999999940395355,
+        0.014999999664723873,
+        1
+      ],
+      "metallic": 0.6200000047683716,
+      "roughness": 0.3499999940395355,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Steel",
+      "color": [
+        0.3100000023841858,
+        0.32499998807907104,
+        0.3400000035762787,
+        1
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.36000001430511475,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Titanium",
+      "color": [
+        0.10000000149011612,
+        0.11500000208616257,
+        0.12999999523162842,
+        1
+      ],
+      "metallic": 0.8399999737739563,
+      "roughness": 0.3799999952316284,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Marking",
+      "color": [
+        0.800000011920929,
+        0.8299999833106995,
+        0.8600000143051147,
+        1
+      ],
+      "metallic": 0.20999999344348907,
+      "roughness": 0.3199999928474426,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Friction",
+      "color": [
+        0.2680000066757202,
+        0.27000001072883606,
+        0.2639999985694885,
+        1
+      ],
+      "metallic": 0.800000011920929,
+      "roughness": 0.38999998569488525,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Bore",
+      "color": [
+        0.012000000104308128,
+        0.010999999940395355,
+        0.009999999776482582,
+        1
+      ],
+      "metallic": 0.4000000059604645,
+      "roughness": 0.7699999809265137,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Bell",
+      "color": [
+        0.06499999761581421,
+        0.07100000232458115,
+        0.07900000363588333,
+        1
+      ],
+      "metallic": 0.7200000286102295,
+      "roughness": 0.47999998927116394,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_SatinBlackMg",
+      "color": [
+        0.01600000075995922,
+        0.01899999938905239,
+        0.024000000208616257,
+        1
+      ],
+      "metallic": 0.5400000214576721,
+      "roughness": 0.30000001192092896,
+      "coat": 0.14000000059604645,
+      "coatRoughness": 0.20000000298023224,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Sidewall",
+      "color": [
+        0.014999999664723873,
+        0.017000000923871994,
+        0.019999999552965164,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Tread",
+      "color": [
+        0.019999999552965164,
+        0.020999999716877937,
+        0.023000000044703484,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.6800000071525574,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Cut",
+      "color": [
+        0.004000000189989805,
+        0.004999999888241291,
+        0.007000000216066837,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.7799999713897705,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_Vulcanized",
+      "color": [
+        0.006000000052154064,
+        0.007000000216066837,
+        0.008999999612569809,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.4099999964237213,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "RS_Wheel_RubberType",
+      "color": [
+        0.041999999433755875,
+        0.04500000178813934,
+        0.04800000041723251,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5899999737739563,
+      "coat": 0,
+      "coatRoughness": 0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Azure_Control",
+      "color": [
+        0.02899118699133396,
+        0.288815975189209,
+        0.5989418029785156,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.30000001192092896,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Cabin_Gold_Crest",
+      "color": [
+        0.6870307922363281,
+        0.37867626547813416,
+        0.10615606606006622,
+        1
+      ],
+      "metallic": 0.5799999833106995,
+      "roughness": 0.2800000011920929,
+      "coat": 0,
+      "coatRoughness": 0.17000000178813934,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Wing_Anodized",
+      "color": [
+        0.041999999433755875,
+        0.052000001072883606,
+        0.061000000685453415,
+        1
+      ],
+      "metallic": 0.6899999976158142,
+      "roughness": 0.3199999928474426,
+      "coat": 0.10000000149011612,
+      "coatRoughness": 0.1899999976158142,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Wing_Carbon",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.3100000023841858,
+      "roughness": 0.3449999988079071,
+      "coat": 0.3499999940395355,
+      "coatRoughness": 0.1899999976158142,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "Wing_Carbon.png",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Wing_SatinGraphite",
+      "color": [
+        0.014000000432133675,
+        0.017999999225139618,
+        0.023000000044703484,
+        1
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.36000001430511475,
+      "coat": 0.20000000298023224,
+      "coatRoughness": 0.1899999976158142,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Wing_Black",
+      "color": [
+        0.003000000026077032,
+        0.004000000189989805,
+        0.006000000052154064,
+        1
+      ],
+      "metallic": 0.11999999731779099,
+      "roughness": 0.39500001072883606,
+      "coat": 0,
+      "coatRoughness": 0.1899999976158142,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    },
+    {
+      "name": "Wing_HingeAlloy",
+      "color": [
+        0.2549999952316284,
+        0.2709999978542328,
+        0.2919999957084656,
+        1
+      ],
+      "metallic": 0.8500000238418579,
+      "roughness": 0.25999999046325684,
+      "coat": 0,
+      "coatRoughness": 0.1899999976158142,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "texture": "",
+      "doubleSided": true,
+      "alpha": "OPAQUE",
+      "sheen": {}
+    }
+  ]
+}
