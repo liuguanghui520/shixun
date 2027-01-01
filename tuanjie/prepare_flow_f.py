@@ -98,6 +98,7 @@ def prepare_project():
     plugins = assets / 'Plugins' / 'WebGL'
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
+    shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -119,11 +120,18 @@ def prepare_project():
          'if(!DashboardFrame() && !FlowFCameraFrame() && !StationFrame())'),
         ('if(!DrivingD && !service && scene.field && currentShot==0 && !InRepair)',
          'if(!DashboardFollowing && !DrivingD && !service && scene.field && currentShot==0 && !InRepair)'),
+        ('bool service=DriveWash(dt) || HoldWashD();',
+         'bool service=DriveWash(dt) || HoldWashD();\n'
+         '            bool dashboardService=DriveDashboardWash();\n'
+         '            service|=dashboardService;'),
         ('vehicle.Animate(currentShot==0?displayed:hero,dt);',
          'float? travel = UpdateDashboardPose(out float turn);\n'
          '            vehicle.Animate(currentShot==0?displayed:hero,dt,travel,turn);'),
         ('Site.Arm.Draw(view.transform.position,InRepair,vehicle.SprungBody);',
          'if(!DrawDashboardRepair()) Site.Arm.Draw(view.transform.position,InRepair,vehicle.SprungBody);'),
+        ('            WashFeedback(dt);',
+         '            if(dashboardService) DashboardWashFeedback();\n'
+         '            else WashFeedback(dt);'),
     ))
     patch_source(runtime / 'TestField.cs', (
         ('public TestField(Transform root,Transform vehicle,Camera view,Texture2D contact,bool autumn)',
@@ -135,6 +143,8 @@ def prepare_project():
          'Park=new SolarPark(site,camera,pavement,dashboardSurvey);'),
     ))
     patch_source(runtime / 'SolarPark.cs', (
+        ('internal sealed class SolarPark {', 'internal sealed partial class SolarPark {'),
+        ('Orient();Instances=Calls=0;', 'OrientWithDashboardWash();Instances=Calls=0;'),
         ('public SolarPark(Transform site,Camera camera,Material ground)',
          'public SolarPark(Transform site,Camera camera,Material ground,bool dashboardSurvey)'),
         ('var p=DriveDSite.Position(j,new Vector3(r.ReadSingle(),0,r.ReadSingle()));',
@@ -173,6 +183,79 @@ def prepare_project():
          '            }\n'
          '            if(ride!=null)'),
         ('RunningGear(speed,dt);', 'RunningGear(speed,dt,dashboardSteer);'),
+    ))
+    patch_source(runtime / 'WashCControl.cs', (
+        ('        internal const float Left', '        internal const float TotalSeconds = 65.65f;\n'
+         '        internal const float Left'),
+        ('        internal void Tick(float dt)', '''        // The dashboard owns the clock. Seeking must reproduce the pose even after a hidden frame.
+        internal void SampleDashboard(float progress)
+        {
+            time = progress * TotalSeconds;
+            leg = 1;
+            while (leg < Done && time >= Seconds[leg]) time -= Seconds[leg++];
+            if (leg == Done || progress >= 1f)
+            {
+                leg = Done;Current = default;PhaseT = 1f;Spin = 0f;rpm = 0;
+                return;
+            }
+            PhaseT = (float)(time / Seconds[leg]);
+            Current = Sample(leg, time);
+            SpinProfile();
+        }
+        internal void Tick(float dt)'''),
+    ))
+    patch_source(runtime / 'WashCEffects.cs', (
+        ('        readonly WashCEffectsMask film', '''        static readonly int DashboardFace=Shader.PropertyToID("_DashboardWashFace");
+        static readonly int DashboardRight=Shader.PropertyToID("_DashboardWashRight");
+        static readonly int DashboardNormal=Shader.PropertyToID("_DashboardWashNormal");
+        readonly WashCEffectsMask film'''),
+        ('Vector3 rollerCenter,Vector3 rollerAxis,Transform roller=null,int tier=3)',
+         'Vector3 rollerCenter,Vector3 rollerAxis,Transform roller=null,int tier=3,\n'
+         '            Quaternion? dashboardBearing=null,Vector3 dashboardFace=default)'),
+        ('            Vector3 p=rollerCenter-Face;', '''            var bearing=dashboardBearing ?? Quaternion.identity;
+            var inverse=Quaternion.Inverse(bearing);
+            Vector3 p=inverse*(rollerCenter-(dashboardBearing.HasValue ? dashboardFace : Face));
+            rollerAxis=inverse*rollerAxis;
+            Shader.SetGlobalVector(DashboardFace,dashboardBearing.HasValue
+                ? new Vector4(dashboardFace.x,dashboardFace.y,dashboardFace.z,1) : Vector4.zero);
+            if(dashboardBearing.HasValue)
+            {
+                Shader.SetGlobalVector(DashboardRight,bearing*Vector3.right);
+                Shader.SetGlobalVector(DashboardNormal,bearing*Normal);
+            }'''),
+        ('pending|=film.Tick(dt,touching,paused,spray,u,v,a,b,d,z);',
+         'if(!dashboardBearing.HasValue) pending|=film.Tick(dt,touching,paused,spray,u,v,a,b,d,z);'),
+        ('            disposed=true;\n            Shader.SetGlobalVector(Plate,Vector4.zero);',
+         '            disposed=true;\n            Shader.SetGlobalVector(DashboardFace,Vector4.zero);\n'
+         '            Shader.SetGlobalVector(Plate,Vector4.zero);'),
+    ))
+    shaders = assets / 'Shaders'
+    patch_source(shaders / 'WashCPile.shader', (
+        ('    float4 _DriveENip;', '    float4 _DriveENip;\n'
+         '    float4 _DashboardWashFace,_DashboardWashRight,_DashboardWashNormal;'),
+        ('        const float3 planeN=float3(0.,.68,-.73321206);\n'
+         '        const float3 upPlate=float3(0.,.73321206,.68);',
+         '''        float3 planeN=lerp(float3(0.,.68,-.73321206),_DashboardWashNormal.xyz,_DashboardWashFace.w);
+        float3 axis=lerp(float3(1.,0.,0.),_DashboardWashRight.xyz,_DashboardWashFace.w);
+        float3 upPlate=cross(axis,planeN);
+        float3 glass=lerp(DDWashFace,_DashboardWashFace.xyz,_DashboardWashFace.w);'''),
+        ('dot(w-DDWashFace,planeN)', 'dot(w-glass,planeN)'),
+        ('float2(w.x-DDWashFace.x,dot(w-DDWashFace,upPlate))', 'float2(dot(w-glass,axis),dot(w-glass,upPlate))'),
+    ))
+    patch_source(shaders / 'WashCSpray.shader', (
+        ('        float4 _DriveENip;', '        float4 _DriveENip;\n'
+         '        float4 _DashboardWashFace,_DashboardWashRight,_DashboardWashNormal;'),
+        ('            const float3 normal=float3(0.,.68,-.73321206);\n'
+         '            const float3 slope=float3(0.,.73321206,.68);',
+         '''            float3 normal=lerp(float3(0.,.68,-.73321206),_DashboardWashNormal.xyz,_DashboardWashFace.w);
+            float3 along=lerp(float3(1.,0.,0.),_DashboardWashRight.xyz,_DashboardWashFace.w);
+            float3 slope=cross(along,normal);
+            float3 glass=lerp(DDWashFace,_DashboardWashFace.xyz,_DashboardWashFace.w);'''),
+        ('float axisX=TransformObjectToWorldDir(float3(0.,0.,1.)).x;',
+         'float axisX=dot(TransformObjectToWorldDir(float3(0.,0.,1.)),along);'),
+        ('+float3(.14*(r-.5),0.,0.);', '+along*(.14*(r-.5));'),
+        ('w=DDWashFace+float3(source.x,0.,0.)', 'w=glass+along*source.x'),
+        ('dot(w-DDWashFace,normal)', 'dot(w-glass,normal)'),
     ))
     print(f'大屏团结工程：{PROJECT}', flush=True)
 

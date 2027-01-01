@@ -3,6 +3,14 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
+const D=require('../dispatch'),Patrol=require('../fleet');
+const site=(()=>{
+  global.window={};
+  try{
+    require('../scene/site-data');
+    return window.CSP_SITE;
+  }finally{delete global.window;}
+})();
 
 function setup(available=true){
   const window=Object.assign(new EventTarget(),{isSecureContext:true});
@@ -71,13 +79,13 @@ test('camera selection, GPU loss and recovery reuse the dashboard and latest cam
   assert.equal(r.showShot('tower'),false);
 });
 
-test('Flow F takes the V02 follow view after the player announces pose support',async t=>{
+test('Flow F follows only the selected V02 or V10 once the player announces pose support',async t=>{
   const ctx=setup(),r=ctx.stationRenderer('flow-f');
   await settle();
   assert.equal(r.initialShot,'all');
   assert.match(r.cinemaUrl,/\?build=flow-f$/);
   const calls=[];
-  const player={stationCamera:name=>calls.push(name),stationPaused(){},stationFollow:pose=>calls.push(pose)};
+  const player={stationCamera:(name,id)=>calls.push([name,id]),stationPaused(){},stationFollow:(id,pose,job)=>calls.push([id,pose,job])};
   r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
   t.after(()=>{r.cinema.value=null});
   await settle();
@@ -86,32 +94,34 @@ test('Flow F takes the V02 follow view after the player announces pose support',
       data:{type:'tuanjie',event,value:'device lost'}}));
   }
   signal('ready');
-  assert.equal(calls.at(-1),'site');
+  assert.deepEqual(calls.at(-1),['site',null]);
   signal('dashboard-ready',{});
   assert.equal(r.showShot('follow','V02'),false);
   signal('dashboard-ready');
   assert.equal(r.showShot('follow','V07'),false);
   assert.equal(r.showShot('follow','V02'),true);
   const pose={x:-8,y:-23,deg:240};
-  r.followPose(pose);
-  assert.deepEqual(calls.slice(-2),['dashboard-follow',pose]);
+  r.followPose('V02',pose);
+  assert.deepEqual(calls.slice(-2),[['dashboard-follow','V02'],['V02',pose,undefined]]);
+  assert.equal(r.showShot('follow','V10'),true);
+  r.followPose('V02',{...pose,x:18});
+  assert.deepEqual(calls.at(-1),['dashboard-follow','V10']);
+  const wash={mirror:2323,phase:'wash',progress:.5};
+  r.followPose('V10',pose,wash);
+  assert.deepEqual(calls.at(-1),['V10',pose,wash]);
   signal('fallback');
-  r.followPose({...pose,x:34});
-  assert.equal(calls.at(-1),pose);
+  r.followPose('V10',{...pose,x:34},wash);
+  assert.deepEqual(calls.at(-1),['normal',undefined]);
   const api={camera:name=>calls.push(name)};
   r.ready('GPU')(api);
   assert.equal(calls.at(-1),'follow');
 });
 
 test('a dashboard order animates the V02 arm only between arrival and inspection',()=>{
-  const ctx=setup(),D=require('../dispatch'),Patrol=require('../fleet');
-  global.window={};
-  require('../scene/site-data');
-  const site=window.CSP_SITE;
-  delete global.window;
+  const ctx=setup();
   const sim=Patrol.initial(site),runner=Patrol.machine(sim,site,D);
   const car=runner.car('V02'),order=runner.current(car);
-  const animation=()=>ctx.dashboardRepair(car,order);
+  const animation=()=>ctx.dashboardJob(car,order);
   assert.equal(order.device,'H00000');
   assert.equal(car.phase,'travel');
   assert.equal(animation(),undefined);
@@ -128,13 +138,48 @@ test('a dashboard order animates the V02 arm only between arrival and inspection
   runner.tick(4);
   assert.equal(animation().progress,progress);
   runner.pause();
-  assert.equal(ctx.dashboardRepair({...car,fault:'故障'},order),undefined);
-  assert.equal(ctx.dashboardRepair({...car,manual:true},order),undefined);
-  assert.equal(ctx.dashboardRepair(car,{...order,vehicle:'V45'}),undefined);
+  assert.equal(ctx.dashboardJob({...car,fault:'故障'},order),undefined);
+  assert.equal(ctx.dashboardJob({...car,manual:true},order),undefined);
+  assert.equal(ctx.dashboardJob(car,{...order,vehicle:'V45'}),undefined);
   for(let i=0;i<200&&car.phase==='repair';i++)runner.tick(.1);
   assert.equal(car.phase,'verify');
   assert.equal(animation(),undefined);
   runner.tick(5);
+  assert.equal(order.status,'done');
+  assert.equal(animation(),undefined);
+});
+
+test('the V10 dust order drives wash progress through arrival, pause and inspection',()=>{
+  const ctx=setup();
+  const sim=Patrol.initial(site),runner=Patrol.machine(sim,site,D);
+  const car=runner.car('V10'),order=runner.current(car);
+  const animation=()=>ctx.dashboardJob(car,order);
+  assert.equal(order.device,'H02323');
+  assert.equal(car.phase,'travel');
+  assert.equal(animation(),undefined);
+  for(let i=0;i<4000&&car.phase==='travel';i++)runner.tick(.1);
+  assert.equal(car.phase,'repair');
+  assert.equal(animation().phase,'wash');
+  assert.equal(animation().mirror,2323);
+  const [east,north]=site.mirrors[2323];
+  assert.ok(Math.abs(Math.hypot(east-car.pose.x,north-car.pose.y)-4.85)<.01);
+  for(let i=0;i<32;i++)runner.tick(.1);
+  const progress=animation().progress;
+  assert.ok(progress>0&&progress<1);
+  runner.pause();
+  runner.tick(.1);
+  assert.equal(animation().progress,progress);
+  runner.pause();
+  for(const flag of ['manual','fault','external','telemetry'])
+    assert.equal(ctx.dashboardJob({...car,[flag]:true},order),undefined);
+  for(const change of [{status:'pending'},{id:99},{vehicle:'V02'},{device:'H00000'},{type:'part'}])
+    assert.equal(ctx.dashboardJob(car,{...order,...change}),undefined);
+  assert.equal(ctx.dashboardJob(runner.car('V02'),order),undefined);
+  for(let i=0;i<100&&car.phase==='repair';i++)runner.tick(.1);
+  assert.equal(car.phase,'verify');
+  assert.equal(order.status,'active');
+  assert.equal(animation(),undefined);
+  for(let i=0;i<50&&car.phase==='verify';i++)runner.tick(.1);
   assert.equal(order.status,'done');
   assert.equal(animation(),undefined);
 });

@@ -109,24 +109,26 @@
     }
     lighting();
   }
-  function select(id) {
-    if (id==='dashboard-follow' && dashboardReady) {
-      if (vehicle!=='V02') { vehicle='V02';updateCamera(); }
-      send('SetStation',{view:'normal',guide:false});
-      if(!dashboardFollowing){
-        dashboardFollowing=true;
-        resetResolution();
-      }
-      nextPose=0;
-      return;
-    }
-    if (dashboardFollowing) {
+  function select(id, target) {
+    const follow=id==='dashboard-follow'&&dashboardReady&&(target==='V02'||target==='V10');
+    if (dashboardFollowing&&(!follow||target!==vehicle)) {
       send('SetDashboardPose',{enabled:false});
       dashboardFollowing=false;
       clearTimeout(poseTimer);
       poseTimer=lastPose=pendingPose=null;
       delete canvas.dataset.followPosition;
       resetResolution();
+    }
+    if (follow) {
+      vehicle=target;
+      view='normal';
+      updateCamera();
+      if(!dashboardFollowing){
+        dashboardFollowing=true;
+        nextPose=0;
+        resetResolution();
+      }
+      return;
     }
     if (id==='repair') vehicle='V02';
     if (id==='work') vehicle='V10';
@@ -151,7 +153,7 @@
     updatePause();
   };
   document.addEventListener('visibilitychange',updatePause);
-  window.stationCamera=id=>{panel(false);select(id)};
+  window.stationCamera=(id,target)=>{panel(false);select(id,target)};
   function sendLatestPose() {
     poseTimer=null;
     if(!pendingPose||!dashboardFollowing||closed)return;
@@ -160,15 +162,17 @@
     nextPose=performance.now()+40;
     send('SetDashboardPose',{enabled:true,...lastPose});
   }
-  window.stationFollow=(pose,job)=>{
-    if(closed||!dashboardFollowing||!pose||!Number.isFinite(pose.x)||
+  window.stationFollow=(id,pose,job)=>{
+    if(closed||!dashboardFollowing||id!==vehicle||!pose||!Number.isFinite(pose.x)||
       !Number.isFinite(pose.y)||!Number.isFinite(pose.deg))return;
     const yaw=pose.deg%360;
     const latest=pendingPose||lastPose;
     const previousJob=latest?.job;
     if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw&&previousJob?.mirror===job?.mirror&&
-      previousJob?.height===job?.height&&previousJob?.progress===job?.progress)return;
-    pendingPose=job?{x:pose.x,z:pose.y,yaw,job}:{x:pose.x,z:pose.y,yaw};
+      previousJob?.phase===job?.phase&&previousJob?.height===job?.height&&previousJob?.progress===job?.progress)return;
+    pendingPose={vehicleId:cars[id],x:pose.x,z:pose.y,yaw,job};
+    // Drop a pending action immediately when the order leaves its service phase.
+    if(previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
     if(poseTimer)return;
     const delay=nextPose-performance.now();
     if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);

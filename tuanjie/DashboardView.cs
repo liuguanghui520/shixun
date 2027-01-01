@@ -10,6 +10,7 @@ namespace CarTwin.Runtime
         sealed class DashboardPose
         {
             public bool enabled;
+            public string vehicleId;
             public float x;
             public float z;
             public float yaw;
@@ -47,25 +48,29 @@ namespace CarTwin.Runtime
             if (!pose.enabled)
             {
                 dashboardPose = null;
+                ReleaseDashboardWash();
                 dashboardTracking = false;
                 return;
             }
+            if (pose.vehicleId != state.vehicleId || (pose.vehicleId != "CAR_001" && pose.vehicleId != "CAR_002")) return;
             if (!(Mathf.Abs(pose.x) <= 4000f && Mathf.Abs(pose.z) <= 4000f) || !Finite(pose.yaw)) return;
             pose.yaw %= 360f;
             var work = pose.job;
-            if (work != null && (work.phase != "repair" || !Finite(work.progress) ||
-                               !(work.height >= 1f && work.height <= 3f))) pose.job = null;
+            if (work != null && (!Finite(work.progress) ||
+                (pose.vehicleId == "CAR_001" ? work.phase != "wash" :
+                    work.phase != "repair" || !(work.height >= 1f && work.height <= 3f)))) pose.job = null;
+            if (pose.job == null) ReleaseDashboardWash();
             dashboardPose = pose;
         }
 
         bool DashboardFollowing => dashboardPose != null && Site != null &&
-            Site.Mode == "normal" && state.vehicleId == "CAR_002" && currentShot == 0 && !DrivingD;
+            Site.Mode == "normal" && state.vehicleId == dashboardPose.vehicleId && currentShot == 0 && !DrivingD;
 
         bool DashboardRepairPoint(out Vector3 target, out float progress)
         {
             target = Vector3.zero;
             progress = 0f;
-            if (!DashboardFollowing || !dashboardTracking || dashboardPose.job == null) return false;
+            if (!DashboardFollowing || !dashboardTracking || dashboardPose.job?.phase != "repair") return false;
             var work = dashboardPose.job;
             if (work.mirror < 0 || work.mirror >= Site.MirrorCount) return false;
             var mirror = Site.MirrorCentre(work.mirror);
@@ -101,6 +106,7 @@ namespace CarTwin.Runtime
             dashboardPosition = Vector3.Lerp(dashboardPosition, target, blend);
             dashboardYaw = Mathf.LerpAngle(dashboardYaw, dashboardPose.yaw, blend);
             dashboardTracking = true;
+            if (dashboardWashVehicle != null) return 0f;
             vehicleRoot.SetPositionAndRotation(dashboardPosition, Quaternion.Euler(0, dashboardYaw, 0));
 
             if (snap) return 0f;
@@ -123,7 +129,8 @@ namespace CarTwin.Runtime
             var facing = Quaternion.Euler(0, dashboardYaw, 0);
             var eye = dashboardPosition + facing * new Vector3(2.8f, 4.4f, -8.5f);
             var focus = dashboardPosition + facing * new Vector3(0, 1.3f, 1.2f);
-            if (DashboardRepairPoint(out var target, out var progress))
+            if (dashboardWashVehicle != null) DashboardWashCamera(ref eye, ref focus);
+            else if (DashboardRepairPoint(out var target, out var progress))
             {
                 var along = Vector3.ProjectOnPlane(target - dashboardPosition, Vector3.up).normalized;
                 var workFocus = Vector3.Lerp(vehicle.SprungBody.TransformPoint(new Vector3(0f, 1.2f, -1.28f)), target, .55f);

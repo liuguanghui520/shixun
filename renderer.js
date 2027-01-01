@@ -1,12 +1,15 @@
 'use strict';
 
 const stationShots={panorama:'tower',all:'site',tower:'tower'};
-function dashboardRepair(car,order){
-  if(car.id!=='V02'||car.phase!=='repair'||car.manual||car.fault||car.external||car.telemetry||
+const dashboardCars=new Set(['V02','V10']);
+function dashboardJob(car,order){
+  if(!dashboardCars.has(car.id)||car.phase!=='repair'||car.manual||car.fault||car.external||car.telemetry||
     !order||order.id!==car.active||order.status!=='active'||order.vehicle!==car.id||
     order.device!==car.target||!/^H\d{5}$/.test(order.device)||!Number.isFinite(car.ratio))return;
+  const mirror=Number(order.device.slice(1)),progress=Math.max(0,Math.min(1,car.ratio));
+  if(car.id==='V10')return order.type==='dust'?{mirror,phase:'wash',progress}:undefined;
   const height={angle:2.48,heat:1.62,part:({1:1.46,2:1.92,3:2.36})[order.part]}[order.type]??1.55;
-  return {mirror:Number(order.device.slice(1)),phase:'repair',progress:Math.max(0,Math.min(1,car.ratio)),height};
+  return {mirror,phase:'repair',progress,height};
 }
 async function playerAvailable(preference){
   if(preference==='three'||!window.isSecureContext||!navigator.gpu?.requestAdapter)return false;
@@ -39,7 +42,7 @@ function stationRenderer(preference){
   const gpu=computed(()=>engine.value?(playerReady.value?(flowF?'团结引擎 · Flow F WebGPU':'团结引擎 · WebGPU'):null):threeGpu.value);
   const activeFrame=computed(()=>engine.value?cinema.value:scene.value);
   const bridge=()=>!engine.value&&threeGpu.value!==null?scene.value?.contentWindow?.CSPBusiness:null;
-  let shot=initialShot,pending=null,canFollow=false;
+  let shot=initialShot,followCar=null,pending=null,canFollow=false;
   playerAvailable(preference).then(found=>{
     available.value=found;
     engine.value=found&&checking.value;
@@ -47,20 +50,23 @@ function stationRenderer(preference){
     if(!found&&(preference==='tuanjie'||flowF))reason.value='未检测到团结构建或 WebGPU 不可用';
   });
   function showShot(name,target){
-    const follow=name==='follow'&&target==='V02'&&canFollow;
+    const follow=name==='follow'&&dashboardCars.has(target)&&canFollow;
     if(!available.value||(!follow&&!Object.hasOwn(stationShots,name)))return false;
     pending=null;
     shot=name;
+    followCar=follow?target:null;
     engine.value=true;
-    if(playerReady.value)cinema.value.contentWindow.stationCamera(follow?'dashboard-follow':stationShots[name]);
+    if(playerReady.value)cinema.value.contentWindow.stationCamera(follow?'dashboard-follow':stationShots[name],followCar);
     return true;
   }
-  function followPose(pose,job){
-    if(engine.value&&shot==='follow'&&canFollow)cinema.value?.contentWindow.stationFollow(pose,job);
+  function followPose(id,pose,job){
+    if(engine.value&&followCar===id&&canFollow)cinema.value?.contentWindow.stationFollow(id,pose,job);
   }
   // Keep only the latest camera request while the interactive scene starts.
   function interactive(action){
     checking.value=false;
+    if(followCar&&playerReady.value)cinema.value?.contentWindow.stationCamera('normal');
+    followCar=null;
     engine.value=false;
     const api=bridge();
     if(api)action?.(api);
@@ -93,7 +99,7 @@ function stationRenderer(preference){
       if(e.data.event==='ready'){
         clearTimeout(timer);
         playerReady.value=true;
-        if(engine.value)showShot(shot,shot==='follow'?'V02':undefined);
+        if(engine.value)showShot(shot,followCar);
       }
     }
     window.addEventListener('message',receive);

@@ -332,10 +332,10 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function sync(){
     const b=bridge();
     if(!b){
-      if(engine.value&&view.value==='follow'&&focusId.value==='V02'){
+      if(engine.value&&view.value==='follow'){
         const car=unit.value;
-        renderer.followPose((showing.value?display.draw(Vue.toRaw(car)):car).pose,
-          local?dashboardRepair(car,current.value):undefined);
+        renderer.followPose(car.id,(showing.value?display.draw(Vue.toRaw(car)):car).pose,
+          local?dashboardJob(car,current.value):undefined);
       }
       return;
     }
