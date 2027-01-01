@@ -408,7 +408,7 @@ dt{max-width:65%}
 
 .dock .pan-toggle[aria-pressed=true]{color:white;background:var(--blue)}
 .dock .pan-toggle .glyph{width:16px}
-.fleet-open :is(.summary,.task){display:none}
+:is(.fleet-open,.flow-fleet) :is(.summary,.task){display:none}
 .fleet-open .body{--body-space:12px}
 .device-panel{container-type:inline-size}
 .body .status-filters{gap:8px}

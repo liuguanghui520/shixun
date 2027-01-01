@@ -22,15 +22,22 @@ test('a single slow frame leaves quality stable and sustained load can recover',
   assert.equal(budget.scale,1);
 });
 
-test('Flow F preserves the final pose across throttling and pauses only when hidden',async()=>{
+test('Flow F switches live poses, routes and fleet markers without pausing the visible canvas',async()=>{
   const canvas=Object.assign(new EventTarget(),{id:'station-gpu',dataset:{},clientWidth:800,clientHeight:600});
-  const nodes=new Map([[canvas.id,canvas],['tier',{value:'3'}]]);
+  const element=()=>({
+    hidden:false,children:[],dataset:{},attributes:{},
+    style:{getPropertyValue(key){return this[key]},setProperty(key,value){this[key]=value}},
+    append(...children){this.children.push(...children)},
+    setAttribute(key,value){this.attributes[key]=value}
+  });
+  const tags=Object.assign(element(),{clientWidth:800,clientHeight:600,hidden:true});
+  const nodes=new Map([[canvas.id,canvas],['tier',{value:'3'}],['fleet-tags',tags]]);
   const document=Object.assign(new EventTarget(),{
-    hidden:false, querySelectorAll:()=>[], createElement:()=>({}), head:{append:script=>script.onload()},
+    hidden:false, querySelectorAll:()=>[], createElement:element, head:{append:script=>script.onload()},
     getElementById(id){if(!nodes.has(id))nodes.set(id,{value:0});return nodes.get(id);}
   });
   const window=Object.assign(new EventTarget(),{isSecureContext:true});
-  const calls=[];
+  const calls=[],messages=[];
   const player={
     SendMessage(_,method,payload){calls.push([method,JSON.parse(payload)]);},
     Module:{pauseMainLoop:()=>calls.push('pause'),resumeMainLoop:()=>calls.push('resume')}
@@ -42,7 +49,7 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
     now+=ms;
     for(const [id,{at,fn}] of pending)if(at<=now){pending.delete(id);fn();}
   }
-  const context=vm.createContext({window, document, parent:{postMessage(){}},
+  const context=vm.createContext({window, document, parent:{postMessage:data=>messages.push(data)},
     navigator:{gpu:{requestAdapter:async()=>({})}}, location:{search:'?build=flow-f',origin:'http://localhost'},
     performance:{now:()=>now}, URLSearchParams, ResizeObserver:class {observe(){}},
     addEventListener:window.addEventListener.bind(window),
@@ -50,6 +57,7 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
     clearTimeout:id=>pending.delete(id)
   });
   vm.runInContext(read('frame-budget.js'),context);
+  vm.runInContext(read('fleet-overlay.js'),context);
   vm.runInContext(read('scene.js'),context);
   await new Promise(resolve=>setImmediate(resolve));
   function signal(name,detail={}){
@@ -57,7 +65,7 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   }
   signal('car-ready',{api:'WebGPU'});
   signal('car-helios',{phase:1});
-  signal('car-dashboard-ready',{mirrorFocus:true,routeView:true});
+  signal('car-dashboard-ready',{mirrorFocus:true,routeView:true,fleetView:true});
   window.stationCamera('dashboard-follow','V02');
   window.stationFollow('V02',{x:10,y:20,deg:361});
   window.dispatchEvent(new Event('blur'));
@@ -142,6 +150,36 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   window.stationCamera('site');
   advance(40);
   assert.deepEqual(poses().at(-1),{enabled:false});
+  window.stationCamera('dashboard-fleet',null,frame);
+  assert.deepEqual(calls.at(-1),['SetDashboardFleet',{enabled:true,frame}]);
+  const units=Array.from({length:64},(_,i)=>({id:'V'+String(i+1).padStart(2,'0'),pose:{x:100,y:0,deg:90},state:'work'}));
+  const fleetUpdate=items=>window.stationFleet(items,car=>car,car=>car.state);
+  fleetUpdate(units);
+  assert.equal(tags.children.length,0);
+  signal('car-dashboard-fleet',{x:.5,y:.5,east:.00025,north:.0004});
+  assert.equal(tags.children.filter(b=>!b.hidden).length,64);
+  const rover=tags.children.find(b=>b.children.includes('V03'));
+  assert.equal(rover.style.transform,'translate3d(420px,300px,0) translate(-50%,-50%)');
+  assert.equal(rover.dataset.state,'work');
+  units[2].pose.x=200;
+  units[2].state='fault';
+  fleetUpdate([units[2]]);
+  advance(80);
+  assert.equal(rover.style.transform,'translate3d(440px,300px,0) translate(-50%,-50%)');
+  assert.equal(rover.dataset.state,'fault');
+  assert.equal(tags.children.filter(b=>!b.hidden).length,1);
+  rover.onclick();
+  assert.deepEqual({...messages.at(-1)},{type:'station',event:'selected',value:'V03'});
+  window.stationCamera('dashboard-follow','V03',undefined,'V07');
+  assert.ok(calls.some(call=>call[0]==='SetDashboardFleet'&&!call[1].enabled));
+  assert.equal(tags.hidden,true);
+  const count=messages.length;
+  rover.onclick();
+  assert.equal(messages.length,count);
+  window.stationFollow('V07',spot);
+  assert.deepEqual(poses().at(-1),{enabled:false});
+  window.stationFollow('V03',spot);
+  assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_003',x:6,z:0,yaw:90});
   window.stationPaused(true);
   window.stationPaused(false);
   document.hidden=true;

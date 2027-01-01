@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css?v=flow-route1">
+<link rel="stylesheet" href="screen.css?v=flow-fleet1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
@@ -17,9 +17,9 @@
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js?v=flow-route1"></script>
+<script defer src="renderer.js?v=flow-fleet1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=flow-route1"></script>
+<script defer src="workspace.js?v=flow-fleet1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <button class="primary" :disabled="!code.trim() || busy">连接</button><p role="alert">{{error}}</p>
   </form>
 </main>
-<main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
+<main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'flow-fleet':fleetFocus,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
   <div v-if="mirrorInfo" class="mirror-focus" :style="{left:viewFrame.x*100+'%',top:viewFrame.y*100+'%'}">
     <span class="mirror-pin" aria-hidden="true"></span>
     <div class="mirror-tag">

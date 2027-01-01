@@ -4,6 +4,16 @@ html{background:#132f39;color:#f5fcfd;font:13px/1.45 "Segoe UI","Microsoft YaHei
 [hidden]{display:none!important}
 canvas{display:block;outline:none;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
+#fleet-tags{position:absolute;inset:0;pointer-events:none}
+#fleet-tags .fleet-tag{position:absolute;left:0;top:0;pointer-events:auto;height:23px;padding:0 5px;gap:4px;border:1px solid #c8e8e84d;background:#103239ed;color:#fff;border-radius:6px;box-shadow:0 2px 5px #071d2680;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;transition:transform 80ms linear}
+#fleet-tags .fleet-tag:is(:hover,:focus-visible){z-index:1;background:#056d67;outline:2px solid #e5fff8}
+.fleet-tag i{width:8px;height:8px;background:var(--fleet-tone,#86b2be);clip-path:polygon(50% 0,100% 94%,50% 69%,0 94%);transform:rotate(var(--heading,0deg))}
+.fleet-tag[data-state=patrol]{--fleet-tone:#7abaff}
+.fleet-tag[data-state=work]{--fleet-tone:#5be2bb}
+.fleet-tag[data-state=yield]{--fleet-tone:#ffcd71}
+.fleet-tag[data-state=fault]{--fleet-tone:#ff858c}
+.fleet-tag[data-state=manual]{--fleet-tone:#d8aaff}
+@media(prefers-reduced-motion:reduce){#fleet-tags .fleet-tag{transition:none}}
 button,select,input{font:inherit;color:inherit;cursor:pointer}
 button,select{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;height:31px;white-space:nowrap;background:transparent;border:0;border-radius:7px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #74ffda;outline-offset:-2px}

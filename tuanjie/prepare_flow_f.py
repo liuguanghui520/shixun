@@ -103,6 +103,7 @@ def prepare_project():
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
     shutil.copyfile(HOST / 'DashboardMirrorView.cs', runtime / 'DashboardMirrorView.cs')
     shutil.copyfile(HOST / 'DashboardRoute.cs', runtime / 'DashboardRoute.cs')
+    shutil.copyfile(HOST / 'DashboardFleet.cs', runtime / 'DashboardFleet.cs')
     shutil.copyfile(HOST / 'DashboardRoute.shader', assets / 'Resources' / 'DashboardRoute.shader')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
@@ -147,8 +148,17 @@ def prepare_project():
          'camera=view;\n            DashboardSurvey=dashboardSurvey;\n            car=vehicle;'),
         ('Park=new SolarPark(site,camera,pavement);',
          'Park=new SolarPark(site,camera,pavement,dashboardSurvey);'),
+        ('convoy.Frame(Park.Mode,camera.transform.position,car.position+Vector3.up*h);',
+         'convoy.Frame(Park.Mode,camera.transform.position,car.position+Vector3.up*h,Park.DashboardFleetView);'),
+    ))
+    patch_source(runtime / 'SaltConvoy.cs', (
+        ('public void Frame(string mode, Vector3 eye, Vector3 focus)',
+         'public void Frame(string mode, Vector3 eye, Vector3 focus, bool dashboardFleet)'),
+        ('bool show = vehicle.Independent || mode != "repair" && mode != "work" && (mode != "normal" || !vehicle.Covers(eye, focus));',
+         'bool show = !dashboardFleet && (vehicle.Independent || mode != "repair" && mode != "work" && (mode != "normal" || !vehicle.Covers(eye, focus)));'),
     ))
     patch_source(runtime / 'SolarPark.cs', (
+        ('    internal bool DriveDStations;', '    internal bool DriveDStations;\n    internal bool DashboardFleetView;'),
         ('internal sealed class SolarPark {', 'internal sealed partial class SolarPark {'),
         ('Orient();Instances=Calls=0;', 'OrientWithDashboardWash();Instances=Calls=0;'),
         ('internal Vector3 MirrorCentre(int index) => centres[index];',

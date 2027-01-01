@@ -5,7 +5,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
 
   const ids=mirrors.map((_,i)=>D.idOf(i));
   const local=!live;
-  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,routeFocus}=renderer;
+  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,routeFocus,fleetFocus}=renderer;
   const roster=Patrol.roster(site);
   const assets=[...site.items.filter(o=>o.kind==='facility'),...roster];
   const key='helios-patrol-'+site.version;
@@ -150,16 +150,20 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   // Keep the scene full bleed, with the camera aimed at the unobstructed area.
   function frameScene(){
     const overlay=toolset.value;
-    if(mirrorFocus.value||routeFocus.value){
-      const right=Math.max(innerWidth*.34,(overlay?.getBoundingClientRect().left??innerWidth)-8);
+    if(mirrorFocus.value||routeFocus.value||fleetFocus.value){
+      const below=fleetFocus.value&&overlay&&getComputedStyle(overlay).getPropertyValue('--overlay').trim()==='bottom';
+      const box=overlay?.getBoundingClientRect();
+      const right=Math.max(innerWidth*.34,(below?innerWidth:box?.left??innerWidth)-8);
       const header=document.querySelector('header');
       const top=Math.min(innerHeight*.3,header?.getBoundingClientRect().bottom??0);
-      const bottom=Math.max(top+innerHeight*.25,dock.value?.getBoundingClientRect().top??innerHeight);
+      const bottomLimit=below?box.top-8:dock.value?.getBoundingClientRect().top??innerHeight;
+      const bottom=Math.max(top+innerHeight*.25,bottomLimit);
       const frame={x:right/innerWidth/2,y:(top+bottom)/innerHeight/2,
         width:right/innerWidth,height:(bottom-top)/innerHeight};
       viewFrame.value=frame;
       if(mirrorFocus.value)renderer.frameMirror(frame);
-      else renderer.frameRoute(frame);
+      else if(routeFocus.value)renderer.frameRoute(frame);
+      else renderer.frameFleet(frame);
       return;
     }
     const api=bridge();
@@ -172,8 +176,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       ? {width:left,height:innerHeight,top:0}
       : {width:innerWidth,height:Math.max(1,top-header),top:header});
   }
-  watch([panel,gpu,mirrorFocus,routeFocus],frameScene,{flush:'post'});
-  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||routeFocus.value)frameScene()});
+  watch([panel,gpu,mirrorFocus,routeFocus,fleetFocus],frameScene,{flush:'post'});
+  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||routeFocus.value||fleetFocus.value)frameScene()});
   watch(toolset,el=>{toolsSize.disconnect();if(el)toolsSize.observe(el)});
   window.addEventListener('resize',frameScene);
   let timer;
@@ -185,7 +189,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function message(text){toast.value=text;clearTimeout(timer);timer=setTimeout(()=>toast.value='',3000)}
   function open(name){
     if(name==='vehicle'&&panel.value!=='vehicle')fleetQuery.value='';
-    if(fleetMode.value&&name!=='fleet'&&view.value==='fleet')view.value='top';
+    if(fleetMode.value&&name!=='fleet'&&view.value==='fleet'&&!fleetFocus.value)view.value='top';
     panel.value=name;
     if(name==='fault'&&!selected.value.startsWith('H'))selected.value='H00000';
     if(name==='device'&&selected.value)search.value='';
@@ -200,9 +204,10 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       sync();
     }
     const target=name==='object'?(kind==='mirror'?id:null):id||focusId.value;
-    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,viewFrame.value)){
+    const model=name==='follow'||name==='route'?runner.car(target)?.model:undefined;
+    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,viewFrame.value,model)){
       view.value=name;planView.value=false;angle.value='';
-      if(name==='follow'||name==='route')sync();
+      if(name==='follow'||name==='route'||name==='fleet')sync();
       if(name==='object'){
         selected.value=id;
         mirrorOrderId.value=orderId;
@@ -372,7 +377,9 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function sync(){
     const b=bridge();
     if(!b){
-      if(engine.value&&(view.value==='follow'||view.value==='route')){
+      if(engine.value&&fleetFocus.value){
+        renderer.fleetPoses(fleetMode.value?matches.value:sim.units,displayed,groupOf);
+      }else if(engine.value&&(view.value==='follow'||view.value==='route')){
         const car=unit.value;
         const shown=displayed(car),job=local?dashboardJob(car,current.value):undefined;
         if(view.value==='route')renderer.routePose(car.id,shown.pose,job,Vue.toRaw(shown.route),shown.index,showPath.value);
@@ -410,7 +417,11 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     if(e.origin!==location.origin||e.source!==activeFrame.value?.contentWindow||e.data?.type!=='station')return;
     const {event,value}=e.data;
     if(event==='escape')return open('');
-    if(engine.value)return;
+    if(engine.value){
+      if(fleetFocus.value&&event==='selected'&&typeof value==='string'&&
+        (fleetMode.value?visibleIds.value.has(value):roster.some(c=>c.id===value)))pick(value);
+      return;
+    }
     if(event==='ready'){
       const pending=renderer.ready(value);
       bridge().panMode(pan.value);syncLayers();sync();frameScene();
@@ -448,7 +459,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       if(background)return;
       sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&
-        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!routeFocus.value)camera('follow');
+        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!routeFocus.value&&!fleetFocus.value)camera('follow');
     }
   }
   let nextRead=0;
@@ -481,6 +492,6 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
   return {followReports,motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
-    toolset,mirrorInfo,viewFrame,routeFocus,activeRoute,
+    toolset,mirrorInfo,viewFrame,routeFocus,activeRoute,fleetFocus,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,cinemaUrl:renderer.cinemaUrl,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

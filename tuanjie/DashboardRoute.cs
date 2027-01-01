@@ -15,7 +15,7 @@ namespace CarTwin.Runtime
         }
 
         [Serializable]
-        sealed class DashboardRouteFrame
+        sealed class DashboardViewport
         {
             public float x = .5f, y = .5f, width = 1f, height = 1f;
 
@@ -28,12 +28,12 @@ namespace CarTwin.Runtime
         {
             public bool enabled;
             public string vehicleId;
-            public DashboardRouteFrame frame;
+            public DashboardViewport frame;
             public DashboardRoutePoint[] points;
         }
 
         string dashboardRouteVehicle;
-        DashboardRouteFrame dashboardRouteFrame = new DashboardRouteFrame();
+        DashboardViewport dashboardRouteFrame = new DashboardViewport();
         Mesh dashboardRouteMesh, dashboardRouteMarker;
         Material dashboardRouteMaterial;
         MaterialPropertyBlock dashboardRouteInk;

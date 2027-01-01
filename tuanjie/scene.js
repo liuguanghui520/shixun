@@ -8,6 +8,7 @@
   const notify=(event,value)=>parent.postMessage({type:'tuanjie',event,value},location.origin);
   const $ = id => document.getElementById(id);
   const canvas = $('station-gpu');
+  const fleet=fleetOverlay($('fleet-tags'),id=>parent.postMessage({type:'station',event:'selected',value:id},location.origin));
   const cars = Object.freeze({V02:'CAR_002', V07:'CAR_003', V10:'CAR_001'});
   const flowF = new URLSearchParams(location.search).get('build') === 'flow-f';
   const base = flowF ? './flow-f/' : './0a907e23a13d93d4/';
@@ -19,6 +20,7 @@
   let lastPose, pendingPose, poseTimer, nextPose = 0;
   let dashboardReady = false, dashboardFollowing = false, mirrorReady = false, mirrorId = null, mirrorFrame;
   let routeReady = false, dashboardRouting = false, routeFrame, routePath, routeDistances;
+  let fleetReady=false, dashboardFleet=false, fleetFrame, dashboardVehicle=null;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
   function progress(value, text) {
@@ -36,6 +38,7 @@
   function closePlayer() {
     if (closed) return;
     closed = true;
+    fleet.hide();
     clearTimeout(startupTimer);
     clearTimeout(resizeTimer);
     clearTimeout(poseTimer);
@@ -54,9 +57,9 @@
   function size(force=false) {
     if (closed || !canvas.clientWidth || !canvas.clientHeight) return;
     const w=canvas.clientWidth, h=canvas.clientHeight, tier=+$('tier').value;
-    const closeup=flowF&&(dashboardFollowing||mirrorId!==null);
-    const limit = (closeup?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
-    const ratio = (closeup?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
+    const interactive=flowF&&(dashboardFollowing||mirrorId!==null||dashboardFleet);
+    const limit = (interactive?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
+    const ratio = (interactive?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
     const scale = (budget?.scale??tierFactor) * Math.min(ratio,Math.sqrt(limit/(w*h)),4096/w,4096/h);
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     if (!force && width===canvas.width && height===canvas.height) return;
@@ -118,24 +121,43 @@
     send('SetDashboardMirror',{enabled:true,mirror:Number(id.slice(1)),...mirrorFrame});
   }
   function setRouteFrame(id,frame={x:.5,y:.5,width:1,height:1}) {
-    if(!dashboardRouting||id!==vehicle||closed)return;
+    if(!dashboardRouting||id!==dashboardVehicle||closed)return;
     const {x,y,width,height}=frame;
     if(routeFrame?.x===x&&routeFrame.y===y&&routeFrame.width===width&&routeFrame.height===height)return;
     routeFrame={x,y,width,height};
-    send('SetDashboardRoute',{enabled:true,vehicleId:cars[id],frame:routeFrame});
+    send('SetDashboardRoute',{enabled:true,vehicleId:cars[vehicle],frame:routeFrame});
   }
-  function select(id, target, frame) {
-    const route=id==='dashboard-route'&&routeReady&&Object.hasOwn(cars,target);
-    const follow=route||id==='dashboard-follow'&&dashboardReady&&Object.hasOwn(cars,target);
+  function setFleetFrame(frame={x:.5,y:.5,width:1,height:1}){
+    if(!dashboardFleet||closed)return;
+    const {x,y,width,height}=frame;
+    if(fleetFrame?.x===x&&fleetFrame.y===y&&fleetFrame.width===width&&fleetFrame.height===height)return;
+    fleetFrame={x,y,width,height};
+    send('SetDashboardFleet',{enabled:true,frame:fleetFrame});
+  }
+  function select(id, target, frame, model=target) {
+    const car=Object.hasOwn(cars,model)&&(model===target||
+      fleetReady&&!Object.hasOwn(cars,target)&&/^V(?:0[1-9]|[1-5]\d|6[0-4])$/.test(target));
+    const route=id==='dashboard-route'&&routeReady&&car;
+    const follow=route||id==='dashboard-follow'&&dashboardReady&&car;
     const locate=id==='dashboard-mirror'&&mirrorReady&&/^H\d{5}$/.test(target);
-    if(dashboardRouting&&(!route||target!==vehicle)){
+    const overview=id==='dashboard-fleet'&&fleetReady;
+    const changingCar=target!==dashboardVehicle||model!==vehicle;
+    if(dashboardFleet&&!overview){
+      dashboardFleet=false;
+      fleetFrame=null;
+      fleet.hide();
+      send('SetDashboardFleet',{enabled:false});
+      resetResolution();
+    }
+    if(dashboardRouting&&(!route||changingCar)){
       dashboardRouting=false;
       routeFrame=routePath=routeDistances=null;
       send('SetDashboardRoute',{enabled:false});
     }
-    if (dashboardFollowing&&(!follow||target!==vehicle)) {
+    if (dashboardFollowing&&(!follow||changingCar)) {
       send('SetDashboardPose',{enabled:false});
       dashboardFollowing=false;
+      dashboardVehicle=null;
       clearTimeout(poseTimer);
       poseTimer=lastPose=pendingPose=null;
       delete canvas.dataset.followPosition;
@@ -145,6 +167,15 @@
       send('SetDashboardMirror',{enabled:false});
       mirrorId=mirrorFrame=null;
       resetResolution();
+    }
+    if(overview){
+      view='normal';
+      updateCamera();
+      if(!dashboardFleet)resetResolution();
+      dashboardFleet=true;
+      fleet.show();
+      setFleetFrame(frame);
+      return;
     }
     if(locate){
       if(!mirrorId)resetResolution();
@@ -156,7 +187,8 @@
       return;
     }
     if (follow) {
-      vehicle=target;
+      dashboardVehicle=target;
+      vehicle=model;
       view='normal';
       updateCamera();
       if(!dashboardFollowing){
@@ -193,9 +225,11 @@
     updatePause();
   };
   document.addEventListener('visibilitychange',updatePause);
-  window.stationCamera=(id,target,frame)=>{panel(false);select(id,target,frame)};
+  window.stationCamera=(id,target,frame,model)=>{panel(false);select(id,target,frame,model)};
   window.stationMirrorFrame=setMirrorFrame;
   window.stationRouteFrame=setRouteFrame;
+  window.stationFleetFrame=setFleetFrame;
+  window.stationFleet=(...args)=>fleet.update(...args);
   function sendLatestPose() {
     poseTimer=null;
     if(!pendingPose||!dashboardFollowing||closed)return;
@@ -205,7 +239,7 @@
     send('SetDashboardPose',{enabled:true,...lastPose});
   }
   function queuePose(id,pose,job,route,immediate=false){
-    if(closed||!dashboardFollowing||id!==vehicle||!pose||!Number.isFinite(pose.x)||
+    if(closed||!dashboardFollowing||id!==dashboardVehicle||!pose||!Number.isFinite(pose.x)||
       !Number.isFinite(pose.y)||!Number.isFinite(pose.deg))return;
     const yaw=pose.deg%360;
     const latest=pendingPose||lastPose;
@@ -213,7 +247,7 @@
     if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw&&previousJob?.mirror===job?.mirror&&
       previousJob?.phase===job?.phase&&previousJob?.height===job?.height&&previousJob?.progress===job?.progress&&
       latest.routeProgress===route?.routeProgress&&latest.showRoute===route?.showRoute)return;
-    pendingPose={vehicleId:cars[id],x:pose.x,z:pose.y,yaw,job,...route};
+    pendingPose={vehicleId:cars[vehicle],x:pose.x,z:pose.y,yaw,job,...route};
     // Drop a pending action immediately when the order leaves its service phase.
     if(immediate||previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
     if(poseTimer)return;
@@ -235,7 +269,7 @@
     return routeDistances[index-1]+Math.max(0,Math.min(length,along));
   }
   window.stationRoute=(id,pose,job,points,index,visible)=>{
-    if(closed||!dashboardRouting||id!==vehicle||!pose||!Number.isFinite(pose.x)||!Number.isFinite(pose.y)||
+    if(closed||!dashboardRouting||id!==dashboardVehicle||!pose||!Number.isFinite(pose.x)||!Number.isFinite(pose.y)||
       !Array.isArray(points))return;
     const changed=points!==routePath;
     if(changed){
@@ -243,7 +277,7 @@
       routeDistances=new Float64Array(points.length);
       for(let i=1;i<points.length;i++)
         routeDistances[i]=routeDistances[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
-      send('SetDashboardRoute',{enabled:true,vehicleId:cars[id],points:points.map(({x,y})=>({x,y})),frame:routeFrame});
+      send('SetDashboardRoute',{enabled:true,vehicleId:cars[vehicle],points:points.map(({x,y})=>({x,y})),frame:routeFrame});
     }
     queuePose(id,pose,job,{routeProgress:travelled(pose,index),showRoute:!!visible},changed);
   };
@@ -259,10 +293,12 @@
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
   $('more').onchange=e=>{
     const previousMirror=mirrorId;
-    const previousRoute=dashboardRouting?vehicle:null;
+    const previousRoute=dashboardRouting?dashboardVehicle:null;
+    const previousFleet=dashboardFleet;
     select(e.target.value);
     if(previousMirror)notify('mirror-exit',previousMirror);
     if(previousRoute)notify('route-exit',previousRoute);
+    if(previousFleet)notify('fleet-exit');
   };
   $('panel').oninput=e=>{
     if(e.target.id==='tier')resetResolution();
@@ -307,8 +343,10 @@
     dashboardReady=true;
     mirrorReady=detail.mirrorFocus===true;
     routeReady=detail.routeView===true;
-    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady});
+    fleetReady=detail.fleetView===true;
+    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady});
   });
+  listen('car-dashboard-fleet',detail=>fleet.project(detail));
   listen('car-helios',d=>{
     canvas.dataset.phase=String(d.phase);reveal(d);
   });
@@ -320,7 +358,7 @@
   listen('car-metrics',d=>{
     if(!shown||paused||!Number.isFinite(d.fps)||d.fps<=0)return;
     if(budget){
-      if(budget.update(d.fps,dashboardFollowing||mirrorId?'drive':'overview'))scheduleSize();
+      if(budget.update(d.fps,dashboardFollowing||mirrorId||dashboardFleet?'drive':'overview'))scheduleSize();
       return;
     }
     slow=d.fps<22?slow+1:0;

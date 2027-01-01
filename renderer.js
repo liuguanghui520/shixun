@@ -3,13 +3,14 @@
 const stationShots={panorama:'tower',all:'site',tower:'tower'};
 const dashboardCars=new Set(['V02','V07','V10']);
 function dashboardJob(car,order){
-  if(!dashboardCars.has(car.id)||car.manual||car.fault||car.external||car.telemetry||
+  const model=car.model??car.id;
+  if(!dashboardCars.has(model)||(dashboardCars.has(car.id)&&car.id!==model)||car.manual||car.fault||car.external||car.telemetry||
     !/^H\d{5}$/.test(car.target)||!Number.isFinite(car.ratio))return;
   const mirror=Number(car.target.slice(1)),progress=Math.max(0,Math.min(1,car.ratio));
-  if(car.id==='V07')return car.phase==='scan'?{mirror,phase:'scan',progress}:undefined;
+  if(model==='V07')return car.phase==='scan'?{mirror,phase:'scan',progress}:undefined;
   if(car.phase!=='repair'||!order||order.id!==car.active||order.status!=='active'||
     order.vehicle!==car.id||order.device!==car.target)return;
-  if(car.id==='V10')return order.type==='dust'?{mirror,phase:'wash',progress}:undefined;
+  if(model==='V10')return order.type==='dust'?{mirror,phase:'wash',progress}:undefined;
   const height={angle:2.48,heat:1.62,part:({1:1.46,2:1.92,3:2.36})[order.part]}[order.type]??1.55;
   return {mirror,phase:'repair',progress,height};
 }
@@ -38,37 +39,45 @@ function stationRenderer(preference){
   const {ref,computed,watch}=Vue;
   const scene=ref(null),cinema=ref(null),checking=ref(true),available=ref(false);
   const engine=ref(false),playerReady=ref(false),reason=ref(''),threeGpu=ref(null);
-  const mirrorFocus=ref(null),routeFocus=ref(null);
+  const mirrorFocus=ref(null),routeFocus=ref(null),fleetFocus=ref(false);
   const flowF=preference==='flow-f';
   const cinemaUrl='./tuanjie/index.html'+(flowF?'?build=flow-f':'');
   const initialShot=flowF?'all':'panorama';
   const gpu=computed(()=>engine.value?(playerReady.value?(flowF?'团结引擎 · Flow F WebGPU':'团结引擎 · WebGPU'):null):threeGpu.value);
   const activeFrame=computed(()=>engine.value?cinema.value:scene.value);
   const bridge=()=>!engine.value&&threeGpu.value!==null?scene.value?.contentWindow?.CSPBusiness:null;
-  let shot=initialShot,followCar=null,pending=null,canFollow=false,canLocate=false,canRoute=false,shotFrame;
+  let shot=initialShot,followCar=null,shotModel=null,shotFrame,pending=null;
+  let canFollow=false,canLocate=false,canRoute=false,canFleet=false;
   playerAvailable(preference).then(found=>{
     available.value=found;
     engine.value=found&&checking.value;
     checking.value=false;
     if(!found&&(preference==='tuanjie'||flowF))reason.value='未检测到团结构建或 WebGPU 不可用';
   });
-  function showShot(name,target,frame){
-    const follow=name==='follow'&&dashboardCars.has(target)&&canFollow;
-    const route=name==='route'&&dashboardCars.has(target)&&canRoute;
+  function showShot(name,target,frame,model=target){
+    const car=dashboardCars.has(model)&&(target===model||
+      canFleet&&!dashboardCars.has(target)&&/^V(?:0[1-9]|[1-5]\d|6[0-4])$/.test(target));
+    const follow=name==='follow'&&car&&canFollow;
+    const route=name==='route'&&car&&canRoute;
+    const fleet=name==='fleet'&&canFleet;
     const locate=name==='object'&&canLocate&&/^H\d{5}$/.test(target);
-    if(!available.value||(!follow&&!route&&!locate&&!Object.hasOwn(stationShots,name)))return false;
+    if(!available.value||(!follow&&!route&&!fleet&&!locate&&!Object.hasOwn(stationShots,name)))return false;
     pending=null;
     shot=name;
     followCar=follow||route?target:null;
+    shotModel=followCar?model:null;
     mirrorFocus.value=locate?target:null;
     routeFocus.value=route?target:null;
-    shotFrame=locate||route?frame:null;
+    fleetFocus.value=fleet;
+    shotFrame=locate||route||fleet?frame:null;
     engine.value=true;
     if(playerReady.value){
       const player=cinema.value.contentWindow;
       if(locate)player.stationCamera('dashboard-mirror',target,frame);
-      else if(route)player.stationCamera('dashboard-route',target,frame);
-      else player.stationCamera(follow?'dashboard-follow':stationShots[name],followCar);
+      else if(fleet)player.stationCamera('dashboard-fleet',null,frame);
+      else if(route)player.stationCamera('dashboard-route',target,frame,model);
+      else if(follow)player.stationCamera('dashboard-follow',target,undefined,model);
+      else player.stationCamera(stationShots[name],null);
     }
     return true;
   }
@@ -89,13 +98,23 @@ function stationRenderer(preference){
     if(engine.value&&routeFocus.value===id&&canRoute)
       cinema.value?.contentWindow.stationRoute(id,pose,job,points,index,visible);
   }
+  function frameFleet(frame){
+    if(!fleetFocus.value)return;
+    shotFrame=frame;
+    if(engine.value&&playerReady.value)cinema.value.contentWindow.stationFleetFrame(frame);
+  }
+  function fleetPoses(units,displayed,groupOf){
+    if(engine.value&&fleetFocus.value&&canFleet)
+      cinema.value?.contentWindow.stationFleet(units,displayed,groupOf);
+  }
   // Keep only the latest camera request while the interactive scene starts.
   function interactive(action){
     checking.value=false;
-    if((followCar||mirrorFocus.value)&&playerReady.value)cinema.value?.contentWindow.stationCamera('normal');
+    if((followCar||mirrorFocus.value||fleetFocus.value)&&playerReady.value)cinema.value?.contentWindow.stationCamera('normal');
     followCar=null;
     mirrorFocus.value=null;
     routeFocus.value=null;
+    fleetFocus.value=false;
     engine.value=false;
     const api=bridge();
     if(api)action?.(api);
@@ -119,7 +138,7 @@ function stationRenderer(preference){
   }
   watch(cinema,(frame,_,cleanup)=>{
     playerReady.value=false;
-    canFollow=canLocate=canRoute=false;
+    canFollow=canLocate=canRoute=canFleet=false;
     if(!frame)return;
     const timer=setTimeout(()=>fallback('团结引擎启动超时'),95000);
     function receive(e){
@@ -129,6 +148,7 @@ function stationRenderer(preference){
         canFollow=true;
         canLocate=e.data.value?.mirrorFocus===true;
         canRoute=e.data.value?.routeView===true;
+        canFleet=e.data.value?.fleetView===true;
       }
       if(e.data.event==='mirror-exit'&&mirrorFocus.value&&e.data.value===mirrorFocus.value){
         mirrorFocus.value=null;
@@ -140,15 +160,20 @@ function stationRenderer(preference){
         shotFrame=null;
         shot=initialShot;
       }
+      if(e.data.event==='fleet-exit'&&fleetFocus.value){
+        fleetFocus.value=false;
+        shotFrame=null;
+        shot=initialShot;
+      }
       if(e.data.event==='ready'){
         clearTimeout(timer);
         playerReady.value=true;
-        if(engine.value)showShot(shot,mirrorFocus.value??followCar,shotFrame);
+        if(engine.value)showShot(shot,mirrorFocus.value??followCar,shotFrame,shotModel);
       }
     }
     window.addEventListener('message',receive);
     cleanup(()=>{clearTimeout(timer);window.removeEventListener('message',receive)});
   });
   return {scene,cinema,cinemaUrl,initialShot,checking,available,engine,activeFrame,gpu,reason,bridge,ready,
-    showShot,followPose,mirrorFocus,frameMirror,routeFocus,frameRoute,routePose,interactive};
+    showShot,followPose,mirrorFocus,frameMirror,routeFocus,frameRoute,routePose,fleetFocus,frameFleet,fleetPoses,interactive};
 }

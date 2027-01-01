@@ -164,6 +164,7 @@ namespace CarTwin.Runtime
                 CarTwinDashboardReady();
 #endif
             }
+            if (DrawDashboardFleetView()) return true;
             if (DashboardMirrorFrame()) return true;
             if (DrawDashboardRouteView()) return true;
             if (!DashboardFollowing || !dashboardTracking) return false;

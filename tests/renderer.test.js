@@ -165,7 +165,7 @@ test('Flow F switches from the target mirror to its route and the current vehicl
   assert.equal(r.showShot('route','V10',frame),true);
   assert.equal(r.mirrorFocus.value,null);
   assert.equal(r.routeFocus.value,'V10');
-  assert.deepEqual(calls.at(-1),['dashboard-route','V10',frame]);
+  assert.deepEqual(calls.at(-1),['dashboard-route','V10',frame,'V10']);
   r.frameRoute(nextFrame);
   assert.deepEqual(calls.at(-1),['V10',nextFrame]);
   r.routePose('V02',pose,wash,path,1,true);
@@ -177,7 +177,7 @@ test('Flow F switches from the target mirror to its route and the current vehicl
   assert.equal(r.mirrorFocus.value,null);
   assert.equal(r.routeFocus.value,null);
   r.followPose('V10',pose,wash);
-  assert.deepEqual(calls.slice(-2),[['dashboard-follow','V10'],['V10',pose,wash]]);
+  assert.deepEqual(calls.slice(-2),[['dashboard-follow','V10',undefined,'V10'],['V10',pose,wash]]);
   await settle();
   assert.equal(calls.some(call=>call[0]==='paused'&&call[1]),false);
   assert.equal(r.showShot('object','H02323',frame),true);
@@ -188,6 +188,54 @@ test('Flow F switches from the target mirror to its route and the current vehicl
   assert.equal(r.mirrorFocus.value,null);
   r.ready('GPU')({camera:(...args)=>calls.push(args)});
   assert.deepEqual(calls.at(-1),['object','H02323']);
+});
+
+test('the Flow F fleet uses the roster model for an individual vehicle and keeps updating its own pose',async t=>{
+  const ctx=setup(),r=ctx.stationRenderer('flow-f');
+  const calls=[];
+  const player={
+    stationCamera:(...args)=>calls.push(args),
+    stationFollow:(...args)=>calls.push(args),
+    stationFleetFrame:frame=>calls.push(['frame',frame]),
+    stationFleet:(units,draw,group)=>calls.push(['fleet',units.map(c=>[c.id,draw(c).pose,group(c)])]),
+    stationPaused:value=>calls.push(['paused',value])
+  };
+  r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
+  t.after(()=>{r.cinema.value=null});
+  await settle();
+  function signal(event,value){
+    ctx.window.dispatchEvent(Object.assign(new Event('message'),{source:player,origin:ctx.location.origin,
+      data:{type:'tuanjie',event,value}}));
+  }
+  signal('ready');
+  signal('dashboard-ready',{routeView:true});
+  assert.equal(r.showShot('fleet'),false);
+  assert.equal(r.showShot('follow','V03',undefined,'V07'),false);
+  signal('dashboard-ready',{routeView:true,fleetView:true});
+  const frame={x:.36,y:.52,width:.72,height:.8};
+  assert.equal(r.showShot('fleet',null,frame),true);
+  assert.equal(r.fleetFocus.value,true);
+  assert.deepEqual(calls.at(-1),['dashboard-fleet',null,frame]);
+  r.frameFleet(frame);
+  assert.deepEqual(calls.at(-1),['frame',frame]);
+  const units=Patrol.initial(site).units;
+  r.fleetPoses(units,c=>c,Patrol.groupOf);
+  assert.equal(calls.at(-1)[1].length,64);
+  const car=units.find(c=>c.id==='V03');
+  assert.equal(car.model,'V07');
+  assert.equal(r.showShot('follow',car.id,undefined,car.model),true);
+  assert.equal(r.fleetFocus.value,false);
+  assert.deepEqual(calls.at(-1),['dashboard-follow','V03',undefined,'V07']);
+  r.followPose('V07',car.pose);
+  assert.deepEqual(calls.at(-1),['dashboard-follow','V03',undefined,'V07']);
+  r.followPose(car.id,car.pose);
+  assert.deepEqual(calls.at(-1),['V03',car.pose,undefined]);
+  assert.equal(r.showShot('route',car.id,frame,car.model),true);
+  assert.deepEqual(calls.at(-1),['dashboard-route','V03',frame,'V07']);
+  assert.equal(r.showShot('follow','V02',undefined,'V07'),false);
+  assert.equal(r.showShot('follow','V65',undefined,'V07'),false);
+  await settle();
+  assert.equal(calls.some(call=>call[0]==='paused'&&call[1]),false);
 });
 
 test('a dashboard order animates the V02 arm only between arrival and inspection',()=>{
@@ -263,6 +311,9 @@ test('the V10 dust order drives wash progress through arrival, pause and inspect
   assert.equal(car.phase,'repair');
   assert.equal(animation().phase,'wash');
   assert.equal(animation().mirror,2323);
+  const cleaner={...car,id:'V12'};
+  assert.equal(ctx.dashboardJob(cleaner,order),undefined);
+  assert.equal(ctx.dashboardJob(cleaner,{...order,vehicle:'V12'}).phase,'wash');
   const [east,north]=site.mirrors[2323];
   assert.ok(Math.abs(Math.hypot(east-car.pose.x,north-car.pose.y)-4.85)<.01);
   for(let i=0;i<32;i++)runner.tick(.1);
