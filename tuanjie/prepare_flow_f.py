@@ -102,9 +102,11 @@ def prepare_project():
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
     shutil.copyfile(HOST / 'DashboardMirrorView.cs', runtime / 'DashboardMirrorView.cs')
+    shutil.copyfile(HOST / 'DashboardMirrorInteraction.cs', runtime / 'DashboardMirrorInteraction.cs')
     shutil.copyfile(HOST / 'DashboardRoute.cs', runtime / 'DashboardRoute.cs')
     shutil.copyfile(HOST / 'DashboardFleet.cs', runtime / 'DashboardFleet.cs')
     shutil.copyfile(HOST / 'DashboardRoute.shader', assets / 'Resources' / 'DashboardRoute.shader')
+    shutil.copyfile(HOST / 'DashboardMirrorMarker.shader', assets / 'Resources' / 'DashboardMirrorMarker.shader')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -138,6 +140,9 @@ def prepare_project():
         ('            WashFeedback(dt);',
          '            if(dashboardService) DashboardWashFeedback();\n'
          '            else WashFeedback(dt);'),
+        ('                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);',
+         '                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);\n'
+         '            if (DashboardMirrorInput) Site.DrawDashboardMirrorMarkers();'),
         ('            track?.Dispose();', '            DisposeDashboardRoute();\n            track?.Dispose();'),
     ))
     patch_source(runtime / 'TestField.cs', (
@@ -179,6 +184,7 @@ def prepare_project():
         ('var p=DriveDSite.Position(j,new Vector3(r.ReadSingle(),0,r.ReadSingle()));',
          'var surveyed=new Vector3(r.ReadSingle(),0,r.ReadSingle());\n'
          '                var p=dashboardSurvey?surveyed:DriveDSite.Position(j,surveyed);'),
+        ('        routeGuide.Dispose();', '        DisposeDashboardMirrorMarkers();\n        routeGuide.Dispose();'),
     ))
     patch_source(runtime / 'ServiceRig.cs', (
         ('public void Pose(Transform body,float time){\n        float step',

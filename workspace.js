@@ -410,6 +410,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync,backgroundStep,live?readMonitor:null,display,onDisplay));
   watch([panel,group,fleetQuery,fleetMode,gpu],sync);
   watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
+  watch([markers,gpu],([items])=>renderer.mirrorMarkers(items));
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
   watch(layers,()=>{interactive();syncLayers()});
   watch(()=>sim.speed,persist);
@@ -418,6 +419,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     const {event,value}=e.data;
     if(event==='escape')return open('');
     if(engine.value){
+      if(event==='mirror-picked'&&typeof value==='string'&&layers.mirror&&objectOf(value)?.kind==='mirror')pick(value,false);
       if(fleetFocus.value&&event==='selected'&&typeof value==='string'&&
         (fleetMode.value?visibleIds.value.has(value):roster.some(c=>c.id===value)))pick(value);
       return;

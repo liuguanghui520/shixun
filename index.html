@@ -17,9 +17,9 @@
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js?v=flow-fleet1"></script>
+<script defer src="renderer.js?v=flow-mirror1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=flow-fleet1"></script>
+<script defer src="workspace.js?v=flow-mirror1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
@@ -133,7 +133,7 @@
         </form>
         <transition :css="motion" name="fold" @before-leave="retire">
         <section v-if="device" :key="device.id" class="box">
-          <div class="line"><h3>{{device.id}} · {{device.name}}</h3><b v-if="device.kind==='mirror'">{{D.names[byDevice.get(device.id)?.status||'normal']}}</b></div>
+          <div class="line"><h3>{{device.id}} · {{device.name}}</h3><b v-if="device.kind==='mirror'">{{canFault?.device===device.id?'CAN 故障':D.names[byDevice.get(device.id)?.status||'normal']}}</b></div>
           <p v-if="device.ring">第 {{device.ring}} 排 · 扇区 {{device.sector+1}}</p>
           <p>E {{device.x.toFixed(2)}}　N {{device.y.toFixed(2)}} m</p>
           <p v-if="canFault?.device===device.id" class="red">CAN 故障 · 类型 {{canFault.type??'—'}} · 优先级 {{canFault.priority??'—'}} · 部件 {{canFault.part??'—'}}</p>

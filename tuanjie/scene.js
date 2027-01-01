@@ -21,6 +21,7 @@
   let dashboardReady = false, dashboardFollowing = false, mirrorReady = false, mirrorId = null, mirrorFrame;
   let routeReady = false, dashboardRouting = false, routeFrame, routePath, routeDistances;
   let fleetReady=false, dashboardFleet=false, fleetFrame, dashboardVehicle=null;
+  let mirrorInteraction=false, mirrorMarkers, sentMarkers, lastMarkerData, mirrorPointer;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
   function progress(value, text) {
@@ -222,14 +223,29 @@
   }
   window.stationPaused=value=>{
     frameHidden=value;
+    if(value)mirrorPointer=null;
     updatePause();
   };
-  document.addEventListener('visibilitychange',updatePause);
-  window.stationCamera=(id,target,frame,model)=>{panel(false);select(id,target,frame,model)};
+  document.addEventListener('visibilitychange',()=>{mirrorPointer=null;updatePause();});
+  window.stationCamera=(id,target,frame,model)=>{mirrorPointer=null;panel(false);select(id,target,frame,model)};
   window.stationMirrorFrame=setMirrorFrame;
   window.stationRouteFrame=setRouteFrame;
   window.stationFleetFrame=setFleetFrame;
   window.stationFleet=(...args)=>fleet.update(...args);
+  function sendMirrorMarkers(){
+    if(!mirrorInteraction||!attached||closed||!mirrorMarkers||mirrorMarkers===sentMarkers)return;
+    sentMarkers=mirrorMarkers;
+    const items=mirrorMarkers.filter(({id,color})=>/^H\d{5}$/.test(id)&&/^#[0-9a-f]{6}$/i.test(color))
+      .map(({id,color})=>({mirror:Number(id.slice(1)),rgb:parseInt(color.slice(1),16)}));
+    const data=JSON.stringify(items);
+    if(data===lastMarkerData)return;
+    lastMarkerData=data;
+    send('SetDashboardMirrorMarkers',{items});
+  }
+  window.stationMirrorMarkers=markers=>{
+    mirrorMarkers=markers;
+    sendMirrorMarkers();
+  };
   function sendLatestPose() {
     poseTimer=null;
     if(!pendingPose||!dashboardFollowing||closed)return;
@@ -289,9 +305,30 @@
       panel(false);
     }
   });
-  canvas.addEventListener('pointerdown',()=>panel(false));
+  function canPickMirror(){return mirrorInteraction&&shown&&!closed&&!frameHidden&&!document.hidden;}
+  function moved(e){return Math.hypot(e.clientX-mirrorPointer.x,e.clientY-mirrorPointer.y)>5;}
+  canvas.addEventListener('pointerdown',e=>{
+    panel(false);
+    mirrorPointer=canPickMirror()&&e.button===0&&e.isPrimary
+      ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(mirrorPointer?.id===e.pointerId&&moved(e))mirrorPointer=null;
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(mirrorPointer?.id!==e.pointerId)return;
+    const pick=canPickMirror()&&!moved(e);
+    mirrorPointer=null;
+    if(!pick)return;
+    const rect=canvas.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+    if(x>=0&&x<=1&&y>=0&&y<=1)send('PickDashboardMirror',{x,y});
+  });
+  for(const type of ['pointercancel','lostpointercapture','wheel'])
+    canvas.addEventListener(type,()=>{mirrorPointer=null;});
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
   $('more').onchange=e=>{
+    mirrorPointer=null;
     const previousMirror=mirrorId;
     const previousRoute=dashboardRouting?dashboardVehicle:null;
     const previousFleet=dashboardFleet;
@@ -344,7 +381,14 @@
     mirrorReady=detail.mirrorFocus===true;
     routeReady=detail.routeView===true;
     fleetReady=detail.fleetView===true;
+    mirrorInteraction=flowF&&detail.mirrorInteraction===true;
+    if(mirrorInteraction)canvas.setAttribute('aria-label','团结引擎光热电站。单击查看镜位，拖动旋转，滚轮缩放。');
+    sendMirrorMarkers();
     notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady});
+  });
+  listen('car-dashboard-mirror-picked',({mirror})=>{
+    if(canPickMirror()&&Number.isInteger(mirror)&&mirror>=0&&mirror<100000)
+      parent.postMessage({type:'station',event:'mirror-picked',value:'H'+String(mirror).padStart(5,'0')},location.origin);
   });
   listen('car-dashboard-fleet',detail=>fleet.project(detail));
   listen('car-helios',d=>{

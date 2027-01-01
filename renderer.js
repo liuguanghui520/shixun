@@ -107,6 +107,9 @@ function stationRenderer(preference){
     if(engine.value&&fleetFocus.value&&canFleet)
       cinema.value?.contentWindow.stationFleet(units,displayed,groupOf);
   }
+  function mirrorMarkers(markers){
+    if(flowF&&engine.value&&playerReady.value)cinema.value?.contentWindow.stationMirrorMarkers?.(markers);
+  }
   // Keep only the latest camera request while the interactive scene starts.
   function interactive(action){
     checking.value=false;
@@ -175,5 +178,5 @@ function stationRenderer(preference){
     cleanup(()=>{clearTimeout(timer);window.removeEventListener('message',receive)});
   });
   return {scene,cinema,cinemaUrl,initialShot,checking,available,engine,activeFrame,gpu,reason,bridge,ready,
-    showShot,followPose,mirrorFocus,frameMirror,routeFocus,frameRoute,routePose,fleetFocus,frameFleet,fleetPoses,interactive};
+    showShot,followPose,mirrorFocus,frameMirror,mirrorMarkers,routeFocus,frameRoute,routePose,fleetFocus,frameFleet,fleetPoses,interactive};
 }

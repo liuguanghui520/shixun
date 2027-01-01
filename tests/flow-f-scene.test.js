@@ -23,7 +23,8 @@ test('a single slow frame leaves quality stable and sustained load can recover',
 });
 
 test('Flow F switches live poses, routes and fleet markers without pausing the visible canvas',async()=>{
-  const canvas=Object.assign(new EventTarget(),{id:'station-gpu',dataset:{},clientWidth:800,clientHeight:600});
+  const canvas=Object.assign(new EventTarget(),{id:'station-gpu',dataset:{},clientWidth:800,clientHeight:600,
+    setAttribute(){},getBoundingClientRect:()=>({left:10,top:20,width:800,height:600})});
   const element=()=>({
     hidden:false,children:[],dataset:{},attributes:{},
     style:{getPropertyValue(key){return this[key]},setProperty(key,value){this[key]=value}},
@@ -65,7 +66,28 @@ test('Flow F switches live poses, routes and fleet markers without pausing the v
   }
   signal('car-ready',{api:'WebGPU'});
   signal('car-helios',{phase:1});
-  signal('car-dashboard-ready',{mirrorFocus:true,routeView:true,fleetView:true});
+  const marks=[{id:'H00000',color:'#e94e45'},{id:'H25593',color:'#0aafb7'},{id:'V02',color:'#ffffff'}];
+  window.stationMirrorMarkers(marks);
+  assert.equal(calls.some(call=>call[0]==='SetDashboardMirrorMarkers'),false);
+  signal('car-dashboard-ready',{mirrorFocus:true,routeView:true,fleetView:true,mirrorInteraction:true});
+  assert.deepEqual(calls.at(-1),['SetDashboardMirrorMarkers',{items:[{mirror:0,rgb:0xe94e45},{mirror:25593,rgb:0x0aafb7}]}]);
+  const markerCalls=calls.length;
+  window.stationMirrorMarkers(marks.slice());
+  assert.equal(calls.length,markerCalls);
+  window.stationMirrorMarkers([]);
+  assert.deepEqual(calls.at(-1),['SetDashboardMirrorMarkers',{items:[]}]);
+  function pointer(type,x=210,y=470,extra={}){
+    canvas.dispatchEvent(Object.assign(new Event(type),{pointerId:1,button:0,isPrimary:true,clientX:x,clientY:y,...extra}));
+  }
+  pointer('pointerdown');pointer('pointerup');
+  assert.deepEqual(calls.at(-1),['PickDashboardMirror',{x:.25,y:.75}]);
+  signal('car-dashboard-mirror-picked',{mirror:0});
+  assert.deepEqual({...messages.at(-1)},{type:'station',event:'mirror-picked',value:'H00000'});
+  const picks=calls.length;
+  pointer('pointerdown');pointer('pointermove',250);pointer('pointerup');
+  pointer('pointerdown');pointer('pointercancel');pointer('pointerup');
+  pointer('pointerdown',210,470,{button:2});pointer('pointerup');
+  assert.equal(calls.length,picks);
   window.stationCamera('dashboard-follow','V02');
   window.stationFollow('V02',{x:10,y:20,deg:361});
   window.dispatchEvent(new Event('blur'));
