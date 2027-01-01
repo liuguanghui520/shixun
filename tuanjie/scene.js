@@ -10,6 +10,7 @@
   const canvas = $('station-gpu');
   const fleet=fleetOverlay($('fleet-tags'),id=>parent.postMessage({type:'station',event:'selected',value:id},location.origin));
   const cars = Object.freeze({V02:'CAR_002', V07:'CAR_003', V10:'CAR_001'});
+  const rosterId=/^V(?:0[1-9]|[1-5]\d|6[0-4])$/;
   const flowF = new URLSearchParams(location.search).get('build') === 'flow-f';
   const base = flowF ? './flow-f/' : './0a907e23a13d93d4/';
   const budget = flowF ? flowFrameBudget() : null;
@@ -22,6 +23,7 @@
   let facilityInteraction=false, facilityId=null, facilityFrame;
   let routeReady = false, dashboardRouting = false, routeFrame, routePath, routeDistances;
   let fleetReady=false, dashboardFleet=false, fleetFrame, dashboardVehicle=null;
+  let worldFleet=false,dashboardTop=false,fleetSnapshot,fleetTimer,fleetSample=0,lastFleetSnapshot;
   let mirrorInteraction=false, mirrorMarkers, sentMarkers, lastMarkerData, pickPointer;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
@@ -44,6 +46,7 @@
     clearTimeout(startupTimer);
     clearTimeout(resizeTimer);
     clearTimeout(poseTimer);
+    clearTimeout(fleetTimer);
     cancelAnimationFrame(controlFrame);
     observer?.disconnect();
     try { Promise.resolve(instance?.Quit?.()).catch(()=>{}); } catch {}
@@ -141,19 +144,21 @@
     const {x,y,width,height}=frame;
     if(fleetFrame?.x===x&&fleetFrame.y===y&&fleetFrame.width===width&&fleetFrame.height===height)return;
     fleetFrame={x,y,width,height};
-    send('SetDashboardFleet',{enabled:true,frame:fleetFrame});
+    send('SetDashboardFleet',{enabled:true,frame:fleetFrame,...dashboardTop&&{showMarkers:true}});
   }
   function select(id, target, frame, model=target) {
     const car=Object.hasOwn(cars,model)&&(model===target||
-      fleetReady&&!Object.hasOwn(cars,target)&&/^V(?:0[1-9]|[1-5]\d|6[0-4])$/.test(target));
+      fleetReady&&!Object.hasOwn(cars,target)&&rosterId.test(target));
     const route=id==='dashboard-route'&&routeReady&&car;
     const follow=route||id==='dashboard-follow'&&dashboardReady&&car;
     const locate=id==='dashboard-mirror'&&mirrorReady&&/^H\d{5}$/.test(target);
     const facility=id==='dashboard-facility'&&facilityInteraction&&/^[A-Z]\d{2}$/.test(target);
-    const overview=id==='dashboard-fleet'&&fleetReady;
+    const top=id==='dashboard-top'&&worldFleet;
+    const overview=top||id==='dashboard-fleet'&&fleetReady;
     const changingCar=target!==dashboardVehicle||model!==vehicle;
     if(dashboardFleet&&!overview){
       dashboardFleet=false;
+      dashboardTop=false;
       fleetFrame=null;
       fleet.hide();
       send('SetDashboardFleet',{enabled:false});
@@ -187,8 +192,11 @@
       view='normal';
       updateCamera();
       if(!dashboardFleet)resetResolution();
+      if(top!==dashboardTop)fleetFrame=null;
       dashboardFleet=true;
-      fleet.show();
+      dashboardTop=top;
+      if(top)fleet.hide();
+      else fleet.show();
       setFleetFrame(frame);
       return;
     }
@@ -248,14 +256,44 @@
     frameHidden=value;
     if(value)pickPointer=null;
     updatePause();
+    if(!value)queueFleetSnapshot();
   };
-  document.addEventListener('visibilitychange',()=>{pickPointer=null;updatePause();});
+  document.addEventListener('visibilitychange',()=>{pickPointer=null;updatePause();queueFleetSnapshot();});
   window.stationCamera=(id,target,frame,model)=>{pickPointer=null;panel(false);select(id,target,frame,model)};
   window.stationMirrorFrame=setMirrorFrame;
   window.stationFacilityFrame=setFacilityFrame;
   window.stationRouteFrame=setRouteFrame;
   window.stationFleetFrame=setFleetFrame;
-  window.stationFleet=(...args)=>fleet.update(...args);
+  function sendFleetSnapshot(){
+    fleetTimer=null;
+    if(closed||frameHidden||document.hidden||!fleetSnapshot)return;
+    const {units,displayed}=fleetSnapshot;
+    fleetSnapshot=null;
+    fleetSample=performance.now()+100;
+    const poses=[];
+    for(const car of units){
+      const model=cars[car.model??car.id],pose=displayed(car)?.pose;
+      if(!model||!rosterId.test(car.id)||!pose||![pose.x,pose.y,pose.deg].every(Number.isFinite))continue;
+      poses.push({unit:Number(car.id.slice(1)),model:Number(model.slice(-1)),x:Math.round(pose.x*100)/100,
+        z:Math.round(pose.y*100)/100,yaw:Math.round(pose.deg%360*10)/10});
+    }
+    const data=JSON.stringify(poses);
+    if(data===lastFleetSnapshot)return;
+    lastFleetSnapshot=data;
+    send('SetDashboardFleetSnapshot',{poses});
+  }
+  function queueFleetSnapshot(){
+    if(!worldFleet||!attached||frameHidden||document.hidden||closed||!fleetSnapshot||fleetTimer)return;
+    const delay=fleetSample-performance.now();
+    if(delay>0)fleetTimer=setTimeout(sendFleetSnapshot,delay);
+    else sendFleetSnapshot();
+  }
+  window.stationFleet=(units,displayed,groupOf,visible=units)=>{
+    fleet.update(visible,displayed,groupOf);
+    if(!worldFleet)return;
+    fleetSnapshot={units,displayed};
+    queueFleetSnapshot();
+  };
   function sendMirrorMarkers(){
     if(!mirrorInteraction||!attached||closed||!mirrorMarkers||mirrorMarkers===sentMarkers)return;
     sentMarkers=mirrorMarkers;
@@ -287,7 +325,7 @@
     if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw&&previousJob?.mirror===job?.mirror&&
       previousJob?.phase===job?.phase&&previousJob?.height===job?.height&&previousJob?.progress===job?.progress&&
       latest.routeProgress===route?.routeProgress&&latest.showRoute===route?.showRoute)return;
-    pendingPose={vehicleId:cars[vehicle],x:pose.x,z:pose.y,yaw,job,...route};
+    pendingPose={vehicleId:cars[vehicle],x:pose.x,z:pose.y,yaw,job,...route,...worldFleet&&{unit:Number(id.slice(1))}};
     // Drop a pending action immediately when the order leaves its service phase.
     if(immediate||previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
     if(poseTimer)return;
@@ -407,13 +445,14 @@
     mirrorReady=detail.mirrorFocus===true;
     routeReady=detail.routeView===true;
     fleetReady=detail.fleetView===true;
+    worldFleet=flowF&&fleetReady&&detail.worldFleet===true;
     mirrorInteraction=flowF&&detail.mirrorInteraction===true;
     facilityInteraction=mirrorInteraction&&detail.facilityInteraction===true;
     if(mirrorInteraction)canvas.setAttribute('aria-label',facilityInteraction
       ? '团结引擎光热电站。单击查看定日镜或厂区设备，拖动旋转，滚轮缩放。'
       : '团结引擎光热电站。单击查看镜位，拖动旋转，滚轮缩放。');
     sendMirrorMarkers();
-    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady,facilityInteraction});
+    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady,fleetView:fleetReady,facilityInteraction,worldFleet});
   });
   listen('car-dashboard-mirror-picked',({mirror})=>{
     if(canPick()&&Number.isInteger(mirror)&&mirror>=0&&mirror<100000)

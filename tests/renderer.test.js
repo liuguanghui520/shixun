@@ -223,6 +223,45 @@ test('Flow F uses each facility ID and carries it into the lightweight scene aft
   assert.deepEqual(calls.at(-1),['object','B04']);
 });
 
+test('Flow F top view and normal cameras receive the full fleet without the fleet panel',async t=>{
+  const ctx=setup(),r=ctx.stationRenderer('flow-f'),calls=[];
+  const player={stationCamera:(...args)=>calls.push(args),stationFleetFrame:frame=>calls.push(['frame',frame]),
+    stationFleet:(all,_,group,visible)=>calls.push(['poses',all.length,group(all[0]),visible.length]),stationPaused(){}};
+  r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
+  t.after(()=>{r.cinema.value=null});
+  await settle();
+  function signal(event,value){
+    ctx.window.dispatchEvent(Object.assign(new Event('message'),{source:player,origin:ctx.location.origin,
+      data:{type:'tuanjie',event,value}}));
+  }
+  signal('ready');
+  signal('dashboard-ready',{fleetView:true});
+  const frame={x:.4,y:.5,width:.8,height:.9},units=Patrol.initial(site).units;
+  assert.equal(r.showShot('top',null,frame),false);
+  signal('dashboard-ready',{fleetView:true,worldFleet:true,mirrorFocus:true,facilityInteraction:true});
+  for(const [shot,id] of [['top',null],['all',null],['panorama',null],['tower',null],['object','H00000'],['object','T01']]){
+    assert.equal(r.showShot(shot,id,frame),true);
+    assert.equal(r.topFocus.value,shot==='top');
+    assert.equal(r.fleetFocus.value,false);
+    assert.equal(r.engine.value,true);
+    if(shot==='top'){
+      assert.deepEqual(calls.at(-1),['dashboard-top',null,frame]);
+      r.frameFleet(frame);
+      assert.deepEqual(calls.at(-1),['frame',frame]);
+    }
+    r.fleetPoses(units,car=>car,Patrol.groupOf);
+    assert.deepEqual(calls.at(-1),['poses',64,'idle',64]);
+  }
+  assert.equal(r.showShot('fleet',null,frame),true);
+  r.fleetPoses(units,car=>car,Patrol.groupOf,units.slice(0,2));
+  assert.deepEqual(calls.at(-1),['poses',64,'idle',2]);
+  assert.equal(r.showShot('top',null,frame),true);
+  signal('fallback','device lost');
+  assert.equal(r.topFocus.value,false);
+  r.ready('GPU')({camera:(...args)=>calls.push(args)});
+  assert.deepEqual(calls.at(-1),['top',null]);
+});
+
 test('the Flow F fleet uses the roster model for an individual vehicle and keeps updating its own pose',async t=>{
   const ctx=setup(),r=ctx.stationRenderer('flow-f');
   const calls=[];

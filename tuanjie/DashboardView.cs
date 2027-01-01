@@ -11,6 +11,7 @@ namespace CarTwin.Runtime
         {
             public bool enabled;
             public string vehicleId;
+            public int unit;
             public float x;
             public float z;
             public float yaw;

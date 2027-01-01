@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import struct
 import subprocess
 import tempfile
 
@@ -105,6 +106,60 @@ def bind_facility_ids(layout, items):
         point['dashboardId'] = item['id']
 
 
+def fleet_mesh(read_glb, source):
+    doc, _, accessor = read_glb(source.read_bytes())
+    packed = bytearray()
+    triangles = []
+    lower = [float('inf')] * 3
+    upper = [float('-inf')] * 3
+    vertex = struct.Struct('<6f4B2f4B')
+
+    def transform(chain, point, translate):
+        x, y, z = point
+        for node in chain:
+            if 'rotation' in node:
+                qx, qy, qz, qw = node['rotation']
+                tx, ty, tz = 2*(qy*z-qz*y), 2*(qz*x-qx*z), 2*(qx*y-qy*x)
+                x, y, z = (x+qw*tx+qy*tz-qz*ty, y+qw*ty+qz*tx-qx*tz, z+qw*tz+qx*ty-qy*tx)
+            if translate and 'translation' in node:
+                tx, ty, tz = node['translation']
+                x, y, z = x+tx, y+ty, z+tz
+        return x, y, -z
+
+    def visit(index, parents):
+        node = doc['nodes'][index]
+        if 'matrix' in node or 'skin' in node or node.get('scale', [1, 1, 1]) != [1, 1, 1]:
+            raise ValueError(f"车队低模含非刚体节点：{source.name} / {node['name']}")
+        chain = (node,) + parents
+        if 'mesh' in node:
+            for part in doc['meshes'][node['mesh']]['primitives']:
+                attrs = part['attributes']
+                positions = accessor(attrs['POSITION'], 'VEC3')
+                normals = accessor(attrs['NORMAL'], 'VEC3')
+                ids = [i for i, in accessor(part['indices'], 'SCALAR')]
+                if part.get('mode', 4) != 4 or len(ids) % 3 or max(ids) >= len(positions) or len(positions) != len(normals):
+                    raise ValueError(f'车队低模索引或顶点异常：{source.name}')
+                color = doc['materials'][part['material']].get('pbrMetallicRoughness', {}).get('baseColorFactor', [1, 1, 1, 1])
+                rgb = [round(max(0, min(1, c)) * 255) for c in color[:3]]
+                first = len(packed) // vertex.size
+                for pos, normal in zip(positions, normals):
+                    point = transform(chain, pos, True)
+                    for axis, value in enumerate(point):
+                        lower[axis] = min(lower[axis], value)
+                        upper[axis] = max(upper[axis], value)
+                    packed.extend(vertex.pack(*point, *transform(chain, normal, False), *rgb, 255, 0., 0., 0, 0, 0, 0))
+                for a, b, c in zip(ids[::3], ids[1::3], ids[2::3]):
+                    # Reflect GLB coordinates into Unity, then reverse each face.
+                    triangles.extend((first+a, first+c, first+b))
+        for child in node.get('children', []):
+            visit(child, chain)
+
+    for root in doc['scenes'][doc.get('scene', 0)]['nodes']:
+        visit(root, ())
+    return (struct.pack('<III6f', 0x33415650, len(packed) // vertex.size, len(triangles), *lower, *upper)
+            + packed + struct.pack(f'<{len(triangles)}I', *triangles))
+
+
 def prepare_project():
     if not PROJECT.exists():
         PROJECT.parent.mkdir(parents=True, exist_ok=True)
@@ -123,6 +178,12 @@ def prepare_project():
     layout_text = json.dumps(layout, indent=2) + '\n'
     if layout_text != layout_path.read_text(encoding='utf-8'):
         layout_path.write_text(layout_text, encoding='utf-8')
+    fleet_assets = assets / 'Resources' / 'DashboardFleet'
+    fleet_assets.mkdir(exist_ok=True)
+    geometry = runpy.run_path(str(REFERENCE / 'tools' / 'pv_geometry.py'))
+    for index, model in enumerate(('Cleaner10', 'Pickup02', 'Observer07'), 1):
+        source = REFERENCE / 'modeling' / 'PVInspection' / model / 'model' / f'{model}_LOD2.glb'
+        geometry['write'](fleet_assets / f'{index}.bytes', fleet_mesh(geometry['read_glb'], source))
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
@@ -131,8 +192,12 @@ def prepare_project():
     shutil.copyfile(HOST / 'DashboardFacility.cs', runtime / 'DashboardFacility.cs')
     shutil.copyfile(HOST / 'DashboardRoute.cs', runtime / 'DashboardRoute.cs')
     shutil.copyfile(HOST / 'DashboardFleet.cs', runtime / 'DashboardFleet.cs')
+    shutil.copyfile(HOST / 'DashboardFleetWorld.cs', runtime / 'DashboardFleetWorld.cs')
     shutil.copyfile(HOST / 'DashboardRoute.shader', assets / 'Resources' / 'DashboardRoute.shader')
     shutil.copyfile(HOST / 'DashboardMirrorMarker.shader', assets / 'Resources' / 'DashboardMirrorMarker.shader')
+    # A serialized instancing material keeps the runtime shader variants in the player.
+    for name in ('DashboardFleetWorld.shader', 'DashboardFleetWorld.shader.meta', 'DashboardFleetWorld.mat'):
+        shutil.copyfile(HOST / name, assets / 'Resources' / name)
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -172,7 +237,12 @@ def prepare_project():
           '            if (DashboardMirrorInput) Site.DrawDashboardMirrorMarkers();\n            // Escort'),
          '                track.DrawNature(picture.Tier,!service && displayed.online && displayed.engine?displayed.speed:0,dt);\n'
          '            if (DashboardObjectInput) Site.DrawDashboardMirrorMarkers();\n            // Escort'),
-        ('            track?.Dispose();', '            DisposeDashboardRoute();\n            track?.Dispose();'),
+        (('            picture?.Dispose();\n            track?.Dispose();',
+          '            picture?.Dispose();\n            DisposeDashboardRoute();\n            track?.Dispose();'),
+         '            picture?.Dispose();\n            DisposeDashboardRoute();\n            DisposeDashboardWorldFleet();\n            track?.Dispose();'),
+        ('            AfterDriveDFrame();\n            if(Site!=null && state.vehicleId=="CAR_002"',
+         '            AfterDriveDFrame();\n            DrawDashboardWorldFleet(dt);\n'
+         '            if(Site!=null && vehicleRoot.gameObject.activeSelf && state.vehicleId=="CAR_002"'),
     ))
     patch_source(runtime / 'TestField.cs', (
         ('public TestField(Transform root,Transform vehicle,Camera view,Texture2D contact,bool autumn)',
@@ -182,8 +252,19 @@ def prepare_project():
          'camera=view;\n            DashboardSurvey=dashboardSurvey;\n            car=vehicle;'),
         ('Park=new SolarPark(site,camera,pavement);',
          'Park=new SolarPark(site,camera,pavement,dashboardSurvey);'),
+        ('            convoy.Select(id);', '            if(!DashboardSurvey)convoy.Select(id);'),
         ('convoy.Frame(Park.Mode,camera.transform.position,car.position+Vector3.up*h);',
          'convoy.Frame(Park.Mode,camera.transform.position,car.position+Vector3.up*h,Park.DashboardFleetView);'),
+        ('                Park.Draw(tier,car,speed);',
+         '''                if(DashboardSurvey)
+                {
+                    var p=car.position;
+                    var f=car.forward;
+                    bool visible=car.gameObject.activeSelf;
+                    pavement.SetVector(Pose,visible?new Vector4(p.x,p.z,f.x,f.z):new Vector4(10000,10000,0,1));
+                    if(!visible){pavement.SetFloat("_Beams",0);pavement.SetFloat("_TailGlow",0);}
+                }
+                Park.Draw(tier,car,speed);'''),
     ))
     patch_source(runtime / 'SaltConvoy.cs', (
         ('public void Frame(string mode, Vector3 eye, Vector3 focus)',

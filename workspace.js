@@ -5,7 +5,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
 
   const ids=mirrors.map((_,i)=>D.idOf(i));
   const local=!live;
-  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,facilityFocus,routeFocus,fleetFocus}=renderer;
+  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,facilityFocus,routeFocus,fleetFocus,topFocus}=renderer;
   const roster=Patrol.roster(site);
   const assets=[...site.items.filter(o=>o.kind==='facility'),...roster];
   const key='helios-patrol-'+site.version;
@@ -150,7 +150,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   // Keep the scene full bleed, with the camera aimed at the unobstructed area.
   function frameScene(){
     const overlay=toolset.value;
-    if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value){
+    if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value||topFocus.value){
       const below=fleetFocus.value&&overlay&&getComputedStyle(overlay).getPropertyValue('--overlay').trim()==='bottom';
       const box=overlay?.getBoundingClientRect();
       const right=Math.max(innerWidth*.34,(below?innerWidth:box?.left??innerWidth)-8);
@@ -177,8 +177,10 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       ? {width:left,height:innerHeight,top:0}
       : {width:innerWidth,height:Math.max(1,top-header),top:header});
   }
-  watch([panel,gpu,mirrorFocus,facilityFocus,routeFocus,fleetFocus],frameScene,{flush:'post'});
-  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value)frameScene()});
+  watch([panel,gpu,mirrorFocus,facilityFocus,routeFocus,fleetFocus,topFocus],frameScene,{flush:'post'});
+  const toolsSize=new ResizeObserver(()=>{
+    if(mirrorFocus.value||facilityFocus.value||routeFocus.value||fleetFocus.value||topFocus.value)frameScene();
+  });
   watch(toolset,el=>{toolsSize.disconnect();if(el)toolsSize.observe(el)});
   window.addEventListener('resize',frameScene);
   let timer;
@@ -208,7 +210,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     const model=name==='follow'||name==='route'?runner.car(target)?.model:undefined;
     if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,viewFrame.value,model)){
       view.value=name;planView.value=false;angle.value='';
-      if(name==='follow'||name==='route'||name==='fleet')sync();
+      sync();
       if(name==='object'){
         selected.value=id;
         mirrorOrderId.value=orderId;
@@ -378,9 +380,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function sync(){
     const b=bridge();
     if(!b){
-      if(engine.value&&fleetFocus.value){
-        renderer.fleetPoses(fleetMode.value?matches.value:sim.units,displayed,groupOf);
-      }else if(engine.value&&(view.value==='follow'||view.value==='route')){
+      if(engine.value)renderer.fleetPoses(sim.units,displayed,groupOf,fleetMode.value?matches.value:sim.units);
+      if(engine.value&&(view.value==='follow'||view.value==='route')){
         const car=unit.value;
         const shown=displayed(car),job=local?dashboardJob(car,current.value):undefined;
         if(view.value==='route')renderer.routePose(car.id,shown.pose,job,Vue.toRaw(shown.route),shown.index,showPath.value);
@@ -409,7 +410,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     }else if(was||data)sync();
   }
   Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync,backgroundStep,live?readMonitor:null,display,onDisplay));
-  watch([panel,group,fleetQuery,fleetMode,gpu],sync);
+  watch([panel,group,fleetQuery,fleetMode,gpu,renderer.worldFleetAvailable],sync);
   watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
   watch([markers,gpu],([items])=>renderer.mirrorMarkers(items));
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
@@ -463,7 +464,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       if(background)return;
       sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&
-        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!facilityFocus.value&&!routeFocus.value&&!fleetFocus.value)camera('follow');
+        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!facilityFocus.value&&!routeFocus.value&&!fleetFocus.value&&!topFocus.value)camera('follow');
     }
   }
   let nextRead=0;

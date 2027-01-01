@@ -2,7 +2,7 @@ mergeInto(LibraryManager.library, {
   CarTwinDashboardReady__sig: 'v',
   CarTwinDashboardReady: function () {
     var host = Module['carTwinInput'];
-    if (host && host.live()) host.emit('car-dashboard-ready', {mirrorFocus:true,routeView:true,fleetView:true,mirrorInteraction:true,facilityInteraction:true});
+    if (host && host.live()) host.emit('car-dashboard-ready', {mirrorFocus:true,routeView:true,fleetView:true,mirrorInteraction:true,facilityInteraction:true,worldFleet:true});
   },
   CarTwinDashboardFleetProjection__sig: 'vffff',
   CarTwinDashboardFleetProjection: function (x, y, east, north) {

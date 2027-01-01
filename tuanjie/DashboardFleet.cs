@@ -10,10 +10,12 @@ namespace CarTwin.Runtime
         sealed class DashboardFleetRequest
         {
             public bool enabled;
+            public bool showMarkers;
             public DashboardViewport frame;
         }
 
         DashboardViewport dashboardFleetViewport;
+        bool dashboardFleetMarkers;
         float dashboardFleetAspect;
         float fleetX, fleetY, fleetWidth, fleetHeight;
 
@@ -38,6 +40,7 @@ namespace CarTwin.Runtime
             if (Site == null || !track.DashboardSurvey || Site.Mode != "normal" ||
                 request.frame == null || !request.frame.Valid) return;
             dashboardFleetViewport = request.frame;
+            dashboardFleetMarkers = request.showMarkers;
             dashboardFleetAspect = 0f;
         }
 
@@ -45,6 +48,7 @@ namespace CarTwin.Runtime
         {
             if (dashboardFleetViewport == null) return;
             dashboardFleetViewport = null;
+            dashboardFleetMarkers = false;
             if (Site != null) Site.DashboardFleetView = false;
             if (vehicleRoot) vehicleRoot.gameObject.SetActive(true);
         }
