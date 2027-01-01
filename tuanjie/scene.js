@@ -13,6 +13,7 @@
   const rosterId=/^V(?:0[1-9]|[1-5]\d|6[0-4])$/;
   const flowF = new URLSearchParams(location.search).get('build') === 'flow-f';
   const base = flowF ? './flow-f/' : './0a907e23a13d93d4/';
+  const playerFile=name=>base+name+(flowF?'?v=flow-fleet-models1':'');
   const budget = flowF ? flowFrameBudget() : null;
   const times = [...document.querySelectorAll('[data-phase]')];
   let instance, ready = false, attached = false, closed = false, shown = false;
@@ -159,7 +160,7 @@
     const {x,y,width,height}=frame;
     if(fleetFrame?.x===x&&fleetFrame.y===y&&fleetFrame.width===width&&fleetFrame.height===height)return;
     fleetFrame={x,y,width,height};
-    send('SetDashboardFleet',{enabled:true,frame:fleetFrame,...dashboardTop&&{showMarkers:true}});
+    send('SetDashboardFleet',{enabled:true,frame:fleetFrame});
   }
   function select(id, target, frame, model=target) {
     const wasInteractive=!!(dashboardFollowing||mirrorId||facilityId||dashboardFleet);
@@ -517,14 +518,14 @@
       progress(3,'正在加载团结引擎');
       await new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.onload=resolve;script.onerror=reject;script.src=base+'webgpu.loader.js';
+        script.onload=resolve;script.onerror=reject;script.src=playerFile('webgpu.loader.js');
         document.head.append(script);
       });
       if (closed) return;
       size();
       observer=new ResizeObserver(scheduleSize);observer.observe(canvas);
       const player=await window.createTuanjieInstance(canvas,{
-        dataUrl:base+'webgpu.data',frameworkUrl:base+'webgpu.framework.js',codeUrl:base+'webgpu.wasm',
+        dataUrl:playerFile('webgpu.data'),frameworkUrl:playerFile('webgpu.framework.js'),codeUrl:playerFile('webgpu.wasm'),
         streamingAssetsUrl:base+'StreamingAssets',companyName:'CarTwin',productName:'Car',productVersion:'1.0',
         matchWebGLToCanvasSize:false,
         showBanner(message,kind) {

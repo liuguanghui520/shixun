@@ -32,18 +32,10 @@ namespace CarTwin.Runtime
         readonly FleetVehicle[] worldFleetVehicles = new FleetVehicle[DashboardFleetSize];
         bool worldFleetReceived;
         readonly Matrix4x4[][] fleetBodies = CreateFleetBatches();
-        readonly Matrix4x4[][] fleetMarkers = CreateFleetBatches();
-        readonly int[] fleetBodyCounts = new int[3], fleetMarkerCounts = new int[3];
-        readonly Mesh[] fleetBodyMeshes = new Mesh[3];
-        Mesh fleetMarkerMesh;
-        Material fleetBodyMaterial, fleetMarkerMaterial;
-        MaterialPropertyBlock fleetMarkerInk;
-        static readonly int FleetTint = Shader.PropertyToID("_FleetTint");
-        static readonly int FleetDepth = Shader.PropertyToID("_FleetDepth");
-        static readonly int FleetWriteDepth = Shader.PropertyToID("_FleetWriteDepth");
-        static readonly Color[] FleetTints = {
-            new Color(.36f,.78f,1f), new Color(1f,.74f,.30f), new Color(.37f,.97f,.72f)
-        };
+        readonly Matrix4x4[][] distantFleetBodies = CreateFleetBatches();
+        readonly int[] fleetBodyCounts = new int[3], distantFleetBodyCounts = new int[3];
+        readonly Mesh[] fleetBodyMeshes = new Mesh[3], distantFleetMeshes = new Mesh[3];
+        Material fleetBodyMaterial;
 
         static Matrix4x4[][] CreateFleetBatches() => new[] {
             new Matrix4x4[DashboardFleetSize], new Matrix4x4[DashboardFleetSize], new Matrix4x4[DashboardFleetSize]
@@ -86,28 +78,21 @@ namespace CarTwin.Runtime
             var template = Resources.Load<Material>("DashboardFleetWorld");
             if (!template || !template.shader.isSupported) return;
             fleetBodyMaterial = new Material(template);
-            fleetMarkerMaterial = new Material(template);
-            fleetMarkerMaterial.EnableKeyword("FLEET_MARKER");
-            fleetMarkerMaterial.renderQueue = (int)RenderQueue.Overlay;
-            fleetMarkerMaterial.SetInt(FleetDepth, (int)CompareFunction.Always);
-            fleetMarkerMaterial.SetInt(FleetWriteDepth, 0);
-            fleetMarkerInk = new MaterialPropertyBlock();
             for (int i = 0; i < fleetBodyMeshes.Length; ++i)
             {
-                var asset = Resources.Load<TextAsset>("DashboardFleet/" + (i + 1));
-                var pack = new ElectricalWorks.Batch.Packed(asset, 0x33415650u);
-                fleetBodyMeshes[i] = pack.Read("Dashboard vehicle " + (i + 1));
-                pack.End(asset.name);
-                Resources.UnloadAsset(asset);
+                fleetBodyMeshes[i] = LoadFleetMesh((i + 1).ToString());
+                distantFleetMeshes[i] = LoadFleetMesh((i + 1) + "-far");
             }
-            fleetMarkerMesh = new Mesh {
-                name = "Dashboard vehicle markers",
-                vertices = new[] { Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero },
-                uv = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one },
-                triangles = new[] { 0, 1, 2, 1, 3, 2 },
-                bounds = new Bounds(Vector3.zero, Vector3.one * 80f)
-            };
-            fleetMarkerMesh.UploadMeshData(true);
+        }
+
+        static Mesh LoadFleetMesh(string name)
+        {
+            var asset = Resources.Load<TextAsset>("DashboardFleet/" + name);
+            var pack = new ElectricalWorks.Batch.Packed(asset, 0x33415650u);
+            var mesh = pack.Read("Dashboard vehicle " + name);
+            pack.End(asset.name);
+            Resources.UnloadAsset(asset);
+            return mesh;
         }
 
         void DrawDashboardWorldFleet(float dt)
@@ -122,9 +107,8 @@ namespace CarTwin.Runtime
             if (!world) return;
 
             Array.Clear(fleetBodyCounts, 0, fleetBodyCounts.Length);
-            Array.Clear(fleetMarkerCounts, 0, fleetMarkerCounts.Length);
+            Array.Clear(distantFleetBodyCounts, 0, distantFleetBodyCounts.Length);
             float blend = 1f - Mathf.Exp(-20f * dt);
-            bool showMarkers = dashboardFleetViewport == null || dashboardFleetMarkers;
             for (int i = 0; i < DashboardFleetSize; ++i)
             {
                 ref var car = ref worldFleetVehicles[i];
@@ -139,42 +123,35 @@ namespace CarTwin.Runtime
                 if (screen.z <= view.nearClipPlane || screen.z >= view.farClipPlane ||
                     screen.x < -.08f || screen.x > 1.08f || screen.y < -.08f || screen.y > 1.08f) continue;
                 int model = car.model - 1;
-                var rotation = Quaternion.Euler(0, car.yaw, 0);
+                position.y += .035f - fleetBodyMeshes[model].bounds.min.y;
+                var transform = Matrix4x4.TRS(position, Quaternion.Euler(0, car.yaw, 0), Vector3.one);
                 if (screen.z <= (car.model == 3 ? 60f : 145f))
-                {
-                    position.y += .035f - fleetBodyMeshes[model].bounds.min.y;
-                    fleetBodies[model][fleetBodyCounts[model]++] = Matrix4x4.TRS(position, rotation, Vector3.one);
-                }
-                else if (showMarkers)
-                {
-                    position.y += 2f;
-                    fleetMarkers[model][fleetMarkerCounts[model]++] = Matrix4x4.TRS(position, rotation, Vector3.one);
-                }
+                    fleetBodies[model][fleetBodyCounts[model]++] = transform;
+                else
+                    distantFleetBodies[model][distantFleetBodyCounts[model]++] = transform;
             }
             for (int model = 0; model < 3; ++model)
             {
-                DrawFleetBatch(fleetBodyMeshes[model], fleetBodyMaterial, fleetBodies[model], fleetBodyCounts[model], null);
-                fleetMarkerInk.SetColor(FleetTint, FleetTints[model]);
-                DrawFleetBatch(fleetMarkerMesh, fleetMarkerMaterial, fleetMarkers[model], fleetMarkerCounts[model], fleetMarkerInk);
+                DrawFleetBatch(fleetBodyMeshes[model], fleetBodies[model], fleetBodyCounts[model]);
+                DrawFleetBatch(distantFleetMeshes[model], distantFleetBodies[model], distantFleetBodyCounts[model]);
             }
         }
 
-        void DrawFleetBatch(Mesh mesh, Material material, Matrix4x4[] matrices, int count, MaterialPropertyBlock ink)
+        void DrawFleetBatch(Mesh mesh, Matrix4x4[] matrices, int count)
         {
             if (count == 0) return;
             if (SystemInfo.supportsInstancing)
-                Graphics.DrawMeshInstanced(mesh, 0, material, matrices, count, ink, ShadowCastingMode.Off, false, 0, view, LightProbeUsage.Off);
+                Graphics.DrawMeshInstanced(mesh, 0, fleetBodyMaterial, matrices, count, null, ShadowCastingMode.Off, false, 0, view, LightProbeUsage.Off);
             else
                 for (int i = 0; i < count; ++i)
-                    Graphics.DrawMesh(mesh, matrices[i], material, 0, view, 0, ink, ShadowCastingMode.Off, false, null, LightProbeUsage.Off);
+                    Graphics.DrawMesh(mesh, matrices[i], fleetBodyMaterial, 0, view, 0, null, ShadowCastingMode.Off, false, null, LightProbeUsage.Off);
         }
 
         void DisposeDashboardWorldFleet()
         {
             foreach (var mesh in fleetBodyMeshes) if (mesh) Destroy(mesh);
-            if (fleetMarkerMesh) Destroy(fleetMarkerMesh);
+            foreach (var mesh in distantFleetMeshes) if (mesh) Destroy(mesh);
             if (fleetBodyMaterial) Destroy(fleetBodyMaterial);
-            if (fleetMarkerMaterial) Destroy(fleetMarkerMaterial);
         }
     }
 

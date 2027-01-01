@@ -225,7 +225,7 @@ test('Flow F switches live poses, routes and fleet markers without pausing the v
   assert.equal(snapshots().at(-1).length,64);
   assert.equal(snapshots().at(-1)[0].model,3);
   window.stationCamera('dashboard-top',null,frame);
-  assert.deepEqual(calls.at(-1),['SetDashboardFleet',{enabled:true,showMarkers:true,frame}]);
+  assert.deepEqual(calls.at(-1),['SetDashboardFleet',{enabled:true,frame}]);
   assert.equal(tags.hidden,true);
   const before=snapshots().length;
   all[63].pose.x=84;

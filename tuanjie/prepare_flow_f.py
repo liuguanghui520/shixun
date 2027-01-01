@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import runpy
@@ -160,6 +161,53 @@ def fleet_mesh(read_glb, source):
             + packed + struct.pack(f'<{len(triangles)}I', *triangles))
 
 
+def distant_fleet_mesh(model):
+    header = struct.Struct('<III6f')
+    vertex = struct.Struct('<6f4B2f4B')
+    signature, count, _, *bounds = header.unpack_from(model)
+    start = header.size
+    end = start + count * vertex.size
+    lower, upper = bounds[:3], bounds[3:]
+    resolution = [8 / (hi - lo) for lo, hi in zip(lower, upper)]
+    cells, clusters, remap = {}, [], []
+
+    for point in vertex.iter_unpack(model[start:end]):
+        key = tuple(round((value - lo) * scale) for value, lo, scale in zip(point[:3], lower, resolution))
+        index = cells.get(key)
+        if index is None:
+            index = cells[key] = len(clusters)
+            clusters.append([0.] * 10)
+        cluster = clusters[index]
+        for channel in range(9):
+            cluster[channel] += point[channel]
+        cluster[9] += 1
+        remap.append(index)
+
+    triangles, seen = [], set()
+    for indices in struct.iter_unpack('<III', model[end:]):
+        a, b, c = (remap[i] for i in indices)
+        if a == b or b == c or c == a:
+            continue
+        key = tuple(sorted((a, b, c)))
+        if key not in seen:
+            seen.add(key)
+            triangles.extend((a, b, c))
+
+    packed = bytearray()
+    points = [tuple(value / cluster[9] for value in cluster[:3]) for cluster in clusters]
+    spans = [(min(axis), max(axis)) for axis in zip(*points)]
+    for cluster, point in zip(clusters, points):
+        # Keep the same physical footprint when switching between the two meshes.
+        position = [(value - lo) / (hi - lo) * (full_hi - full_lo) + full_lo
+                    for value, (lo, hi), full_lo, full_hi in zip(point, spans, lower, upper)]
+        length = math.hypot(*cluster[3:6])
+        normal = tuple(value / length for value in cluster[3:6]) if length else (0., 1., 0.)
+        rgb = [round(value / cluster[9]) for value in cluster[6:9]]
+        packed.extend(vertex.pack(*position, *normal, *rgb, 255, 0., 0., 0, 0, 0, 0))
+    return (header.pack(signature, len(clusters), len(triangles), *bounds)
+            + packed + struct.pack(f'<{len(triangles)}I', *triangles))
+
+
 def prepare_project():
     if not PROJECT.exists():
         PROJECT.parent.mkdir(parents=True, exist_ok=True)
@@ -183,7 +231,9 @@ def prepare_project():
     geometry = runpy.run_path(str(REFERENCE / 'tools' / 'pv_geometry.py'))
     for index, model in enumerate(('Cleaner10', 'Pickup02', 'Observer07'), 1):
         source = REFERENCE / 'modeling' / 'PVInspection' / model / 'model' / f'{model}_LOD2.glb'
-        geometry['write'](fleet_assets / f'{index}.bytes', fleet_mesh(geometry['read_glb'], source))
+        mesh = fleet_mesh(geometry['read_glb'], source)
+        geometry['write'](fleet_assets / f'{index}.bytes', mesh)
+        geometry['write'](fleet_assets / f'{index}-far.bytes', distant_fleet_mesh(mesh))
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
