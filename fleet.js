@@ -2,6 +2,7 @@
 // The dashboard and its iframe use the same generated roster and model IDs.
 const Patrol = (() => {
   const roles={V02:'维修车',V07:'巡检车',V10:'清洗车'};
+  const workSeconds={scan:3,fix:10,verify:4};
   const rad=Math.PI/180;
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const heading=(a,b)=>Math.atan2(b.x-a.x,b.y-a.y)/rad;
@@ -296,15 +297,15 @@ const Patrol = (() => {
       c.replans=(c.replans||0)+1;
     }
     function move(c,p,d){
-      const a=c.pose, len=dist(a,p), t=len?Math.min(d/len,1):1;
-      const b={x:a.x+(p.x-a.x)*t,y:a.y+(p.y-a.y)*t};
-      const blocker=obstruction(c,raw(a),b);
+      const a=c.pose, from=raw(a), len=dist(from,p), t=len?Math.min(d/len,1):1;
+      const b={x:from.x+(p.x-from.x)*t,y:from.y+(p.y-from.y)*t};
+      const blocker=obstruction(raw(c),from,b);
       if(blocker){
         c.blocked=blocker.id;
         return blocker;
       }
       c.blocked='';
-      c.distance+=dist(a,b);
+      c.distance+=dist(from,b);
       Object.assign(a,b);
     }
     function manualMove(c,d,degrees){
@@ -355,8 +356,9 @@ const Patrol = (() => {
     }
     function travel(c,dt){
       let left=dt*Math.min(c.model==='V07'?9:13,3+Math.min(c.meters,Math.max(0,c.length-c.meters))*.7);
-      while(c.index<c.route.length){
-        const p=c.route[c.index], d=dist(c.pose,p);
+      const route=raw(c.route);
+      while(c.index<route.length){
+        const p=route[c.index], d=dist(raw(c.pose),p);
         if(c.rescue&&dist(c.pose,car(c.rescue).pose)<=gap(c,car(c.rescue))+2)break;
         if(d>1e-6){
           const blocker=move(c,p,left);
@@ -377,7 +379,7 @@ const Patrol = (() => {
           }
           c.elapsed=0;
           // Use the segment direction even when a frame lands exactly on its endpoint.
-          c.pose.deg=heading(c.route[c.index-1],p);
+          c.pose.deg=heading(route[c.index-1],p);
           c.meters+=Math.min(d,left);
           c.ratio=Math.min(1,c.meters/(c.length||1));
           if(d>left)return;
@@ -395,18 +397,19 @@ const Patrol = (() => {
       arrive(c,'repair');log(c.id+' 到达 '+c.target+'，开始作业',current(c));
     }
     function work(c,dt){
-      if(['patrol','travel','assist','back'].includes(c.phase))return travel(c,dt);
-      const seconds={scan:3,fix:10,repair:c.model==='V10'?9:16,verify:4}[c.phase];
+      const phase=c.phase;
+      if(phase==='patrol'||phase==='travel'||phase==='assist'||phase==='back')return travel(c,dt);
+      const seconds=phase==='repair'?(c.model==='V10'?9:16):workSeconds[phase];
       c.elapsed+=dt;
       c.ratio=Math.min(1,c.elapsed/seconds);
       if(c.ratio<1)return;
-      if(c.phase==='scan'){
+      if(phase==='scan'){
         c.checks++;record(c,'巡检 '+c.target);
         if(c.model==='V07'&&s.time>=s.nextIssue&&(c.sector===s.issue%8||s.time>=s.nextIssue+5)&&s.orders.filter(o=>o.status==='pending').length<8){
           issue(c.target,['dust','angle','heat','dust','part'][s.issue++%5],c.id);
           s.nextIssue=s.time+18;
         }else{patrol(c);return}
-      }else if(c.phase==='fix'){
+      }else if(phase==='fix'){
         const v=car(c.rescue);
         record(c,'救援 '+v.id+' · '+v.fault);
         record(v,c.id+' 已排除'+v.fault);
@@ -415,7 +418,7 @@ const Patrol = (() => {
         if(!s.working)start(v,'back','',plan(v,v.home));
       }else{
         const o=current(c);
-        if(c.phase==='repair'){arrive(c,'verify');log(c.id+' 作业结束，开始复检',o);return}
+        if(phase==='repair'){arrive(c,'verify');log(c.id+' 作业结束，开始复检',o);return}
         o.status=o.fail?'help':'done';c.active=null;
         if(!o.fail){c.jobs++;record(c,'#'+o.id+' '+o.device+' · '+D.issue(o)+'已处理')}
         log(c.id+(o.fail?' 复检未通过，转人工处理':' 复检通过，作业完成'),o);

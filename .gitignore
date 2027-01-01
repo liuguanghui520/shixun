@@ -4,6 +4,7 @@ vehicle-ids.json
 /refer.txt
 /tuanjie/build.path
 /tuanjie/0a907e23a13d93d4/
+/tuanjie/flow-f/
 
 # 本地环境、缓存、开发产物与 Flow F 发布规则
 .venv/

@@ -7,6 +7,20 @@ import unittest
 from unittest.mock import patch
 
 import start_gpu
+from tuanjie.prepare_flow_f import bind_facility_ids
+
+
+class FlowFacilityLayoutTest(unittest.TestCase):
+    def test_facility_ids_match_the_model_anchor_coordinates(self):
+        points = [{'x': 94.5, 'z': -29}, {'x': 77.5, 'z': -29}]
+        layout = {'pieces': [{'name': 'main', 'points': points}]}
+        items = [{'kind': 'facility', 'asset': 'main', 'id': 'M01', 'x': 77.5, 'y': -29},
+                 {'kind': 'facility', 'asset': 'main', 'id': 'M02', 'x': 94.5, 'y': -29}]
+        bind_facility_ids(layout, items)
+        bind_facility_ids(layout, items)
+        self.assertEqual([p['dashboardId'] for p in points], ['M02', 'M01'])
+        with self.assertRaisesRegex(ValueError, 'M01'):
+            bind_facility_ids(layout, [dict(items[0], x=78)])
 
 
 class RendererTest(unittest.TestCase):

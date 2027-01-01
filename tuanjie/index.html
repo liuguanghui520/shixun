@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>光热电站 · 团结引擎</title>
-  <link rel="stylesheet" href="./scene.css">
-  <script defer src="./scene.js"></script>
+  <link rel="stylesheet" href="./scene.css?v=flow-fleet1">
+  <script defer src="./frame-budget.js"></script>
+  <script defer src="./fleet-overlay.js?v=flow-perf1"></script>
+  <script defer src="./scene.js?v=flow-fleet-models1"></script>
 </head>
 <body>
   <canvas id="station-gpu" tabindex="0" aria-label="团结引擎光热电站。拖动旋转，滚轮缩放。"></canvas>
+  <div id="fleet-tags" role="group" aria-label="车队位置" hidden></div>
   <div id="loading">
     <div class="loading-card">
       <h1>正在载入光热电站</h1>

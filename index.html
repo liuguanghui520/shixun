@@ -6,25 +6,25 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css?v=telemetry1">
+<link rel="stylesheet" href="screen.css?v=flow-fleet1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
 <script defer src="dispatch.js"></script>
 <script defer src="roads.js"></script>
-<script defer src="fleet.js?v=cloud166"></script>
+<script defer src="fleet.js?v=flow-perf1"></script>
 <script defer src="bindings.js"></script>
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js"></script>
+<script defer src="renderer.js?v=flow-perf1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=cloud166"></script>
+<script defer src="workspace.js?v=flow-perf1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
 <div id="app" v-cloak>
-<iframe v-if="!needCode&&available" v-show="engine" ref="cinema" :src="'./tuanjie/index.html'" title="光热电站高精度三维模型"></iframe>
+<iframe v-if="!needCode&&available" v-show="engine" ref="cinema" :src="cinemaUrl" title="光热电站高精度三维模型"></iframe>
 <iframe v-if="!needCode&&!checking&&!engine" ref="scene" :src="'./scene/index.html?dashboard=1&fleet=1&v=motion1'" title="可交互的光热电站三维模型"></iframe>
 <header class="glass">
   <div class="brand">
@@ -52,7 +52,27 @@
     <button class="primary" :disabled="!code.trim() || busy">连接</button><p role="alert">{{error}}</p>
   </form>
 </main>
-<main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
+<main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'flow-fleet':fleetFocus,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
+  <div v-if="mirrorInfo" class="mirror-focus" :style="{left:viewFrame.x*100+'%',top:viewFrame.y*100+'%'}">
+    <span class="mirror-pin" aria-hidden="true"></span>
+    <div class="mirror-tag">
+      <div><strong>{{mirrorInfo.id}}</strong><span>{{mirrorInfo.text}}</span></div>
+      <div v-if="mirrorInfo.vehicle" class="mirror-actions">
+        <button v-if="mirrorInfo.hasRoute" @click="camera('route',mirrorInfo.vehicle)">路线</button>
+        <button @click="pick(mirrorInfo.vehicle)">跟随 {{mirrorInfo.vehicle}}</button>
+      </div>
+    </div>
+  </div>
+  <div v-if="routeFocus" class="route-key" :style="{left:viewFrame.x*100+'%',top:(viewFrame.y-viewFrame.height/2)*100+'%'}" aria-label="路线图例">
+    <strong>{{routeFocus}}</strong>
+    <span><i class="route-car"></i>当前位置</span>
+    <template v-if="showPath&&activeRoute.length>=2">
+      <span><i class="route-done"></i>已走</span>
+      <span><i class="route-next"></i>剩余</span>
+      <span><i class="route-end"></i>终点</span>
+    </template>
+    <span v-else-if="activeRoute.length<2">当前无路线</span>
+  </div>
   <div class="summary">
   <transition :css="motion" name="fade">
   <section class="glass overview" v-if="overview">
@@ -96,7 +116,7 @@
   <transition :css="motion" name="fade">
   <button class="receipt glass" v-if="receipt" @click="open('diagnostics')">02 安卓指令 · {{receipt.historical?'上次 ':''}}{{receipt.status}} {{receipt.time}}</button>
   </transition>
-  <div class="toolset glass" :style="{'--index':Math.max(0,visibleTools.indexOf(fleetMode?'vehicle':panel))}">
+  <div class="toolset glass" ref="toolset" :style="{'--index':Math.max(0,visibleTools.indexOf(fleetMode?'vehicle':panel))}">
   <nav class="rail" aria-label="功能工具栏">
     <div class="slider" aria-hidden="true"></div>
     <button v-for="k in visibleTools" :key="k" :aria-label="tools[k]" :aria-pressed="(fleetMode?'vehicle':panel)===k" :class="{active:(fleetMode?'vehicle':panel)===k}" @click="open(panel===k?'':k)"><glyph :name="k"></glyph><span>{{tools[k]}}</span></button>
@@ -113,7 +133,7 @@
         </form>
         <transition :css="motion" name="fold" @before-leave="retire">
         <section v-if="device" :key="device.id" class="box">
-          <div class="line"><h3>{{device.id}} · {{device.name}}</h3><b v-if="device.kind==='mirror'">{{D.names[byDevice.get(device.id)?.status||'normal']}}</b></div>
+          <div class="line"><h3>{{device.id}} · {{device.name}}</h3><b v-if="device.kind==='mirror'">{{canFault?.device===device.id?'CAN 故障':D.names[byDevice.get(device.id)?.status||'normal']}}</b></div>
           <p v-if="device.ring">第 {{device.ring}} 排 · 扇区 {{device.sector+1}}</p>
           <p>E {{device.x.toFixed(2)}}　N {{device.y.toFixed(2)}} m</p>
           <p v-if="canFault?.device===device.id" class="red">CAN 故障 · 类型 {{canFault.type??'—'}} · 优先级 {{canFault.priority??'—'}} · 部件 {{canFault.part??'—'}}</p>
@@ -171,7 +191,7 @@
         </div>
         <transition :css="motion" name="fold" @before-leave="retire">
         <section v-if="detail&&orders.includes(detail)" :key="detail.id" class="box">
-          <div class="line"><h3>#{{detail.id}} · {{D.issue(detail)}}</h3><button @click="camera('object',detail.device)"><glyph name="locate"></glyph>{{detail.device}}</button></div>
+          <div class="line"><h3>#{{detail.id}} · {{D.issue(detail)}}</h3><button @click="camera('object',detail.device,detail.id)" :aria-label="'定位 '+detail.device"><glyph name="locate"></glyph>{{detail.device}}</button></div>
           <p>{{D.reading(sim,detail)}} {{detail.type==='heat'?' · 阈值 '+detail.threshold+' ℃':''}}</p>
           <div v-for="e in detail.events" class="event"><time>{{format(e.at)}}</time>{{e.message}}</div>
           <div class="actions">
@@ -435,6 +455,12 @@
           <h3>{{gpu===null?'正在加载':engine?gpu:gpu?'WebGL 2 · 高性能模式':'二维模式'}}</h3>
           <p v-if="gpu&&!engine">{{gpu}}</p>
           <p v-if="renderReason">{{renderReason}}</p>
+          <template v-if="renderSample">
+            <p v-if="!engine">上次 Flow F 采样</p>
+            <p>{{renderSample.fps}} FPS · P95 {{renderSample.p95Ms??'—'}} ms · 最长 {{renderSample.maxMs}} ms</p>
+            <p>渲染分辨率 {{renderSample.width}} × {{renderSample.height}} · 自动倍率 {{renderSample.scale}}</p>
+            <button @click="downloadRenderPerformance">下载最近 2 分钟的性能记录</button>
+          </template>
         </div>
         <a class="primary" :href="modeUrl">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
       </template>
@@ -463,7 +489,7 @@
     <nav class="dock"  aria-label="视角控制" ref="dock">
       <div class="glider" aria-hidden="true"></div>
       <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?'跟随 '+unit.id:k==='arm'&&unit.model==='V10'?'清洗臂':label}}</button>
-      <button v-if="unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
+      <button v-if="activeRoute.length||routeFocus" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
       <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
       <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
       <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
