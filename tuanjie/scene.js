@@ -17,7 +17,7 @@
   let vehicle = 'V02', seq = 0, view = 'tower', phase = 1, activeVehicle = '';
   let observer, resizeTimer, startupTimer, controlFrame;
   let lastPose, pendingPose, poseTimer, nextPose = 0;
-  let dashboardReady = false, dashboardFollowing = false;
+  let dashboardReady = false, dashboardFollowing = false, mirrorReady = false, mirrorId = null, mirrorFrame;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
   function progress(value, text) {
@@ -53,9 +53,9 @@
   function size(force=false) {
     if (closed || !canvas.clientWidth || !canvas.clientHeight) return;
     const w=canvas.clientWidth, h=canvas.clientHeight, tier=+$('tier').value;
-    const follow=flowF&&dashboardFollowing;
-    const limit = (follow?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
-    const ratio = (follow?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
+    const closeup=flowF&&(dashboardFollowing||mirrorId!==null);
+    const limit = (closeup?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
+    const ratio = (closeup?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
     const scale = (budget?.scale??tierFactor) * Math.min(ratio,Math.sqrt(limit/(w*h)),4096/w,4096/h);
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     if (!force && width===canvas.width && height===canvas.height) return;
@@ -109,8 +109,16 @@
     }
     lighting();
   }
-  function select(id, target) {
+  function setMirrorFrame(id,frame={x:.5,y:.5,width:1,height:1}) {
+    if(!id||id!==mirrorId||closed)return;
+    const {x,y,width,height}=frame;
+    if(mirrorFrame?.x===x&&mirrorFrame.y===y&&mirrorFrame.width===width&&mirrorFrame.height===height)return;
+    mirrorFrame={x,y,width,height};
+    send('SetDashboardMirror',{enabled:true,mirror:Number(id.slice(1)),...mirrorFrame});
+  }
+  function select(id, target, frame) {
     const follow=id==='dashboard-follow'&&dashboardReady&&Object.hasOwn(cars,target);
+    const locate=id==='dashboard-mirror'&&mirrorReady&&/^H\d{5}$/.test(target);
     if (dashboardFollowing&&(!follow||target!==vehicle)) {
       send('SetDashboardPose',{enabled:false});
       dashboardFollowing=false;
@@ -118,6 +126,20 @@
       poseTimer=lastPose=pendingPose=null;
       delete canvas.dataset.followPosition;
       resetResolution();
+    }
+    if(mirrorId&&!locate){
+      send('SetDashboardMirror',{enabled:false});
+      mirrorId=mirrorFrame=null;
+      resetResolution();
+    }
+    if(locate){
+      if(!mirrorId)resetResolution();
+      if(mirrorId!==target)mirrorFrame=null;
+      mirrorId=target;
+      view='normal';
+      updateCamera();
+      setMirrorFrame(target,frame);
+      return;
     }
     if (follow) {
       vehicle=target;
@@ -153,7 +175,8 @@
     updatePause();
   };
   document.addEventListener('visibilitychange',updatePause);
-  window.stationCamera=(id,target)=>{panel(false);select(id,target)};
+  window.stationCamera=(id,target,frame)=>{panel(false);select(id,target,frame)};
+  window.stationMirrorFrame=setMirrorFrame;
   function sendLatestPose() {
     poseTimer=null;
     if(!pendingPose||!dashboardFollowing||closed)return;
@@ -188,7 +211,11 @@
   });
   canvas.addEventListener('pointerdown',()=>panel(false));
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
-  $('more').onchange=e=>select(e.target.value);
+  $('more').onchange=e=>{
+    const previousMirror=mirrorId;
+    select(e.target.value);
+    if(previousMirror)notify('mirror-exit',previousMirror);
+  };
   $('panel').oninput=e=>{
     if(e.target.id==='tier')resetResolution();
     cancelAnimationFrame(controlFrame);
@@ -228,9 +255,10 @@
     ready=true;connect();
   });
   listen('car-device-lost',()=>lightweight('图形设备中断'));
-  listen('car-dashboard-ready',()=>{
+  listen('car-dashboard-ready',detail=>{
     dashboardReady=true;
-    notify('dashboard-ready');
+    mirrorReady=detail.mirrorFocus===true;
+    notify('dashboard-ready',{mirrorFocus:mirrorReady});
   });
   listen('car-helios',d=>{
     canvas.dataset.phase=String(d.phase);reveal(d);
@@ -243,7 +271,7 @@
   listen('car-metrics',d=>{
     if(!shown||paused||!Number.isFinite(d.fps)||d.fps<=0)return;
     if(budget){
-      if(budget.update(d.fps,dashboardFollowing?'drive':'overview'))scheduleSize();
+      if(budget.update(d.fps,dashboardFollowing||mirrorId?'drive':'overview'))scheduleSize();
       return;
     }
     slow=d.fps<22?slow+1:0;

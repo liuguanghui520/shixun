@@ -67,6 +67,7 @@ namespace CarTwin.Runtime
             if (work != null && (!Finite(work.progress) || work.phase != phase ||
                 (phase == "repair" && !(work.height >= 1f && work.height <= 3f)))) pose.job = null;
             if (pose.job == null) ReleaseDashboardWash();
+            dashboardMirrorShot = null;
             dashboardPose = pose;
         }
 
@@ -160,6 +161,7 @@ namespace CarTwin.Runtime
                 CarTwinDashboardReady();
 #endif
             }
+            if (DashboardMirrorFrame()) return true;
             if (!DashboardFollowing || !dashboardTracking) return false;
 
             var facing = Quaternion.Euler(0, dashboardYaw, 0);

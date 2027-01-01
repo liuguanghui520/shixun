@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css?v=telemetry1">
+<link rel="stylesheet" href="screen.css?v=flow-mirror1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
@@ -17,9 +17,9 @@
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js?v=flow-job3"></script>
+<script defer src="renderer.js?v=flow-mirror1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=flow-job2"></script>
+<script defer src="workspace.js?v=flow-mirror1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
@@ -53,6 +53,13 @@
   </form>
 </main>
 <main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
+  <div v-if="mirrorInfo" class="mirror-focus" :style="{left:mirrorFrame.x*100+'%',top:mirrorFrame.y*100+'%'}">
+    <span class="mirror-pin" aria-hidden="true"></span>
+    <div class="mirror-tag">
+      <div><strong>{{mirrorInfo.id}}</strong><span>{{mirrorInfo.text}}</span></div>
+      <button v-if="mirrorInfo.vehicle" @click="pick(mirrorInfo.vehicle)">跟随 {{mirrorInfo.vehicle}}</button>
+    </div>
+  </div>
   <div class="summary">
   <transition :css="motion" name="fade">
   <section class="glass overview" v-if="overview">
@@ -96,7 +103,7 @@
   <transition :css="motion" name="fade">
   <button class="receipt glass" v-if="receipt" @click="open('diagnostics')">02 安卓指令 · {{receipt.historical?'上次 ':''}}{{receipt.status}} {{receipt.time}}</button>
   </transition>
-  <div class="toolset glass" :style="{'--index':Math.max(0,visibleTools.indexOf(fleetMode?'vehicle':panel))}">
+  <div class="toolset glass" ref="toolset" :style="{'--index':Math.max(0,visibleTools.indexOf(fleetMode?'vehicle':panel))}">
   <nav class="rail" aria-label="功能工具栏">
     <div class="slider" aria-hidden="true"></div>
     <button v-for="k in visibleTools" :key="k" :aria-label="tools[k]" :aria-pressed="(fleetMode?'vehicle':panel)===k" :class="{active:(fleetMode?'vehicle':panel)===k}" @click="open(panel===k?'':k)"><glyph :name="k"></glyph><span>{{tools[k]}}</span></button>
@@ -171,7 +178,7 @@
         </div>
         <transition :css="motion" name="fold" @before-leave="retire">
         <section v-if="detail&&orders.includes(detail)" :key="detail.id" class="box">
-          <div class="line"><h3>#{{detail.id}} · {{D.issue(detail)}}</h3><button @click="camera('object',detail.device)"><glyph name="locate"></glyph>{{detail.device}}</button></div>
+          <div class="line"><h3>#{{detail.id}} · {{D.issue(detail)}}</h3><button @click="camera('object',detail.device,detail.id)" :aria-label="'定位 '+detail.device"><glyph name="locate"></glyph>{{detail.device}}</button></div>
           <p>{{D.reading(sim,detail)}} {{detail.type==='heat'?' · 阈值 '+detail.threshold+' ℃':''}}</p>
           <div v-for="e in detail.events" class="event"><time>{{format(e.at)}}</time>{{e.message}}</div>
           <div class="actions">

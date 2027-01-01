@@ -57,7 +57,7 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   }
   signal('car-ready',{api:'WebGPU'});
   signal('car-helios',{phase:1});
-  signal('car-dashboard-ready');
+  signal('car-dashboard-ready',{mirrorFocus:true});
   window.stationCamera('dashboard-follow','V02');
   window.stationFollow('V02',{x:10,y:20,deg:361});
   window.dispatchEvent(new Event('blur'));
@@ -88,6 +88,24 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   window.stationFollow('V10',pose,wash);
   assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_001',x:12,z:20,yaw:5,job:wash});
   window.stationFollow('V10',pose,{...wash,progress:.6});
+  const mirrorCalls=()=>calls.filter(call=>Array.isArray(call)&&call[0]==='SetDashboardMirror').map(call=>call[1]);
+  const frame={x:.36,y:.52,width:.72,height:.8};
+  window.stationCamera('dashboard-mirror','H02323',frame);
+  assert.deepEqual(poses().at(-1),{enabled:false});
+  assert.deepEqual(mirrorCalls().at(-1),{enabled:true,mirror:2323,...frame});
+  window.stationFollow('V10',pose,{...wash,progress:.7});
+  advance(40);
+  assert.deepEqual(poses().at(-1),{enabled:false});
+  window.stationCamera('dashboard-mirror','H00000',frame);
+  assert.deepEqual(mirrorCalls().at(-1),{enabled:true,mirror:0,...frame});
+  window.stationMirrorFrame('H02323',{...frame,x:.41});
+  assert.equal(mirrorCalls().length,2);
+  window.stationMirrorFrame('H00000',{...frame,x:.41});
+  assert.deepEqual(mirrorCalls().at(-1),{enabled:true,mirror:0,...frame,x:.41});
+  window.stationCamera('dashboard-follow','V10');
+  assert.deepEqual(mirrorCalls().at(-1),{enabled:false});
+  window.stationFollow('V10',pose,{...wash,progress:.8});
+  assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_001',x:12,z:20,yaw:5,job:{...wash,progress:.8}});
   window.stationCamera('dashboard-follow','V07');
   assert.deepEqual(poses().at(-1),{enabled:false});
   const scan={mirror:2994,phase:'scan',progress:.35};

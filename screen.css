@@ -93,6 +93,15 @@ header time{font-size:16px;font-weight:600;margin:0 8px}
 .connection.danger i{background:var(--red)}
 .line{justify-content:space-between;width:100%}
 
+.mirror-focus{position:fixed;z-index:1;pointer-events:none}
+.mirror-pin{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#8affdf;border:2px solid #123a35;box-shadow:0 0 0 2px #e8fffa}
+.mirror-tag{position:absolute;left:0;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px;border-radius:10px;background:#0c2932;color:#f1fffc;box-shadow:0 4px 16px #09252c61}
+.mirror-tag strong,.mirror-tag span{display:block}
+.mirror-tag span{color:#c7e4e8;font-size:12px}
+.mirror-tag button{pointer-events:auto;color:#fff;background:#146458;min-height:36px;white-space:nowrap}
+.mirror-tag button:enabled:hover{background:#1b796a}
+.mirror-tag button:focus-visible{outline-color:#8affdf}
+
 main{
   --rail:80px;
   --drawer:clamp(368px,27vw,440px);

@@ -101,6 +101,7 @@ def prepare_project():
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
+    shutil.copyfile(HOST / 'DashboardMirrorView.cs', runtime / 'DashboardMirrorView.cs')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -151,6 +152,15 @@ def prepare_project():
          'internal Vector3 MirrorCentre(int index) => centres[index];\n'
          '    internal Vector3 DashboardMirrorSurface(int index,float u,float v) =>\n'
          '        poses[index].MultiplyPoint3x4(Axle+new Vector3(u,.35f,v));'),
+        ('    internal int MirrorCount => centres.Length;',
+         '    internal int DashboardFocusMirror=-1;\n'
+         '    internal int MirrorCount => centres.Length;\n'
+         '    internal Vector3 DashboardMirrorNormal(int index) => poses[index].MultiplyVector(Vector3.up);'),
+        ('            if(lower2>far2 && (special<ids[0] || special>ids[ids.Count-1])){',
+         '            if(lower2>far2 && (special<ids[0] || special>ids[ids.Count-1]) &&\n'
+         '                (DashboardFocusMirror<ids[0] || DashboardFocusMirror>ids[ids.Count-1])){'),
+        ('                int l=2;\n                if(!far) {',
+         '                int l=2;\n                if(i==DashboardFocusMirror) l=0;\n                else if(!far) {'),
         ('public SolarPark(Transform site,Camera camera,Material ground)',
          'public SolarPark(Transform site,Camera camera,Material ground,bool dashboardSurvey)'),
         ('var p=DriveDSite.Position(j,new Vector3(r.ReadSingle(),0,r.ReadSingle()));',

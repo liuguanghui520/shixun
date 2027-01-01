@@ -121,6 +121,57 @@ test('Flow F follows the selected dashboard vehicle once the player announces po
   assert.equal(calls.at(-1),'follow');
 });
 
+test('Flow F locates the requested mirror, preserves the frame and resumes the selected vehicle',async t=>{
+  const ctx=setup(),r=ctx.stationRenderer('flow-f');
+  const calls=[];
+  const player={
+    stationCamera:(...args)=>calls.push(args),
+    stationFollow:(...args)=>calls.push(args),
+    stationMirrorFrame:(...args)=>calls.push(args),
+    stationPaused:value=>calls.push(['paused',value])
+  };
+  r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
+  t.after(()=>{r.cinema.value=null});
+  await settle();
+  function signal(event,value,source=player){
+    ctx.window.dispatchEvent(Object.assign(new Event('message'),{source,origin:ctx.location.origin,
+      data:{type:'tuanjie',event,value}}));
+  }
+  signal('ready');
+  signal('dashboard-ready',{});
+  const frame={x:.36,y:.52,width:.72,height:.8};
+  assert.equal(r.showShot('object','H00000',frame),false);
+  signal('dashboard-ready',{mirrorFocus:true},{});
+  assert.equal(r.showShot('object','H00000',frame),false);
+  signal('dashboard-ready',{mirrorFocus:true});
+  assert.equal(r.showShot('object','G01',frame),false);
+  assert.equal(r.showShot('object','H00000',frame),true);
+  assert.equal(r.mirrorFocus.value,'H00000');
+  assert.deepEqual(calls.at(-1),['dashboard-mirror','H00000',frame]);
+  const nextFrame={...frame,x:.4};
+  r.frameMirror(nextFrame);
+  assert.deepEqual(calls.at(-1),['H00000',nextFrame]);
+  assert.equal(r.showShot('object','H02323',frame),true);
+  signal('mirror-exit','H00000');
+  assert.equal(r.mirrorFocus.value,'H02323');
+  assert.deepEqual(calls.at(-1),['dashboard-mirror','H02323',frame]);
+  assert.equal(r.showShot('follow','V10'),true);
+  assert.equal(r.mirrorFocus.value,null);
+  const pose={x:12,y:20,deg:5},wash={mirror:2323,phase:'wash',progress:.6};
+  r.followPose('V10',pose,wash);
+  assert.deepEqual(calls.slice(-2),[['dashboard-follow','V10'],['V10',pose,wash]]);
+  await settle();
+  assert.equal(calls.some(call=>call[0]==='paused'&&call[1]),false);
+  assert.equal(r.showShot('object','H02323',frame),true);
+  signal('mirror-exit','H02323');
+  assert.equal(r.mirrorFocus.value,null);
+  assert.equal(r.showShot('object','H02323',frame),true);
+  signal('fallback','device lost');
+  assert.equal(r.mirrorFocus.value,null);
+  r.ready('GPU')({camera:(...args)=>calls.push(args)});
+  assert.deepEqual(calls.at(-1),['object','H02323']);
+});
+
 test('a dashboard order animates the V02 arm only between arrival and inspection',()=>{
   const ctx=setup();
   const sim=Patrol.initial(site),runner=Patrol.machine(sim,site,D);
