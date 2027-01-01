@@ -99,7 +99,7 @@
         night:false,online:false,source:'local'});
       send('SetRS',{vehicleId:cars[vehicle],wing:false,steer:0,camera:'normal',rearLeft:false,
         rearRight:false,tail:false,brush:false,arm:0,pan:0,tilt:0});
-      send('SetField',{field:true,tour:false,aerial:false});
+      send('SetField',{field:true,tour:false,aerial:false,dashboardSurvey:flowF});
     }
     send('SetStation',{view,guide:false});
     // Display the six-axis rig at rest in a close-up, without simulating a real repair.
@@ -160,13 +160,15 @@
     nextPose=performance.now()+40;
     send('SetDashboardPose',{enabled:true,...lastPose});
   }
-  window.stationFollow=pose=>{
+  window.stationFollow=(pose,job)=>{
     if(closed||!dashboardFollowing||!pose||!Number.isFinite(pose.x)||
       !Number.isFinite(pose.y)||!Number.isFinite(pose.deg))return;
     const yaw=pose.deg%360;
     const latest=pendingPose||lastPose;
-    if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw)return;
-    pendingPose={x:pose.x,z:pose.y,yaw};
+    const previousJob=latest?.job;
+    if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw&&previousJob?.mirror===job?.mirror&&
+      previousJob?.height===job?.height&&previousJob?.progress===job?.progress)return;
+    pendingPose=job?{x:pose.x,z:pose.y,yaw,job}:{x:pose.x,z:pose.y,yaw};
     if(poseTimer)return;
     const delay=nextPose-performance.now();
     if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);

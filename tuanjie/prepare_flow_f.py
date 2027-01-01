@@ -97,6 +97,7 @@ def prepare_project():
     runtime = assets / 'CarRuntime'
     plugins = assets / 'Plugins' / 'WebGL'
     shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
+    shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -107,6 +108,13 @@ def prepare_project():
         ('  runInBackground: 0\n', '  runInBackground: 1\n'),
     ))
     patch_source(runtime / 'CarBridge.cs', (
+        ('public bool field=false, tour=false, aerial=false, autumn=false, intro=false;',
+         'public bool field=false, tour=false, aerial=false, autumn=false, intro=false, dashboardSurvey=false;'),
+        ('bool swap=next.field && track!=null && track.Autumn!=next.autumn;',
+         'bool swap=next.field && track!=null && (track.Autumn!=next.autumn ||\n'
+         '                track.DashboardSurvey!=next.dashboardSurvey);'),
+        ('track=new TestField(transform,vehicleRoot,view,studio.Contact,next.autumn);',
+         'track=new TestField(transform,vehicleRoot,view,studio.Contact,next.autumn,next.dashboardSurvey);'),
         ('if(!FlowFCameraFrame() && !StationFrame())',
          'if(!DashboardFrame() && !FlowFCameraFrame() && !StationFrame())'),
         ('if(!DrivingD && !service && scene.field && currentShot==0 && !InRepair)',
@@ -114,6 +122,35 @@ def prepare_project():
         ('vehicle.Animate(currentShot==0?displayed:hero,dt);',
          'float? travel = UpdateDashboardPose(out float turn);\n'
          '            vehicle.Animate(currentShot==0?displayed:hero,dt,travel,turn);'),
+        ('Site.Arm.Draw(view.transform.position,InRepair,vehicle.SprungBody);',
+         'if(!DrawDashboardRepair()) Site.Arm.Draw(view.transform.position,InRepair,vehicle.SprungBody);'),
+    ))
+    patch_source(runtime / 'TestField.cs', (
+        ('public TestField(Transform root,Transform vehicle,Camera view,Texture2D contact,bool autumn)',
+         'public bool DashboardSurvey { get; }\n\n'
+         '        public TestField(Transform root,Transform vehicle,Camera view,Texture2D contact,bool autumn,bool dashboardSurvey)'),
+        ('camera=view;\n            car=vehicle;',
+         'camera=view;\n            DashboardSurvey=dashboardSurvey;\n            car=vehicle;'),
+        ('Park=new SolarPark(site,camera,pavement);',
+         'Park=new SolarPark(site,camera,pavement,dashboardSurvey);'),
+    ))
+    patch_source(runtime / 'SolarPark.cs', (
+        ('public SolarPark(Transform site,Camera camera,Material ground)',
+         'public SolarPark(Transform site,Camera camera,Material ground,bool dashboardSurvey)'),
+        ('var p=DriveDSite.Position(j,new Vector3(r.ReadSingle(),0,r.ReadSingle()));',
+         'var surveyed=new Vector3(r.ReadSingle(),0,r.ReadSingle());\n'
+         '                var p=dashboardSurvey?surveyed:DriveDSite.Position(j,surveyed);'),
+    ))
+    patch_source(runtime / 'ServiceRig.cs', (
+        ('public void Pose(Transform body,float time){\n        float step',
+         'void SampleArm(Matrix4x4 mount,float time){\n        float step'),
+        ('m[0]=body.localToWorldMatrix*Matrix4x4.Translate(pos[0]);', 'm[0]=mount;'),
+        ('m[7]=m[8]=m[6];\n        m[9]=m[11]=Matrix4x4.Translate(Socket);',
+         'm[7]=m[8]=m[6];\n    }\n    public void Pose(Transform body,float time){\n'
+         '        SampleArm(body.localToWorldMatrix*Matrix4x4.Translate(pos[0]),time);\n'
+         '        m[9]=m[11]=Matrix4x4.Translate(Socket);'),
+        ('DisposeRetainer();\n        foreach(var mesh in parts)',
+         'DisposeRetainer();\n        if(dashboardRail)Object.Destroy(dashboardRail);\n        foreach(var mesh in parts)'),
     ))
     patch_source(runtime / 'PVVehicle.cs', (
         ('void RunningGear(float speed,float dt)',

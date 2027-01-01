@@ -67,6 +67,17 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   assert.deepEqual(poses(),[{enabled:true,x:10,z:20,yaw:1}]);
   advance(40);
   assert.deepEqual(poses().at(-1),{enabled:true,x:12,z:20,yaw:5});
+  const pose={x:12,y:20,deg:725};
+  const job={mirror:0,phase:'repair',progress:.4,height:2.48};
+  window.stationFollow(pose,job);
+  advance(40);
+  assert.deepEqual(poses().at(-1),{enabled:true,x:12,z:20,yaw:5,job});
+  window.stationFollow(pose,{...job,progress:.7});
+  advance(40);
+  assert.equal(poses().at(-1).job.progress,.7);
+  window.stationFollow(pose);
+  advance(40);
+  assert.deepEqual(poses().at(-1),{enabled:true,x:12,z:20,yaw:5});
   assert.equal(calls.includes('pause'),false);
   window.stationFollow({x:13,y:20,deg:726});
   window.stationCamera('site');

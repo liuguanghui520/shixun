@@ -334,7 +334,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     if(!b){
       if(engine.value&&view.value==='follow'&&focusId.value==='V02'){
         const car=unit.value;
-        renderer.followPose((showing.value?display.draw(Vue.toRaw(car)):car).pose);
+        renderer.followPose((showing.value?display.draw(Vue.toRaw(car)):car).pose,
+          local?dashboardRepair(car,current.value):undefined);
       }
       return;
     }

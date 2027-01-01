@@ -1,6 +1,13 @@
 'use strict';
 
 const stationShots={panorama:'tower',all:'site',tower:'tower'};
+function dashboardRepair(car,order){
+  if(car.id!=='V02'||car.phase!=='repair'||car.manual||car.fault||car.external||car.telemetry||
+    !order||order.id!==car.active||order.status!=='active'||order.vehicle!==car.id||
+    order.device!==car.target||!/^H\d{5}$/.test(order.device)||!Number.isFinite(car.ratio))return;
+  const height={angle:2.48,heat:1.62,part:({1:1.46,2:1.92,3:2.36})[order.part]}[order.type]??1.55;
+  return {mirror:Number(order.device.slice(1)),phase:'repair',progress:Math.max(0,Math.min(1,car.ratio)),height};
+}
 async function playerAvailable(preference){
   if(preference==='three'||!window.isSecureContext||!navigator.gpu?.requestAdapter)return false;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3000);
@@ -48,8 +55,8 @@ function stationRenderer(preference){
     if(playerReady.value)cinema.value.contentWindow.stationCamera(follow?'dashboard-follow':stationShots[name]);
     return true;
   }
-  function followPose(pose){
-    if(engine.value&&shot==='follow'&&canFollow)cinema.value?.contentWindow.stationFollow(pose);
+  function followPose(pose,job){
+    if(engine.value&&shot==='follow'&&canFollow)cinema.value?.contentWindow.stationFollow(pose,job);
   }
   // Keep only the latest camera request while the interactive scene starts.
   function interactive(action){
