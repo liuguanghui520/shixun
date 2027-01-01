@@ -1,0 +1,99 @@
+/* Use the existing control rail so the full rendered frame remains visible. */
+.stage[data-light] .field-bar { container: illumination / inline-size }
+.light-strip { background:var(--soft); gap:2px }
+.light-strip button { color:var(--muted); transition:color .16s, background-color .16s }
+.light-strip button svg { width:16px; height:16px }
+.light-strip button:hover:enabled { background:var(--paper) }
+.light-strip button[aria-pressed=true] { box-shadow:0 1px 3px #122c341e,inset 0 0 0 1px #092a3810 }
+#light-day[aria-pressed=true] { color:#174970; background:#d3ebfa }
+#light-gold[aria-pressed=true] { color:#603705; background:#ffcf84 }
+#light-night[aria-pressed=true] { color:#eff6ff; background:#354d79; box-shadow:inset 0 0 0 1px #8caaca80 }
+.light-strip button[aria-pressed=true]:disabled { opacity:.92 }
+.light-strip button:focus-visible { outline-offset:0 }
+@container illumination (max-width: 1020px) {
+  .stage[data-light] .field-segment button { padding-inline:8px; gap:4px }
+  .stage[data-light] .field-segment:not(.light-strip) button svg { display:none }
+}
+@container illumination (max-width: 820px) {
+  .stage[data-light] .field-segment button { padding-inline:5px; font-size:12px }
+  .stage[data-light] .light-strip button svg { display:none }
+  .stage[data-light] #field-tour { gap:6px; font-size:12px }
+  .stage[data-light] .tour-text small { font-size:10px; max-width:100px; white-space:normal }
+}
+@container illumination (max-width: 600px) {
+  .stage[data-light] .field-segment button { padding-inline:2px }
+  .stage[data-light] #field-tour small { display:none }
+}
+@media (max-width:660px) {
+  .stage[data-light] .field-bar { grid-template-columns:minmax(0,1.82fr) minmax(0,1fr); gap:4px 6px }
+  .stage[data-light] #field-tour { grid-column:2; min-width:0; padding:0; justify-content:end; gap:4px }
+  .stage[data-light] #field-tour small { display:none }
+  .stage[data-light] .light-strip button svg { display:block; width:14px; height:14px }
+}
+@media (max-width:395px) {
+  .stage[data-light] .light-strip button svg { display:none }
+  .stage[data-light] #field-tour .switch { transform:scale(.8); transform-origin:right; margin-left:-6px }
+  .stage[data-light] #field-tour { font-size:11px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .expanded:not(.presenting) .stage[data-light] .field-bar { gap:4px; padding-inline:6px }
+  .expanded .stage[data-light] .light-strip button svg { display:none }
+  .expanded .stage[data-light] #field-tour { margin-left:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  .light-strip button { transition:none }
+}
+
+.sun-bank {grid-column:1/-1;display:grid;gap:12px;padding-top:14px;margin-top:12px;border-top:1px solid var(--line)}
+.sun-bank {container:solar-console / inline-size}
+.solar-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(90px,1.1fr);gap:6px}
+.solar-actions button {color:var(--text);display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:33px;font-weight:600;font-size:13px;border-radius:9px;background:var(--soft)}
+.solar-actions button:hover:enabled {background:var(--tint)}
+.solar-actions button[aria-pressed=true] {background:#ffda9a;color:#593100}
+.solar-actions button svg {width:16px;height:16px}
+.solar-actions .switch {transform:scale(.8);margin-inline:-3px}
+#glint-hint, #glint-motion-hint {font-size:12px;line-height:1.45;color:var(--muted)}
+@container solar-console (max-width:315px) {
+  .solar-actions button {font-size:12px;gap:4px}
+  .solar-actions button svg {display:none}
+}
+@container solar-console (max-width:232px) {
+  .solar-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #station-plant {grid-column:1/-1}
+}
+.sun-bank label {display:grid;align-items:center;grid-template-columns:auto minmax(60px,1fr) 56px;gap:9px;color:var(--muted);font-size:13px}
+.sun-bank output {text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+#beam-power {margin:0;width:100%;accent-color:var(--blue);cursor:pointer}
+#beam-power:disabled {cursor:default;opacity:.46}
+@media(max-height:950px) and (min-width:1100px){
+ .instruments:has(.sun-bank) .dial {max-width:198px;margin-block:5px}
+ .sun-bank{gap:6px;padding-top:8px;margin-top:7px}
+}
+
+.glint-motion {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:9px;min-width:0;color:var(--text)
+}
+#glint-play {min-width:90px;min-height:34px;padding:0 8px;font-size:13px;font-weight:600;
+  display:flex;gap:6px;align-items:center;justify-content:center;border-radius:9px;
+  white-space:nowrap;background:var(--soft)}
+#glint-play:hover:enabled {background:var(--tint)}
+#glint-play svg {width:15px;height:15px}
+#glint-time {width:100%;min-width:0;height:30px;margin:0;accent-color:var(--blue);cursor:pointer}
+#glint-clock {font-size:12px;min-width:55px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#glint-hud {opacity:1;transition:opacity .2s, visibility 0s}
+#glint-hud[data-visible=false] {visibility:hidden;opacity:0;pointer-events:none;transition-delay:0s,.2s}
+#glint-hud:has(.glint-motion) {display:grid;grid-template-columns:1fr auto;
+  width:min(318px,calc(100% - max(36px,env(safe-area-inset-left) + env(safe-area-inset-right) + 12px)))}
+#glint-hud .glint-motion {grid-column:1/-1;color:white;padding:3px 7px 5px 3px;
+  border-bottom:1px solid #ffffff29}
+#glint-hud #glint-play {color:#392505;background:#ffe0aa;padding:0 8px}
+#glint-hud #glint-play:enabled:hover {background:#ffedc8}
+#glint-hud #glint-time {accent-color:#ffe0aa}
+@media(pointer:coarse) {
+  #glint-play, #glint-time {min-height:42px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #glint-hud, #glint-hud[data-visible=false] {transition:none}
+}

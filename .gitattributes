@@ -1,0 +1,7 @@
+* -text
+/engine/CarTwinWashC/Assets/Resources/Autumn/Flora.bytes filter=lfs diff=lfs merge=lfs -text
+/modeling/SolarTower/Repair01/Export/PickupRepair.glb filter=lfs diff=lfs merge=lfs -text
+/modeling/SolarTower/Repair01/Models/PickupRepair.blend filter=lfs diff=lfs merge=lfs -text
+/modeling/SolarTower/Solstice/Finish/Textures/Jacket/Jacket_Normal.png filter=lfs diff=lfs merge=lfs -text
+/modeling/SolarTower/Solstice/Finish/Textures/Pearl/Pearl_Normal.png filter=lfs diff=lfs merge=lfs -text
+/modeling/SolarTower/Solstice/Finish/Textures/Powder/Powder_Normal.png filter=lfs diff=lfs merge=lfs -text

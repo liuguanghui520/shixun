@@ -8,8 +8,6 @@
 | 大屏华为云联调 | `backend/start.cmd` | 先配置本机车辆服务 |
 | Flow F 全流程展示 | `Start-FlowF-RTX.cmd` | 需要 Git LFS、64 位 Python 3.11+ 和支持 WebGPU 的 Edge |
 
-如果当前检出只有一套入口，可在对应分支查看配套文件。[HELIOS TWIN 大屏](https://github.com/liuguanghui520/shixun/tree/main) · [Flow F 交付](https://github.com/liuguanghui520/shixun/tree/solar-tower-flow-f-20261230)
-
 ## HELIOS TWIN · 光热电站数字孪生大屏
 
 大屏用 Vue 3 管理 25,594 面定日镜、仿真车队和工单。三维画面自动选择团结引擎（Unity WebGPU）或 Three.js。车辆只读服务用于核对华为云上报的设备状态。

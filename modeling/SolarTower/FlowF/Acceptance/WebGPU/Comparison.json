@@ -1,0 +1,433 @@
+{
+  "first": {
+    "start": "2026-12-30T15:19:57.129+08:00",
+    "end": "2026-12-30T15:26:03.990+08:00",
+    "run": "check-niy8y_1i",
+    "edge": "159.0.4402.78",
+    "nvml": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "device": {
+      "canvas": "car-canvas-1",
+      "vendor": "nvidia",
+      "architecture": "lovelace",
+      "description": "",
+      "device": "",
+      "fallback": false,
+      "format": "bgra8unorm"
+    },
+    "startPageSHA256": "de460f2703f9bc0bef1241abd2f695e34f90f44eac8b7ca63727b3af38c8161f",
+    "manifestSHA256": "6cb021799cf8d40572f47b55bd952efdb9d6375f516e3e100dd78efc89e077a9",
+    "textures": {
+      "frames": 52599,
+      "ms": 335449.6,
+      "fps": 156.799,
+      "p95": 6.9,
+      "p99": 9.4,
+      "max": 4207.5,
+      "atLeast50ms": 23
+    },
+    "memoryMiB": {
+      "edgePrivate": 5612.3,
+      "allPrivate": 5789.1,
+      "commitFree": 995.8,
+      "physicalFree": 2486.9,
+      "diskC": 16600.5,
+      "diskD": 128440.3,
+      "gpuUsed": 2309.8,
+      "gpuFree": 5878.2
+    },
+    "startClick": 17668.6,
+    "firstFlow": 18057.1,
+    "done": 353516.2,
+    "mainMs": 335459.1,
+    "controls": [
+      [
+        354813.4,
+        "flow-replay"
+      ],
+      [
+        359532,
+        "flow-pause"
+      ],
+      [
+        360763.3,
+        "flow-pause"
+      ],
+      [
+        361030.2,
+        "flow-exit"
+      ]
+    ],
+    "preRoll": [],
+    "preRollOver250": [
+      [
+        4494.7,
+        2616.3
+      ],
+      [
+        7111,
+        10300.5
+      ]
+    ],
+    "first3sRepairMax": 4207.5,
+    "serviceGaps": [
+      {
+        "at": 184717.2,
+        "dt": 4207.5,
+        "clock": 1.862
+      },
+      {
+        "at": 191410.5,
+        "dt": 186.9,
+        "clock": 4.38302
+      },
+      {
+        "at": 196738.2,
+        "dt": 71.4,
+        "clock": 9.59194
+      },
+      {
+        "at": 211934.1,
+        "dt": 88.8,
+        "clock": 24
+      },
+      {
+        "at": 212036.1,
+        "dt": 113.3,
+        "clock": 24
+      }
+    ],
+    "stallsOver100": 14,
+    "stallsOver50": 23,
+    "shotOverlap": 0,
+    "handoffOverlap": 3,
+    "longTaskOverlap": 4,
+    "matches": 23,
+    "over500": [
+      {
+        "step": "patrol",
+        "atMs": 75399.4,
+        "dt": 500.6,
+        "handoff": [],
+        "longTaskMs": []
+      },
+      {
+        "step": "to_west",
+        "atMs": 99222.1,
+        "dt": 657.4,
+        "handoff": [],
+        "longTaskMs": [
+          655
+        ]
+      },
+      {
+        "step": "clear",
+        "atMs": 114565.9,
+        "dt": 772.2,
+        "handoff": [],
+        "longTaskMs": [
+          769
+        ]
+      },
+      {
+        "step": "repair_trip",
+        "atMs": 157094.3,
+        "dt": 763.1,
+        "handoff": [],
+        "longTaskMs": []
+      },
+      {
+        "step": "repair_align",
+        "atMs": 164634.7,
+        "dt": 742.2,
+        "handoff": [],
+        "longTaskMs": []
+      },
+      {
+        "step": "repair",
+        "atMs": 184717.2,
+        "dt": 4207.5,
+        "handoff": [],
+        "longTaskMs": []
+      }
+    ]
+  },
+  "warm": {
+    "start": "2026-12-30T15:29:43.828+08:00",
+    "end": "2026-12-30T15:35:48.099+08:00",
+    "run": "check-hhxfgjuk",
+    "edge": "159.0.4402.78",
+    "nvml": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "device": {
+      "canvas": "car-canvas-1",
+      "vendor": "nvidia",
+      "architecture": "lovelace",
+      "description": "",
+      "device": "",
+      "fallback": false,
+      "format": "bgra8unorm"
+    },
+    "startPageSHA256": "033fc328ae6782aa0da936abd4b7d09056f578e4ea029a2b9c4ec69b12992879",
+    "manifestSHA256": "6cb021799cf8d40572f47b55bd952efdb9d6375f516e3e100dd78efc89e077a9",
+    "textures": {
+      "frames": 52620,
+      "ms": 332048.9,
+      "fps": 158.468,
+      "p95": 7.0,
+      "p99": 9.0,
+      "max": 2018.4,
+      "atLeast50ms": 19
+    },
+    "memoryMiB": {
+      "edgePrivate": 5601.5,
+      "allPrivate": 5782.3,
+      "commitFree": 1171.9,
+      "physicalFree": 2532.2,
+      "diskC": 16553.3,
+      "diskD": 128339.9,
+      "gpuUsed": 2310.7,
+      "gpuFree": 5877.3
+    },
+    "startClick": 21908.2,
+    "firstFlow": 22301.2,
+    "done": 354358.4,
+    "mainMs": 332057.2,
+    "controls": [
+      [
+        355542.3,
+        "flow-replay"
+      ],
+      [
+        360292.5,
+        "flow-pause"
+      ],
+      [
+        361532,
+        "flow-pause"
+      ],
+      [
+        361797.6,
+        "flow-exit"
+      ]
+    ],
+    "preRoll": [
+      {
+        "ms": 16860.9,
+        "time": 0.032999999821186066,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 8234.6259765625,
+        "playing": true,
+        "engaged": false,
+        "reset": false,
+        "stage": 0,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 17007,
+        "time": 0.1599999964237213,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 8231.455078125,
+        "playing": true,
+        "engaged": false,
+        "reset": false,
+        "stage": 0,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 17020.7,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21177.1,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21310.2,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21399.1,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21489.9,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21580.6,
+        "time": 6.650000095367432,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 1429.3797607421875,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 1,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21587.9,
+        "time": 0,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 8234.6552734375,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 0,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21677.8,
+        "time": 0,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 8234.6552734375,
+        "playing": false,
+        "engaged": false,
+        "reset": false,
+        "stage": 0,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      },
+      {
+        "ms": 21690.7,
+        "time": 0.007000000216066837,
+        "duration": 24,
+        "angle": 0,
+        "errorMM": 8234.6552734375,
+        "playing": true,
+        "engaged": false,
+        "reset": false,
+        "stage": 0,
+        "camera": "auto",
+        "canvasId": "car-canvas-1"
+      }
+    ],
+    "preRollOver250": [
+      [
+        4336,
+        2507.4
+      ],
+      [
+        6843.4,
+        9985.8
+      ],
+      [
+        17085,
+        4093.4
+      ]
+    ],
+    "first3sRepairMax": 2018.4,
+    "serviceGaps": [
+      {
+        "at": 183514.3,
+        "dt": 2018.4,
+        "clock": 1.757
+      },
+      {
+        "at": 188038.1,
+        "dt": 178.5,
+        "clock": 4.35102
+      },
+      {
+        "at": 193361.6,
+        "dt": 76.3,
+        "clock": 9.59594
+      },
+      {
+        "at": 208552.8,
+        "dt": 89.9,
+        "clock": 24
+      }
+    ],
+    "stallsOver100": 11,
+    "stallsOver50": 19,
+    "shotOverlap": 0,
+    "handoffOverlap": 2,
+    "longTaskOverlap": 1,
+    "matches": 19,
+    "over500": [
+      {
+        "step": "repair_trip",
+        "atMs": 155890.2,
+        "dt": 757.2,
+        "handoff": [],
+        "longTaskMs": []
+      },
+      {
+        "step": "repair_align",
+        "atMs": 163429.4,
+        "dt": 770.1,
+        "handoff": [],
+        "longTaskMs": []
+      },
+      {
+        "step": "repair",
+        "atMs": 183514.3,
+        "dt": 2018.4,
+        "handoff": [],
+        "longTaskMs": []
+      }
+    ]
+  },
+  "differenceWarmMinusFirst": {
+    "startClick": 4239.6,
+    "firstFlow": 4244.1,
+    "done": 842.2,
+    "mainMs": -3401.9,
+    "first3sRepairMax": -2189.1,
+    "stallsOver100": -3,
+    "stallsOver50": -4
+  }
+}

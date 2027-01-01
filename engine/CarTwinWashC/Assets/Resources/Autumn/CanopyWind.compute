@@ -1,0 +1,50 @@
+#pragma kernel CanopyWind
+
+// Write-only half4 matches R16G16B16A16_SFloat. The forward and shadow
+// passes sample a *different* binding after this dispatch, never this UAV.
+RWTexture2D<half4> _CanopyOutput;
+float4 _CanopyVehicle;        // world XZ, wake speed factor, _Time.y
+float4 _CanopyFacing;         // forward XZ, metres per texel, edge length
+
+[numthreads(8,8,1)]
+void CanopyWind(uint3 id : SV_DispatchThreadID)
+{
+    if (any(id.xy >= (uint)_CanopyFacing.w)) return;
+    float2 p=(float2(id.xy)+0.5)*_CanopyFacing.z-160.0;
+    float clock=_CanopyVehicle.w;
+    float phase=dot(p,float2(-.47,-.28))+clock*1.42;
+    // Advect two broad crossing fronts, with a weak divergence-free eddy
+    // obtained from the curl of a sinusoidal stream function.
+    float a=dot(p,float2(.081,.056))-clock*.267;
+    float b=dot(p,float2(-.056,.081))+clock*.183;
+    float2 u=float2(.823,.568);
+    float2 v=float2(-u.y,u.x);
+    float2 swirl=u*(sin(a)*cos(b))-v*(cos(a)*sin(b));
+    float swell=sin(.62*a+.45*b-.19*clock);
+    float gust=.32+(.53+.16*swell)*sin(phase);
+    float2 flow=float2(1,.45)*gust+swirl*.27+v*(.105*sin(phase*1.77));
+
+    // A pair of expanding tip vortices trails the rear axle. Smooth support
+    // wider than a texel makes the disturbance travel across the verge even
+    // with a 1.67 m sampling pitch. At rest the wake vanishes identically.
+    float2 ahead=_CanopyFacing.xy;
+    float2 across=float2(ahead.y,-ahead.x);
+    float2 offset=p-_CanopyVehicle.xy;
+    float behind=-dot(offset,ahead);
+    float lateral=dot(offset,across);
+    float speed=_CanopyVehicle.z;
+    float tail=8+11*speed;
+    float age=saturate((behind-1.2)/tail);
+    float wake=speed*smoothstep(-.6,2.7,behind)*(1-smoothstep(.22,1,age));
+    float radius=1.32+4.1*age;
+    float q=(abs(lateral)-radius)/(1.65+2.2*age);
+    wake*=exp2(-q*q);
+    float vortex=behind*1.16-clock*3.6+lateral*.37;
+    float side=lateral*rsqrt(lateral*lateral+.64);
+    flow+=wake*(across*(side*(.58+.26*sin(vortex)))+ahead*(.30*cos(vortex)-.19));
+
+    // UV = world.xz / 320 + .5. RG carries signed XZ displacement scaled
+    // into [0,1], B the strength envelope, A only the vehicle contribution.
+    float strength=saturate(.20+.18*swell+.57*length(flow)+.31*wake);
+    _CanopyOutput[id.xy]=half4(saturate(.5+.5*flow),strength,wake);
+}

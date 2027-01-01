@@ -1,0 +1,61 @@
+h1{white-space:nowrap;letter-spacing:.2px}
+.stage-foot:has(#rs-toggle){justify-content:space-between;gap:5px}
+#rs-toggle{pointer-events:auto;flex:none;width:auto;white-space:nowrap;height:33px;padding:0 11px;gap:6px;font-weight:600}
+#rs-toggle svg{width:16px;height:16px}
+#rs-toggle b{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+#rs-toggle[aria-expanded=true]{color:var(--blue);background:var(--paper)}
+#rs-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#rs-panel{
+  display:grid;flex:none;grid-template-columns:minmax(215px,1fr) minmax(220px,1fr);
+  align-items:center;gap:5px clamp(14px,2.2vw,34px);font-size:13px;
+  padding:11px clamp(14px,1.55vw,26px) 12px;border-top:1px solid var(--line);
+  background:var(--paper)
+}
+.rs-cameras,.rs-steering,.rs-steering label{display:flex;align-items:center;gap:10px}
+.rs-cameras .field-segment{flex:1}
+.rs-cameras .field-segment button{flex:1;padding:0 6px}
+#rs-center{min-height:38px;white-space:nowrap;background:var(--soft);gap:5px}
+#rs-center{color:var(--blue);padding:0 12px}
+.rs-steering label{gap:7px;white-space:nowrap}
+#rs-angle{color:var(--blue);min-width:45px;font-weight:600}
+#rs-steer{flex:1;width:100%;min-width:50px;height:32px;margin:0;accent-color:var(--blue);touch-action:pan-y}
+#rs-hint{grid-column:1/-1;line-height:17px;font-size:12px}
+@media(min-width:901px) and (max-width:990px),(max-width:660px){
+  #rs-panel{grid-template-columns:1fr;padding:9px 12px 10px;gap:6px}
+  .rs-cameras{gap:7px}
+  .rs-cameras .field-segment button{padding:0 3px}
+}
+@media(min-width:661px) and (max-width:900px){
+  .shell:not(.expanded):not(.presenting) .stage.inspecting,
+  .tuning.expanded:not(.presenting) .stage.inspecting{height:calc(clamp(435px,69vw,620px) + 150px)}
+}
+@media(max-width:660px){
+  #rs-toggle{padding:0 8px;height:29px;font-size:12px;gap:4px}
+  .stage-foot:has(#rs-toggle){bottom:5px;left:3%;right:3%}
+  .stage-foot:has(#rs-toggle) span{gap:5px;padding-inline:6px}
+  .shell:not(.expanded):not(.presenting) .stage.inspecting,
+  .tuning.expanded:not(.presenting) .stage.inspecting{height:calc(clamp(340px,95vw,445px) + 186px)}
+  .shell:not(.expanded):not(.presenting) .stage.inspecting[data-scene=field],
+  .tuning.expanded:not(.presenting) .stage.inspecting[data-scene=field]{height:calc(clamp(340px,95vw,445px) + 229px)}
+}
+@media(max-width:520px){
+  .stage[data-scene] .toolbar{top:9px}
+  .stage[data-scene] .vehicle{padding-block:4px}
+  .stage[data-scene] .vehicle .paint{margin-top:1px}
+}
+@media(max-width:380px){
+  #rs-toggle svg:first-child,.stage-foot:has(#rs-toggle) span svg{display:none}
+  #rs-panel{padding-inline:8px}
+  #rs-hint{font-size:11px}
+  .rs-cameras .field-segment button{font-size:12px}
+  .stage-foot:has(#rs-toggle) span{font-size:10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .expanded:not(.presenting) .stage-foot:has(#rs-toggle){display:flex;justify-content:end;bottom:12px;right:10px}
+  .expanded:not(.presenting) .stage-foot:has(#rs-toggle) span{display:none}
+  .expanded:not(.presenting) #rs-toggle{padding:0 7px;gap:3px}
+  .expanded:not(.presenting) #rs-toggle svg:first-child,.expanded:not(.presenting) #rs-hint{display:none}
+  .expanded:not(.presenting) #rs-panel{padding-block:6px}
+  .expanded:not(.presenting) .stage.inspecting{overflow-y:auto}
+  .expanded:not(.presenting) .inspecting .stage-screen{min-height:220px}
+}

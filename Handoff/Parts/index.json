@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "chunkBytes": 16777216,
+  "files": [
+    {
+      "path": "build/wash-c/7b8c009b30eb2be8/Build/webgpu.data",
+      "bytes": 286092763,
+      "sha256": "3db2dc771008e360ef74f7b3211f8985748fa336bb36f4d7a9fb4bfb9fedd666",
+      "parts": [
+        {
+          "path": "Handoff/Parts/webgpu.data/001.part",
+          "bytes": 16777216,
+          "sha256": "02bd7ed4e2ec9033baafdb7345f69871117c29e3efab766821003539795843bc"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/002.part",
+          "bytes": 16777216,
+          "sha256": "48c898192dca24dd779034dfc20b96d275c47841778efbf47144479086e66056"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/003.part",
+          "bytes": 16777216,
+          "sha256": "b85045e362cc20420acd348638dc13fe70687798d9c0893081a1eaaa8423bbfe"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/004.part",
+          "bytes": 16777216,
+          "sha256": "b028aa7b5665e99e9c45b2cb6f97904672670fa4dfaffcc0c33c5fd1c04bac64"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/005.part",
+          "bytes": 16777216,
+          "sha256": "b71131cd626884db7485966de665d30a949e682d26bef1f103d34122d8506ffd"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/006.part",
+          "bytes": 16777216,
+          "sha256": "a43b6026f73f4d8ff9877d76a6d4ed817ffdf2998069e3bac0702916109736bc"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/007.part",
+          "bytes": 16777216,
+          "sha256": "da7b9c1e7eab380b8a9d62404c7b9ca635ac08010727e67c010d382b84d4d801"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/008.part",
+          "bytes": 16777216,
+          "sha256": "0428d210f3bfccafd617407df76b903f0ff7b77724c01e42c91323875629f78f"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/009.part",
+          "bytes": 16777216,
+          "sha256": "30a1231b5438d8b9e73842ed26868d29208a9efc4c18c481c750ef472b62489b"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/010.part",
+          "bytes": 16777216,
+          "sha256": "edf0ce8fcb22e844f5e8f4a53af057e729b08ed3fe26515db5ba24f2b6d3bdf7"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/011.part",
+          "bytes": 16777216,
+          "sha256": "1af106c82f4617f78be3a56749f671d685a3ca48023c79a3b61ac72f7e53fb59"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/012.part",
+          "bytes": 16777216,
+          "sha256": "715d460782680d27ebd049985915fe09db8aa4202e881f110355d728deaa8fb5"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/013.part",
+          "bytes": 16777216,
+          "sha256": "8ad1df661f850e03c9facb2501092243c8d3fb44a4d113a0e331afec77e24e4d"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/014.part",
+          "bytes": 16777216,
+          "sha256": "bc9833a0238b5ba8f979685e19172d3506e25789bb897f72f2246032d1834dd3"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/015.part",
+          "bytes": 16777216,
+          "sha256": "360294b11c1b78a7cab4325a0d24d526556784a47d28da91b130a2e131f3282d"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/016.part",
+          "bytes": 16777216,
+          "sha256": "2fa901c4a853efef92203d0ae15a03dcd8c71d3c47c7048a1454187c243ab17e"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/017.part",
+          "bytes": 16777216,
+          "sha256": "127d658f832af48a7f1d6f4e05fb610742d6e1771c8f32cacbf7d4a6b13edf11"
+        },
+        {
+          "path": "Handoff/Parts/webgpu.data/018.part",
+          "bytes": 880091,
+          "sha256": "b6bfd5277e83413fc32b7ab2414cad4eb3ca2e11754a6f2a6577aff492909ed7"
+        }
+      ]
+    },
+    {
+      "path": "modeling/SolarTower/Models/Site.blend",
+      "bytes": 161653470,
+      "sha256": "646b1632ee778e3173bd2b5f8fdd28c4fcc4ccd685eb09d3f1a52bf13cb93bb6",
+      "parts": [
+        {
+          "path": "Handoff/Parts/Site.blend/001.part",
+          "bytes": 16777216,
+          "sha256": "a99168ce7e8aed0944e1ed63b200113ab1b313ae4477f1aa28f29130ea62bc7d"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/002.part",
+          "bytes": 16777216,
+          "sha256": "a27d95961efbfc8fd129b12e0ae6289019c77898b457b41cc9538dca4d3bcc88"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/003.part",
+          "bytes": 16777216,
+          "sha256": "c87268f76723f793dfeb891d2e63efdf786ccf53f132c1350fb3fc1b31e711d6"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/004.part",
+          "bytes": 16777216,
+          "sha256": "033003e377d052fc18a6adcae7cb32e5f933955ae0034aafca4ed228311b65f6"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/005.part",
+          "bytes": 16777216,
+          "sha256": "2327a2dcab0e20c839ec84b4e1757df33ae115378f7e60614d8bd7c8542eab29"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/006.part",
+          "bytes": 16777216,
+          "sha256": "3791758e9e2bfdb6c1212cebefa9a7e9b246531e48efb776ce22f104ce6fdb3d"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/007.part",
+          "bytes": 16777216,
+          "sha256": "4d7261d101fa7e19e37ba437ff6ac80e5f0ee0e00e2c143dfa630c1132da3127"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/008.part",
+          "bytes": 16777216,
+          "sha256": "2d28aa627c6e36a06ebae607d62fa69f1df4d68f670c7c07508f0cda37ccac01"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/009.part",
+          "bytes": 16777216,
+          "sha256": "1deb5fdd498d37aba54b4c8ae675606cb9b8e52baed4f2d8cb527f4218b76089"
+        },
+        {
+          "path": "Handoff/Parts/Site.blend/010.part",
+          "bytes": 10658526,
+          "sha256": "97aa67879dfd42653bc25856a4322cc10b592006f7c78847e93fccfc6634216f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "at": "2026-12-30T15:19:01.982+08:00",
+  "candidate": "7b8c009b30eb2be8",
+  "cameraEqualsReference": true,
+  "motionEqualsReference": true,
+  "webDistinct": 368,
+  "webEqualsReference": true,
+  "processes": [
+    {
+      "begin": "2026-12-30T15:18:35.049+08:00",
+      "end": "2026-12-30T15:18:35.247+08:00",
+      "name": "cinemaCanvasSave.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 26,
+        "skipped": 0,
+        "tests": 26,
+        "todo": 0
+      },
+      "peakBytes": 78872576
+    },
+    {
+      "begin": "2026-12-30T15:18:35.264+08:00",
+      "end": "2026-12-30T15:18:35.573+08:00",
+      "name": "intro.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 4,
+        "skipped": 0,
+        "tests": 4,
+        "todo": 0
+      },
+      "peakBytes": 79712256
+    },
+    {
+      "begin": "2026-12-30T15:18:35.587+08:00",
+      "end": "2026-12-30T15:18:35.743+08:00",
+      "name": "presentation.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "peakBytes": 48566272
+    },
+    {
+      "begin": "2026-12-30T15:18:35.757+08:00",
+      "end": "2026-12-30T15:18:36.068+08:00",
+      "name": "quality.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 9,
+        "skipped": 0,
+        "tests": 9,
+        "todo": 0
+      },
+      "peakBytes": 49938432
+    },
+    {
+      "begin": "2026-12-30T15:18:36.081+08:00",
+      "end": "2026-12-30T15:18:36.171+08:00",
+      "name": "renderers.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 4,
+        "skipped": 0,
+        "tests": 4,
+        "todo": 0
+      },
+      "peakBytes": 39395328
+    },
+    {
+      "begin": "2026-12-30T15:18:36.187+08:00",
+      "end": "2026-12-30T15:18:36.352+08:00",
+      "name": "vehicle.test",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "peakBytes": 47792128
+    },
+    {
+      "begin": "2026-12-30T15:18:36.364+08:00",
+      "end": "2026-12-30T15:18:38.630+08:00",
+      "name": "scene-1",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45,
+        "todo": 0
+      },
+      "peakBytes": 134397952
+    },
+    {
+      "begin": "2026-12-30T15:18:38.647+08:00",
+      "end": "2026-12-30T15:18:42.612+08:00",
+      "name": "scene-2",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 71,
+        "skipped": 0,
+        "tests": 71,
+        "todo": 0
+      },
+      "peakBytes": 151805952
+    },
+    {
+      "begin": "2026-12-30T15:18:42.629+08:00",
+      "end": "2026-12-30T15:18:47.724+08:00",
+      "name": "scene-3",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 64,
+        "skipped": 0,
+        "tests": 64,
+        "todo": 0
+      },
+      "peakBytes": 147628032
+    },
+    {
+      "begin": "2026-12-30T15:18:47.744+08:00",
+      "end": "2026-12-30T15:18:54.614+08:00",
+      "name": "scene-4",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 61,
+        "skipped": 0,
+        "tests": 61,
+        "todo": 0
+      },
+      "peakBytes": 142983168
+    },
+    {
+      "begin": "2026-12-30T15:18:54.632+08:00",
+      "end": "2026-12-30T15:18:57.523+08:00",
+      "name": "scene-5",
+      "returncode": 0,
+      "stats": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 80,
+        "skipped": 0,
+        "tests": 80,
+        "todo": 0
+      },
+      "peakBytes": 171331584
+    },
+    {
+      "begin": "2026-12-30T15:18:57.547+08:00",
+      "end": "2026-12-30T15:19:01.689+08:00",
+      "name": "motion",
+      "returncode": 0,
+      "peakBytes": 4915200
+    },
+    {
+      "begin": "2026-12-30T15:19:01.698+08:00",
+      "end": "2026-12-30T15:19:01.908+08:00",
+      "name": "camera",
+      "returncode": 0,
+      "peakBytes": 4919296
+    }
+  ]
+}

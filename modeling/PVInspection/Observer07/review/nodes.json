@@ -1,0 +1,744 @@
+{
+  "name": "Observer07",
+  "coordinate": "Blender XYZ m, +Y forward",
+  "bounds": [
+    [
+      -0.349,
+      -0.495,
+      0.0
+    ],
+    [
+      0.349,
+      0.495,
+      1.074
+    ],
+    [
+      0.698,
+      0.99,
+      1.074
+    ]
+  ],
+  "tris": 157738,
+  "pivots": {
+    "Observer07": {
+      "parent": "",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "GNSS_L": {
+      "parent": "Observer07",
+      "position": [
+        -0.2590000033378601,
+        -0.4027999937534332,
+        1.0170000791549683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "GNSS_R": {
+      "parent": "Observer07",
+      "position": [
+        0.2590000033378601,
+        -0.4027999937534332,
+        1.0170000791549683
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CameraPan": {
+      "parent": "Observer07",
+      "position": [
+        0.0,
+        0.38200002908706665,
+        0.6040000319480896
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CameraTilt": {
+      "parent": "CameraPan",
+      "position": [
+        0.0,
+        0.38200002908706665,
+        0.7540000677108765
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "OpticalAxis_Thermal": {
+      "parent": "CameraTilt",
+      "position": [
+        -0.10100000351667404,
+        0.4930000305175781,
+        0.7550000548362732
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "OpticalAxis_RGB": {
+      "parent": "CameraTilt",
+      "position": [
+        0.10100000351667404,
+        0.4930000305175781,
+        0.7550000548362732
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FL": {
+      "parent": "Observer07",
+      "position": [
+        -0.28300002217292786,
+        0.25600001215934753,
+        0.1680000126361847
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RL": {
+      "parent": "Observer07",
+      "position": [
+        -0.28300002217292786,
+        -0.25600001215934753,
+        0.1680000126361847
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_FR": {
+      "parent": "Observer07",
+      "position": [
+        0.28300002217292786,
+        0.25600001215934753,
+        0.1680000126361847
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wheel_RR": {
+      "parent": "Observer07",
+      "position": [
+        0.28300002217292786,
+        -0.25600001215934753,
+        0.1680000126361847
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "meshes": {
+    "O7_RunningGear_rail": [
+      "Observer07",
+      864
+    ],
+    "O7_RunningGear_trim": [
+      "Observer07",
+      1588
+    ],
+    "O7_RunningGear_rubber": [
+      "Observer07",
+      968
+    ],
+    "O7_RunningGear_insert": [
+      "Observer07",
+      2088
+    ],
+    "O7_RunningGear_black": [
+      "Observer07",
+      1552
+    ],
+    "O7_RunningGear_steel": [
+      "Observer07",
+      1392
+    ],
+    "O7_RunningGear_white": [
+      "Observer07",
+      136
+    ],
+    "O7_RunningGear_tail": [
+      "Observer07",
+      248
+    ],
+    "O7_RunningGear_head": [
+      "Observer07",
+      248
+    ],
+    "O7_Enclosure_trim": [
+      "Observer07",
+      5168
+    ],
+    "O7_Enclosure_rubber": [
+      "Observer07",
+      2504
+    ],
+    "O7_Enclosure_rail": [
+      "Observer07",
+      5408
+    ],
+    "O7_Enclosure_fascia": [
+      "Observer07",
+      436
+    ],
+    "O7_Enclosure_white": [
+      "Observer07",
+      88
+    ],
+    "O7_Enclosure_black": [
+      "Observer07",
+      4004
+    ],
+    "O7_Enclosure_cyan": [
+      "Observer07",
+      112
+    ],
+    "O7_Enclosure_steel": [
+      "Observer07",
+      2528
+    ],
+    "O7_Enclosure_insert": [
+      "Observer07",
+      2440
+    ],
+    "O7_Enclosure_window": [
+      "Observer07",
+      908
+    ],
+    "O7_Enclosure_amber": [
+      "Observer07",
+      912
+    ],
+    "O7_Enclosure_led": [
+      "Observer07",
+      152
+    ],
+    "O7_Enclosure_stop": [
+      "Observer07",
+      944
+    ],
+    "O7_Enclosure_label": [
+      "Observer07",
+      1088
+    ],
+    "O7_Enclosure_nickel": [
+      "Observer07",
+      2420
+    ],
+    "O7_Enclosure_gold": [
+      "Observer07",
+      336
+    ],
+    "O7_Enclosure_barrel": [
+      "Observer07",
+      252
+    ],
+    "O7_Enclosure_iris": [
+      "Observer07",
+      244
+    ],
+    "O7_Enclosure_ar": [
+      "Observer07",
+      144
+    ],
+    "O7_Enclosure_optic": [
+      "Observer07",
+      284
+    ],
+    "O7_Enclosure_glass": [
+      "Observer07",
+      140
+    ],
+    "O7_Enclosure_signal": [
+      "Observer07",
+      720
+    ],
+    "O7_Enclosure_wire": [
+      "Observer07",
+      3208
+    ],
+    "O7_SurveyArch_trim": [
+      "Observer07",
+      2560
+    ],
+    "O7_SurveyArch_white": [
+      "Observer07",
+      1708
+    ],
+    "O7_SurveyArch_rail": [
+      "Observer07",
+      3456
+    ],
+    "O7_SurveyArch_stop": [
+      "Observer07",
+      376
+    ],
+    "O7_SurveyArch_ceramic": [
+      "Observer07",
+      996
+    ],
+    "O7_SurveyArch_amber": [
+      "Observer07",
+      760
+    ],
+    "O7_SurveyArch_black": [
+      "Observer07",
+      1488
+    ],
+    "O7_SurveyArch_barrel": [
+      "Observer07",
+      1568
+    ],
+    "O7_SurveyArch_iris": [
+      "Observer07",
+      1520
+    ],
+    "O7_SurveyArch_ar": [
+      "Observer07",
+      896
+    ],
+    "O7_SurveyArch_optic": [
+      "Observer07",
+      1768
+    ],
+    "O7_SurveyArch_glass": [
+      "Observer07",
+      872
+    ],
+    "O7_SurveyArch_wire": [
+      "Observer07",
+      3146
+    ],
+    "O7_SurveyArch_window": [
+      "Observer07",
+      124
+    ],
+    "O7_SurveyArch_steel": [
+      "Observer07",
+      1152
+    ],
+    "O7_SurveyArch_nickel": [
+      "Observer07",
+      88
+    ],
+    "O7_SurveyArch_gold": [
+      "Observer07",
+      72
+    ],
+    "O7_SurveyArch_insert": [
+      "Observer07",
+      780
+    ],
+    "O7_SurveyArch_rubber": [
+      "Observer07",
+      396
+    ],
+    "O7_SurveyArch_fascia": [
+      "Observer07",
+      124
+    ],
+    "O7_SurveyArch_led": [
+      "Observer07",
+      36
+    ],
+    "O7_SurveyArch_tail": [
+      "Observer07",
+      124
+    ],
+    "O7_PanFoot_rubber": [
+      "Observer07",
+      1016
+    ],
+    "O7_PanFoot_ceramic": [
+      "Observer07",
+      636
+    ],
+    "O7_PanFoot_trim": [
+      "Observer07",
+      632
+    ],
+    "O7_PanFoot_steel": [
+      "Observer07",
+      1064
+    ],
+    "O7_PanFoot_insert": [
+      "Observer07",
+      288
+    ],
+    "O7_PanFoot_black": [
+      "Observer07",
+      160
+    ],
+    "O7_PanFoot_rail": [
+      "Observer07",
+      124
+    ],
+    "O7_PanFoot_led": [
+      "Observer07",
+      60
+    ],
+    "O7_PanYoke_ceramic": [
+      "CameraPan",
+      764
+    ],
+    "O7_PanYoke_white": [
+      "CameraPan",
+      340
+    ],
+    "O7_PanYoke_trim": [
+      "CameraPan",
+      760
+    ],
+    "O7_PanYoke_steel": [
+      "CameraPan",
+      760
+    ],
+    "O7_Imager_rubber": [
+      "CameraTilt",
+      2208
+    ],
+    "O7_Imager_white": [
+      "CameraTilt",
+      2456
+    ],
+    "O7_Imager_ceramic": [
+      "CameraTilt",
+      376
+    ],
+    "O7_Imager_steel": [
+      "CameraTilt",
+      680
+    ],
+    "O7_Imager_black": [
+      "CameraTilt",
+      616
+    ],
+    "O7_Imager_rail": [
+      "CameraTilt",
+      1480
+    ],
+    "O7_Imager_trim": [
+      "CameraTilt",
+      376
+    ],
+    "O7_Imager_fascia": [
+      "CameraTilt",
+      312
+    ],
+    "O7_Imager_barrel": [
+      "CameraTilt",
+      1600
+    ],
+    "O7_Imager_iris": [
+      "CameraTilt",
+      2272
+    ],
+    "O7_Imager_gold": [
+      "CameraTilt",
+      832
+    ],
+    "O7_Imager_ir": [
+      "CameraTilt",
+      864
+    ],
+    "O7_Imager_glass": [
+      "CameraTilt",
+      824
+    ],
+    "O7_Imager_ar": [
+      "CameraTilt",
+      832
+    ],
+    "O7_Imager_optic": [
+      "CameraTilt",
+      828
+    ],
+    "O7_Imager_led": [
+      "CameraTilt",
+      36
+    ],
+    "O7_Port_tire": [
+      "Wheel_FL",
+      3888
+    ],
+    "O7_Port_lug": [
+      "Wheel_FL",
+      3536
+    ],
+    "O7_Port_soil": [
+      "Wheel_FL",
+      816
+    ],
+    "O7_Port_rib": [
+      "Wheel_FL",
+      2912
+    ],
+    "O7_Port_rim": [
+      "Wheel_FL",
+      2268
+    ],
+    "O7_Port_steel": [
+      "Wheel_FL",
+      1140
+    ],
+    "O7_Port_rubber": [
+      "Wheel_FL",
+      508
+    ],
+    "O7_Port_rail": [
+      "Wheel_FL",
+      384
+    ],
+    "O7_Port_trim": [
+      "Wheel_FL",
+      480
+    ],
+    "O7_Port_nickel": [
+      "Wheel_FL",
+      264
+    ],
+    "O7_Port_black": [
+      "Wheel_FL",
+      276
+    ],
+    "O7_Port_insert": [
+      "Wheel_FL",
+      236
+    ],
+    "O7_Port_gold": [
+      "Wheel_FL",
+      44
+    ],
+    "O7_Rear_Port_tire": [
+      "Wheel_RL",
+      3888
+    ],
+    "O7_Rear_Port_lug": [
+      "Wheel_RL",
+      3536
+    ],
+    "O7_Rear_Port_soil": [
+      "Wheel_RL",
+      816
+    ],
+    "O7_Rear_Port_rib": [
+      "Wheel_RL",
+      2912
+    ],
+    "O7_Rear_Port_rim": [
+      "Wheel_RL",
+      2268
+    ],
+    "O7_Rear_Port_steel": [
+      "Wheel_RL",
+      1140
+    ],
+    "O7_Rear_Port_rubber": [
+      "Wheel_RL",
+      508
+    ],
+    "O7_Rear_Port_rail": [
+      "Wheel_RL",
+      384
+    ],
+    "O7_Rear_Port_trim": [
+      "Wheel_RL",
+      480
+    ],
+    "O7_Rear_Port_nickel": [
+      "Wheel_RL",
+      264
+    ],
+    "O7_Rear_Port_black": [
+      "Wheel_RL",
+      276
+    ],
+    "O7_Rear_Port_insert": [
+      "Wheel_RL",
+      236
+    ],
+    "O7_Rear_Port_gold": [
+      "Wheel_RL",
+      44
+    ],
+    "O7_Starboard_tire": [
+      "Wheel_FR",
+      3888
+    ],
+    "O7_Starboard_lug": [
+      "Wheel_FR",
+      3536
+    ],
+    "O7_Starboard_soil": [
+      "Wheel_FR",
+      816
+    ],
+    "O7_Starboard_rib": [
+      "Wheel_FR",
+      2912
+    ],
+    "O7_Starboard_rim": [
+      "Wheel_FR",
+      2268
+    ],
+    "O7_Starboard_steel": [
+      "Wheel_FR",
+      1140
+    ],
+    "O7_Starboard_rubber": [
+      "Wheel_FR",
+      508
+    ],
+    "O7_Starboard_rail": [
+      "Wheel_FR",
+      384
+    ],
+    "O7_Starboard_trim": [
+      "Wheel_FR",
+      480
+    ],
+    "O7_Starboard_nickel": [
+      "Wheel_FR",
+      264
+    ],
+    "O7_Starboard_black": [
+      "Wheel_FR",
+      276
+    ],
+    "O7_Starboard_insert": [
+      "Wheel_FR",
+      236
+    ],
+    "O7_Starboard_gold": [
+      "Wheel_FR",
+      44
+    ],
+    "O7_Rear_Starboard_tire": [
+      "Wheel_RR",
+      3888
+    ],
+    "O7_Rear_Starboard_lug": [
+      "Wheel_RR",
+      3536
+    ],
+    "O7_Rear_Starboard_soil": [
+      "Wheel_RR",
+      816
+    ],
+    "O7_Rear_Starboard_rib": [
+      "Wheel_RR",
+      2912
+    ],
+    "O7_Rear_Starboard_rim": [
+      "Wheel_RR",
+      2268
+    ],
+    "O7_Rear_Starboard_steel": [
+      "Wheel_RR",
+      1140
+    ],
+    "O7_Rear_Starboard_rubber": [
+      "Wheel_RR",
+      508
+    ],
+    "O7_Rear_Starboard_rail": [
+      "Wheel_RR",
+      384
+    ],
+    "O7_Rear_Starboard_trim": [
+      "Wheel_RR",
+      480
+    ],
+    "O7_Rear_Starboard_nickel": [
+      "Wheel_RR",
+      264
+    ],
+    "O7_Rear_Starboard_black": [
+      "Wheel_RR",
+      276
+    ],
+    "O7_Rear_Starboard_insert": [
+      "Wheel_RR",
+      236
+    ],
+    "O7_Rear_Starboard_gold": [
+      "Wheel_RR",
+      44
+    ]
+  },
+  "materials": [
+    "Amber_Marker",
+    "Graphite_Alloy",
+    "Intake_Shadow",
+    "Light_Head_On",
+    "Light_Tail_On",
+    "Observer_AR_Coating",
+    "Observer_AllTerrain_Compound",
+    "Observer_Amber_Prism",
+    "Observer_Anodised_Rails",
+    "Observer_Brushed_Nickel",
+    "Observer_Contact_Gold",
+    "Observer_Cyan_Pinstripe",
+    "Observer_Fastener_Zinc",
+    "Observer_Germanium",
+    "Observer_Lens_Barrel",
+    "Observer_Lens_FrontGlass",
+    "Observer_Moulded_Sidewall",
+    "Observer_Optical_Black",
+    "Observer_Optical_Blue",
+    "Observer_Reflective_ID",
+    "Observer_Sensor_Ceramic",
+    "Observer_Smoked_Visor",
+    "Observer_Status_LED",
+    "Observer_StopRed",
+    "Observer_TPE_Loom",
+    "Observer_Tread_Blocks",
+    "Observer_Tread_Sand",
+    "Observer_Wheel_Powdercoat",
+    "Paint_PearlWhite",
+    "Piano_Graphite",
+    "Rubber_Seals",
+    "Trim_Satin"
+  ],
+  "lod": [
+    157738,
+    48571,
+    7645
+  ]
+}

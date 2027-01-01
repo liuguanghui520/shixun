@@ -1,0 +1,28 @@
+/* Local work bay, separate from the public vehicle controls. */
+.panel.controls.wash-controls{overflow:auto;justify-content:flex-start;gap:10px;scrollbar-width:thin;overscroll-behavior:contain}
+.wash-controls>*{flex-shrink:0}
+#wash-console{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 13px;font-size:13px}
+.wash-meter,.wash-actions,.wash-settings,.wash-lens{display:flex;align-items:center;gap:8px}
+.wash-meter strong,.wash-meter output{font-weight:650;color:var(--blue)}
+.wash-meter span{color:var(--muted);font-size:12px;flex:1}
+.wash-sensors{display:grid;grid-template-columns:repeat(3,1fr);color:var(--muted);font-size:11px;margin:0 0 11px}
+.wash-sensors div+div{padding-left:12px;border-left:1px solid var(--line)}
+.wash-sensors output{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--text);white-space:nowrap}
+.wash-sensors small{font-size:11px;font-weight:400;color:var(--muted)}
+#wash-progress{display:block;width:100%;appearance:none;height:4px;border:0;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 11px;accent-color:var(--blue)}
+#wash-progress::-webkit-progress-bar{background:var(--line)}
+#wash-progress::-webkit-progress-value{background:var(--blue);transition:width 100ms linear}
+.wash-actions{gap:5px}
+.wash-actions button,.wash-settings button,#wash-console select{border-radius:7px;height:34px;white-space:nowrap}
+.wash-actions button,#wash-console select{border:1px solid var(--line);background:var(--paper);flex:auto}
+#wash-start,#wash-pause{background:#126861;border-color:#126861;color:#fff;gap:5px}
+#wash-start:not(:disabled):hover,#wash-pause:not(:disabled):hover{background:#0d514b}
+#wash-console select{padding:0 6px;min-width:0;font:inherit;color:inherit;height:30px;cursor:pointer}
+#wash-console select:disabled{cursor:default;opacity:.65}
+.wash-settings{margin:6px 0 3px}
+.wash-settings button{gap:10px;flex:1;justify-content:flex-start}
+.wash-settings button[aria-checked=true]{color:var(--blue)}
+.wash-lens label{color:var(--muted)}
+#wash-console .equip-note{margin:7px 0 0;line-height:1.5;white-space:normal}
+@media(max-width:1330px){#wash-console{padding:10px}.wash-actions,.wash-settings{gap:5px}}
+@media(max-width:420px){#wash-console{padding:9px;font-size:12px}.wash-actions button{height:38px}}
