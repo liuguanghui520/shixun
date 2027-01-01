@@ -102,6 +102,8 @@ def prepare_project():
     shutil.copyfile(HOST / 'DashboardArm.cs', runtime / 'DashboardArm.cs')
     shutil.copyfile(HOST / 'DashboardWash.cs', runtime / 'DashboardWash.cs')
     shutil.copyfile(HOST / 'DashboardMirrorView.cs', runtime / 'DashboardMirrorView.cs')
+    shutil.copyfile(HOST / 'DashboardRoute.cs', runtime / 'DashboardRoute.cs')
+    shutil.copyfile(HOST / 'DashboardRoute.shader', assets / 'Resources' / 'DashboardRoute.shader')
     shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
     plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
     (plugins / 'DashboardView.jslib.meta').write_text(
@@ -135,6 +137,7 @@ def prepare_project():
         ('            WashFeedback(dt);',
          '            if(dashboardService) DashboardWashFeedback();\n'
          '            else WashFeedback(dt);'),
+        ('            track?.Dispose();', '            DisposeDashboardRoute();\n            track?.Dispose();'),
     ))
     patch_source(runtime / 'TestField.cs', (
         ('public TestField(Transform root,Transform vehicle,Camera view,Texture2D contact,bool autumn)',

@@ -5,7 +5,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
 
   const ids=mirrors.map((_,i)=>D.idOf(i));
   const local=!live;
-  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus}=renderer;
+  const {scene,cinema,engine,activeFrame,bridge,gpu,interactive,mirrorFocus,routeFocus}=renderer;
   const roster=Patrol.roster(site);
   const assets=[...site.items.filter(o=>o.kind==='facility'),...roster];
   const key='helios-patrol-'+site.version;
@@ -32,6 +32,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const display=live?Tablet.presentation():null,showing=ref(null);
   const focusId=ref(sim.units?.find(c=>c.manual)?.id||'V02');
   const unit=computed(()=>runner.car(focusId.value));
+  const displayed=car=>showing.value?display.draw(Vue.toRaw(car)):car;
+  const activeRoute=computed(()=>displayed(unit.value).route);
   if(live)watch(()=>unit.value.model,select,{immediate:true});
   const defaults=Object.keys(fleet);
   function adjacent(step){
@@ -130,7 +132,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const visibleTools=computed(()=>Object.keys(tools).filter(k=>local||k!=='lab'));
   const views={panorama:'全景',all:'全站',top:'俯视',tower:'吸热塔',fleet:'车队',follow:'跟随小车',arm:'机械臂',map:'二维图'};
   const dock=ref(null),toolset=ref(null),pan=ref(false),planView=ref(false);
-  const mirrorOrderId=ref(null),mirrorFrame=ref({x:.5,y:.5,width:1,height:1});
+  const mirrorOrderId=ref(null),viewFrame=ref({x:.5,y:.5,width:1,height:1});
   watch(pan,value=>{if(value)interactive();bridge()?.panMode(value)});
   function alignDock(){
     const bar=dock.value,button=bar?.querySelector('.active');
@@ -148,15 +150,16 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   // Keep the scene full bleed, with the camera aimed at the unobstructed area.
   function frameScene(){
     const overlay=toolset.value;
-    if(mirrorFocus.value){
+    if(mirrorFocus.value||routeFocus.value){
       const right=Math.max(innerWidth*.34,(overlay?.getBoundingClientRect().left??innerWidth)-8);
       const header=document.querySelector('header');
       const top=Math.min(innerHeight*.3,header?.getBoundingClientRect().bottom??0);
       const bottom=Math.max(top+innerHeight*.25,dock.value?.getBoundingClientRect().top??innerHeight);
       const frame={x:right/innerWidth/2,y:(top+bottom)/innerHeight/2,
         width:right/innerWidth,height:(bottom-top)/innerHeight};
-      mirrorFrame.value=frame;
-      renderer.frameMirror(frame);
+      viewFrame.value=frame;
+      if(mirrorFocus.value)renderer.frameMirror(frame);
+      else renderer.frameRoute(frame);
       return;
     }
     const api=bridge();
@@ -169,8 +172,8 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       ? {width:left,height:innerHeight,top:0}
       : {width:innerWidth,height:Math.max(1,top-header),top:header});
   }
-  watch([panel,gpu,mirrorFocus],frameScene,{flush:'post'});
-  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value)frameScene()});
+  watch([panel,gpu,mirrorFocus,routeFocus],frameScene,{flush:'post'});
+  const toolsSize=new ResizeObserver(()=>{if(mirrorFocus.value||routeFocus.value)frameScene()});
   watch(toolset,el=>{toolsSize.disconnect();if(el)toolsSize.observe(el)});
   window.addEventListener('resize',frameScene);
   let timer;
@@ -192,10 +195,14 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     if(name==='fleet'&&!fleetMode.value)return fleetView();
     if(fleetMode.value&&name!=='fleet'&&name!=='map')open('');
     const kind=objectOf(id)?.kind;
+    if(name==='route'&&kind==='car'){
+      focusId.value=id;
+      sync();
+    }
     const target=name==='object'?(kind==='mirror'?id:null):id||focusId.value;
-    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,mirrorFrame.value)){
+    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,target,viewFrame.value)){
       view.value=name;planView.value=false;angle.value='';
-      if(name==='follow')sync();
+      if(name==='follow'||name==='route')sync();
       if(name==='object'){
         selected.value=id;
         mirrorOrderId.value=orderId;
@@ -352,7 +359,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     const text=order?[D.issue(order),D.statuses[order.status]].filter(Boolean).join(' · '):
       canFault.value?.device===id?'CAN 故障':inspection.value===id?'上报巡检镜位':'正常';
     const car=order?.vehicle&&runner.car(order.vehicle);
-    return {id,text,vehicle:car?.id};
+    return {id,text,vehicle:car?.id,hasRoute:car&&displayed(car).route.length>=2};
   });
   const mapped=computed(()=>[...new Set([canFault.value?.device,inspection.value].filter(Boolean))]);
   const markers=computed(()=>{
@@ -365,10 +372,11 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function sync(){
     const b=bridge();
     if(!b){
-      if(engine.value&&view.value==='follow'){
+      if(engine.value&&(view.value==='follow'||view.value==='route')){
         const car=unit.value;
-        renderer.followPose(car.id,(showing.value?display.draw(Vue.toRaw(car)):car).pose,
-          local?dashboardJob(car,current.value):undefined);
+        const shown=displayed(car),job=local?dashboardJob(car,current.value):undefined;
+        if(view.value==='route')renderer.routePose(car.id,shown.pose,job,Vue.toRaw(shown.route),shown.index,showPath.value);
+        else renderer.followPose(car.id,shown.pose,job);
       }
       return;
     }
@@ -393,7 +401,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     }else if(was||data)sync();
   }
   Vue.onMounted(()=>Tablet.publish(site,sim,runner,sync,backgroundStep,live?readMonitor:null,display,onDisplay));
-  watch([panel,group,fleetQuery,fleetMode],sync);
+  watch([panel,group,fleetQuery,fleetMode,gpu],sync);
   watch([markers,showPath,()=>envValues.value[2],angleOrders,focusId],sync);
   function syncLayers(){for(const [k,v] of Object.entries(layers))bridge()?.layer(k,v)}
   watch(layers,()=>{interactive();syncLayers()});
@@ -440,7 +448,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
       if(background)return;
       sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&
-        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value)camera('follow');
+        view.value!=='map'&&view.value!=='arm'&&!mirrorFocus.value&&!routeFocus.value)camera('follow');
     }
   }
   let nextRead=0;
@@ -473,6 +481,6 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
   return {followReports,motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
-    toolset,mirrorInfo,mirrorFrame,
+    toolset,mirrorInfo,viewFrame,routeFocus,activeRoute,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,cinemaUrl:renderer.cinemaUrl,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

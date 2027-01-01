@@ -57,7 +57,7 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   }
   signal('car-ready',{api:'WebGPU'});
   signal('car-helios',{phase:1});
-  signal('car-dashboard-ready',{mirrorFocus:true});
+  signal('car-dashboard-ready',{mirrorFocus:true,routeView:true});
   window.stationCamera('dashboard-follow','V02');
   window.stationFollow('V02',{x:10,y:20,deg:361});
   window.dispatchEvent(new Event('blur'));
@@ -102,9 +102,35 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   assert.equal(mirrorCalls().length,2);
   window.stationMirrorFrame('H00000',{...frame,x:.41});
   assert.deepEqual(mirrorCalls().at(-1),{enabled:true,mirror:0,...frame,x:.41});
-  window.stationCamera('dashboard-follow','V10');
+  window.stationCamera('dashboard-route','V10',frame);
   assert.deepEqual(mirrorCalls().at(-1),{enabled:false});
+  const routes=()=>calls.filter(call=>Array.isArray(call)&&call[0]==='SetDashboardRoute').map(call=>call[1]);
+  const route=[{x:0,y:0},{x:10,y:0},{x:0,y:0},{x:10,y:0}];
+  const spot={x:6,y:0,deg:90};
+  window.stationRoute('V10',spot,undefined,route,1,true);
+  assert.deepEqual(routes().at(-1),{enabled:true,vehicleId:'CAR_001',points:route,frame});
+  assert.equal(poses().at(-1).routeProgress,6);
+  // The same coordinates may be on a later leg after turning back.
+  window.stationRoute('V10',spot,undefined,route,3,true);
+  advance(40);
+  assert.equal(poses().at(-1).routeProgress,26);
+  assert.equal(routes().length,2);
+  window.stationRoute('V10',{...spot,x:10},wash,route,4,true);
+  advance(40);
+  assert.equal(poses().at(-1).routeProgress,30);
+  assert.equal(poses().at(-1).showRoute,true);
+  const replanned=[{x:6,y:0},{x:6,y:10}];
+  window.stationRoute('V10',{...spot,y:2},undefined,replanned,1,false);
+  assert.deepEqual(routes().at(-1).points,replanned);
+  assert.equal(poses().at(-1).routeProgress,2);
+  assert.equal(poses().at(-1).showRoute,false);
+  window.stationRoute('V10',spot,undefined,[],1,true);
+  assert.deepEqual(routes().at(-1).points,[]);
+  assert.equal(poses().at(-1).routeProgress,0);
+  window.stationCamera('dashboard-follow','V10');
+  assert.deepEqual(routes().at(-1),{enabled:false});
   window.stationFollow('V10',pose,{...wash,progress:.8});
+  advance(40);
   assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_001',x:12,z:20,yaw:5,job:{...wash,progress:.8}});
   window.stationCamera('dashboard-follow','V07');
   assert.deepEqual(poses().at(-1),{enabled:false});

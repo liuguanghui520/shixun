@@ -101,6 +101,14 @@ header time{font-size:16px;font-weight:600;margin:0 8px}
 .mirror-tag button{pointer-events:auto;color:#fff;background:#146458;min-height:36px;white-space:nowrap}
 .mirror-tag button:enabled:hover{background:#1b796a}
 .mirror-tag button:focus-visible{outline-color:#8affdf}
+.mirror-actions{display:flex;gap:5px}
+.route-key{position:fixed;z-index:1;transform:translate(-50%,8px);display:flex;align-items:center;justify-content:center;gap:5px 12px;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 24px);padding:7px 12px;border-radius:10px;background:#0c2932;color:#f1fffc;font-size:12px;pointer-events:none}
+.route-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.route-key i{display:inline-block;width:11px;height:4px;border-radius:8px}
+.route-key .route-done{background:#9abbd6}
+.route-key .route-next{background:#48efb7}
+.route-key .route-car,.route-key .route-end{width:9px;height:9px;border:2px solid #fff}
+.route-key .route-end{border-color:#ffbf68}
 
 main{
   --rail:80px;

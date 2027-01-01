@@ -18,6 +18,7 @@
   let observer, resizeTimer, startupTimer, controlFrame;
   let lastPose, pendingPose, poseTimer, nextPose = 0;
   let dashboardReady = false, dashboardFollowing = false, mirrorReady = false, mirrorId = null, mirrorFrame;
+  let routeReady = false, dashboardRouting = false, routeFrame, routePath, routeDistances;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
   function progress(value, text) {
@@ -116,9 +117,22 @@
     mirrorFrame={x,y,width,height};
     send('SetDashboardMirror',{enabled:true,mirror:Number(id.slice(1)),...mirrorFrame});
   }
+  function setRouteFrame(id,frame={x:.5,y:.5,width:1,height:1}) {
+    if(!dashboardRouting||id!==vehicle||closed)return;
+    const {x,y,width,height}=frame;
+    if(routeFrame?.x===x&&routeFrame.y===y&&routeFrame.width===width&&routeFrame.height===height)return;
+    routeFrame={x,y,width,height};
+    send('SetDashboardRoute',{enabled:true,vehicleId:cars[id],frame:routeFrame});
+  }
   function select(id, target, frame) {
-    const follow=id==='dashboard-follow'&&dashboardReady&&Object.hasOwn(cars,target);
+    const route=id==='dashboard-route'&&routeReady&&Object.hasOwn(cars,target);
+    const follow=route||id==='dashboard-follow'&&dashboardReady&&Object.hasOwn(cars,target);
     const locate=id==='dashboard-mirror'&&mirrorReady&&/^H\d{5}$/.test(target);
+    if(dashboardRouting&&(!route||target!==vehicle)){
+      dashboardRouting=false;
+      routeFrame=routePath=routeDistances=null;
+      send('SetDashboardRoute',{enabled:false});
+    }
     if (dashboardFollowing&&(!follow||target!==vehicle)) {
       send('SetDashboardPose',{enabled:false});
       dashboardFollowing=false;
@@ -150,6 +164,10 @@
         nextPose=0;
         resetResolution();
       }
+      if(route){
+        dashboardRouting=true;
+        setRouteFrame(target,frame);
+      }
       return;
     }
     if (id==='repair') vehicle='V02';
@@ -177,6 +195,7 @@
   document.addEventListener('visibilitychange',updatePause);
   window.stationCamera=(id,target,frame)=>{panel(false);select(id,target,frame)};
   window.stationMirrorFrame=setMirrorFrame;
+  window.stationRouteFrame=setRouteFrame;
   function sendLatestPose() {
     poseTimer=null;
     if(!pendingPose||!dashboardFollowing||closed)return;
@@ -185,21 +204,48 @@
     nextPose=performance.now()+40;
     send('SetDashboardPose',{enabled:true,...lastPose});
   }
-  window.stationFollow=(id,pose,job)=>{
+  function queuePose(id,pose,job,route,immediate=false){
     if(closed||!dashboardFollowing||id!==vehicle||!pose||!Number.isFinite(pose.x)||
       !Number.isFinite(pose.y)||!Number.isFinite(pose.deg))return;
     const yaw=pose.deg%360;
     const latest=pendingPose||lastPose;
     const previousJob=latest?.job;
     if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw&&previousJob?.mirror===job?.mirror&&
-      previousJob?.phase===job?.phase&&previousJob?.height===job?.height&&previousJob?.progress===job?.progress)return;
-    pendingPose={vehicleId:cars[id],x:pose.x,z:pose.y,yaw,job};
+      previousJob?.phase===job?.phase&&previousJob?.height===job?.height&&previousJob?.progress===job?.progress&&
+      latest.routeProgress===route?.routeProgress&&latest.showRoute===route?.showRoute)return;
+    pendingPose={vehicleId:cars[id],x:pose.x,z:pose.y,yaw,job,...route};
     // Drop a pending action immediately when the order leaves its service phase.
-    if(previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
+    if(immediate||previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
     if(poseTimer)return;
     const delay=nextPose-performance.now();
     if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);
     else sendLatestPose();
+  }
+  window.stationFollow=(id,pose,job)=>{
+    if(!dashboardRouting)queuePose(id,pose,job);
+  };
+  function travelled(pose,index){
+    const count=routeDistances.length;
+    if(!count||!Number.isInteger(index)||index<1)return 0;
+    if(index>=count)return routeDistances[count-1];
+    const a=routePath[index-1],b=routePath[index];
+    const length=routeDistances[index]-routeDistances[index-1];
+    // The simulation cursor identifies the active segment even on a crossing.
+    const along=length>0?((pose.x-a.x)*(b.x-a.x)+(pose.y-a.y)*(b.y-a.y))/length:0;
+    return routeDistances[index-1]+Math.max(0,Math.min(length,along));
+  }
+  window.stationRoute=(id,pose,job,points,index,visible)=>{
+    if(closed||!dashboardRouting||id!==vehicle||!pose||!Number.isFinite(pose.x)||!Number.isFinite(pose.y)||
+      !Array.isArray(points))return;
+    const changed=points!==routePath;
+    if(changed){
+      routePath=points;
+      routeDistances=new Float64Array(points.length);
+      for(let i=1;i<points.length;i++)
+        routeDistances[i]=routeDistances[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+      send('SetDashboardRoute',{enabled:true,vehicleId:cars[id],points:points.map(({x,y})=>({x,y})),frame:routeFrame});
+    }
+    queuePose(id,pose,job,{routeProgress:travelled(pose,index),showRoute:!!visible},changed);
   };
   window.stationLighting=()=>panel(true);
   $('close').onclick=()=>panel(false);
@@ -213,8 +259,10 @@
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
   $('more').onchange=e=>{
     const previousMirror=mirrorId;
+    const previousRoute=dashboardRouting?vehicle:null;
     select(e.target.value);
     if(previousMirror)notify('mirror-exit',previousMirror);
+    if(previousRoute)notify('route-exit',previousRoute);
   };
   $('panel').oninput=e=>{
     if(e.target.id==='tier')resetResolution();
@@ -258,7 +306,8 @@
   listen('car-dashboard-ready',detail=>{
     dashboardReady=true;
     mirrorReady=detail.mirrorFocus===true;
-    notify('dashboard-ready',{mirrorFocus:mirrorReady});
+    routeReady=detail.routeView===true;
+    notify('dashboard-ready',{mirrorFocus:mirrorReady,routeView:routeReady});
   });
   listen('car-helios',d=>{
     canvas.dataset.phase=String(d.phase);reveal(d);

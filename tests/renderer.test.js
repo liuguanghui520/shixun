@@ -121,13 +121,15 @@ test('Flow F follows the selected dashboard vehicle once the player announces po
   assert.equal(calls.at(-1),'follow');
 });
 
-test('Flow F locates the requested mirror, preserves the frame and resumes the selected vehicle',async t=>{
+test('Flow F switches from the target mirror to its route and the current vehicle pose',async t=>{
   const ctx=setup(),r=ctx.stationRenderer('flow-f');
   const calls=[];
   const player={
     stationCamera:(...args)=>calls.push(args),
     stationFollow:(...args)=>calls.push(args),
     stationMirrorFrame:(...args)=>calls.push(args),
+    stationRouteFrame:(...args)=>calls.push(args),
+    stationRoute:(...args)=>calls.push(args),
     stationPaused:value=>calls.push(['paused',value])
   };
   r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
@@ -144,6 +146,8 @@ test('Flow F locates the requested mirror, preserves the frame and resumes the s
   signal('dashboard-ready',{mirrorFocus:true},{});
   assert.equal(r.showShot('object','H00000',frame),false);
   signal('dashboard-ready',{mirrorFocus:true});
+  assert.equal(r.showShot('route','V10',frame),false);
+  signal('dashboard-ready',{mirrorFocus:true,routeView:true});
   assert.equal(r.showShot('object','G01',frame),false);
   assert.equal(r.showShot('object','H00000',frame),true);
   assert.equal(r.mirrorFocus.value,'H00000');
@@ -155,9 +159,23 @@ test('Flow F locates the requested mirror, preserves the frame and resumes the s
   signal('mirror-exit','H00000');
   assert.equal(r.mirrorFocus.value,'H02323');
   assert.deepEqual(calls.at(-1),['dashboard-mirror','H02323',frame]);
+  const pose={x:12,y:20,deg:5},wash={mirror:2323,phase:'wash',progress:.6};
+  const path=[{x:1,y:2},{x:12,y:20}];
+  assert.equal(r.showShot('route','V03',frame),false);
+  assert.equal(r.showShot('route','V10',frame),true);
+  assert.equal(r.mirrorFocus.value,null);
+  assert.equal(r.routeFocus.value,'V10');
+  assert.deepEqual(calls.at(-1),['dashboard-route','V10',frame]);
+  r.frameRoute(nextFrame);
+  assert.deepEqual(calls.at(-1),['V10',nextFrame]);
+  r.routePose('V02',pose,wash,path,1,true);
+  r.followPose('V10',pose,wash);
+  assert.deepEqual(calls.at(-1),['V10',nextFrame]);
+  r.routePose('V10',pose,wash,path,2,true);
+  assert.deepEqual(calls.at(-1),['V10',pose,wash,path,2,true]);
   assert.equal(r.showShot('follow','V10'),true);
   assert.equal(r.mirrorFocus.value,null);
-  const pose={x:12,y:20,deg:5},wash={mirror:2323,phase:'wash',progress:.6};
+  assert.equal(r.routeFocus.value,null);
   r.followPose('V10',pose,wash);
   assert.deepEqual(calls.slice(-2),[['dashboard-follow','V10'],['V10',pose,wash]]);
   await settle();

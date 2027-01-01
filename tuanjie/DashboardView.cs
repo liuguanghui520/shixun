@@ -14,6 +14,8 @@ namespace CarTwin.Runtime
             public float x;
             public float z;
             public float yaw;
+            public float routeProgress;
+            public bool showRoute;
             public DashboardJob job;
         }
 
@@ -63,6 +65,7 @@ namespace CarTwin.Runtime
             }
             if (!(Mathf.Abs(pose.x) <= 4000f && Mathf.Abs(pose.z) <= 4000f) || !Finite(pose.yaw)) return;
             pose.yaw %= 360f;
+            if (!Finite(pose.routeProgress)) pose.routeProgress = 0f;
             var work = pose.job;
             if (work != null && (!Finite(work.progress) || work.phase != phase ||
                 (phase == "repair" && !(work.height >= 1f && work.height <= 3f)))) pose.job = null;
@@ -162,6 +165,7 @@ namespace CarTwin.Runtime
 #endif
             }
             if (DashboardMirrorFrame()) return true;
+            if (DrawDashboardRouteView()) return true;
             if (!DashboardFollowing || !dashboardTracking) return false;
 
             var facing = Quaternion.Euler(0, dashboardYaw, 0);

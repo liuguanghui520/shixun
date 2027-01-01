@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>HELIOS TWIN · 光热电站数字孪生</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="screen.css?v=flow-mirror1">
+<link rel="stylesheet" href="screen.css?v=flow-route1">
 <script defer src="vue.global.prod.js"></script>
 <script defer src="scene/site-data.js"></script>
 <script defer src="icons.js"></script>
@@ -17,9 +17,9 @@
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js?v=flow-mirror1"></script>
+<script defer src="renderer.js?v=flow-route1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=flow-mirror1"></script>
+<script defer src="workspace.js?v=flow-route1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
@@ -53,12 +53,25 @@
   </form>
 </main>
 <main v-else :class="{motion,'panel-open':panel,'fleet-open':fleetMode,'vehicle-open':panel==='vehicle'||local&&panel==='monitor'}">
-  <div v-if="mirrorInfo" class="mirror-focus" :style="{left:mirrorFrame.x*100+'%',top:mirrorFrame.y*100+'%'}">
+  <div v-if="mirrorInfo" class="mirror-focus" :style="{left:viewFrame.x*100+'%',top:viewFrame.y*100+'%'}">
     <span class="mirror-pin" aria-hidden="true"></span>
     <div class="mirror-tag">
       <div><strong>{{mirrorInfo.id}}</strong><span>{{mirrorInfo.text}}</span></div>
-      <button v-if="mirrorInfo.vehicle" @click="pick(mirrorInfo.vehicle)">跟随 {{mirrorInfo.vehicle}}</button>
+      <div v-if="mirrorInfo.vehicle" class="mirror-actions">
+        <button v-if="mirrorInfo.hasRoute" @click="camera('route',mirrorInfo.vehicle)">路线</button>
+        <button @click="pick(mirrorInfo.vehicle)">跟随 {{mirrorInfo.vehicle}}</button>
+      </div>
     </div>
+  </div>
+  <div v-if="routeFocus" class="route-key" :style="{left:viewFrame.x*100+'%',top:(viewFrame.y-viewFrame.height/2)*100+'%'}" aria-label="路线图例">
+    <strong>{{routeFocus}}</strong>
+    <span><i class="route-car"></i>当前位置</span>
+    <template v-if="showPath&&activeRoute.length>=2">
+      <span><i class="route-done"></i>已走</span>
+      <span><i class="route-next"></i>剩余</span>
+      <span><i class="route-end"></i>终点</span>
+    </template>
+    <span v-else-if="activeRoute.length<2">当前无路线</span>
   </div>
   <div class="summary">
   <transition :css="motion" name="fade">
@@ -470,7 +483,7 @@
     <nav class="dock"  aria-label="视角控制" ref="dock">
       <div class="glider" aria-hidden="true"></div>
       <button v-for="(label,k) in views" :key="k" :aria-pressed="k===view" :class="{active:k===view}" @click="camera(k)">{{k==='follow'?'跟随 '+unit.id:k==='arm'&&unit.model==='V10'?'清洗臂':label}}</button>
-      <button v-if="unit.route.length" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
+      <button v-if="activeRoute.length||routeFocus" :aria-pressed="view==='route'" :class="{active:view==='route'}" @click="camera('route')">路线</button>
       <button v-if="!planView" class="pan-toggle" :aria-pressed="pan" @click="pan=!pan"><glyph name="pan"></glyph>平移</button>
       <button @click="device?camera('object',device.id):open('device')" title="定位设备" aria-label="定位设备"><glyph name="locate"></glyph></button>
       <button title="重置视角" aria-label="重置视角" @click="camera('panorama')"><glyph name="reset"></glyph></button>
