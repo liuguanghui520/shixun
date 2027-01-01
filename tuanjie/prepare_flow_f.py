@@ -78,9 +78,11 @@ def patch_source(path, replacements):
     for before, after in replacements:
         if code.count(after) == 1:
             continue
-        if code.count(before) != 1:
+        anchors = (before,) if isinstance(before, str) else before
+        matches = [anchor for anchor in anchors if code.count(anchor) == 1]
+        if len(matches) != 1:
             raise ValueError(f'{path.name} 缺少构建接入点：{before}')
-        code = code.replace(before, after)
+        code = code.replace(matches[0], after)
     if code != original:
         path.write_text(code, encoding='utf-8')
 
@@ -145,6 +147,10 @@ def prepare_project():
     patch_source(runtime / 'SolarPark.cs', (
         ('internal sealed class SolarPark {', 'internal sealed partial class SolarPark {'),
         ('Orient();Instances=Calls=0;', 'OrientWithDashboardWash();Instances=Calls=0;'),
+        ('internal Vector3 MirrorCentre(int index) => centres[index];',
+         'internal Vector3 MirrorCentre(int index) => centres[index];\n'
+         '    internal Vector3 DashboardMirrorSurface(int index,float u,float v) =>\n'
+         '        poses[index].MultiplyPoint3x4(Axle+new Vector3(u,.35f,v));'),
         ('public SolarPark(Transform site,Camera camera,Material ground)',
          'public SolarPark(Transform site,Camera camera,Material ground,bool dashboardSurvey)'),
         ('var p=DriveDSite.Position(j,new Vector3(r.ReadSingle(),0,r.ReadSingle()));',
@@ -163,8 +169,9 @@ def prepare_project():
          'DisposeRetainer();\n        if(dashboardRail)Object.Destroy(dashboardRail);\n        foreach(var mesh in parts)'),
     ))
     patch_source(runtime / 'PVVehicle.cs', (
-        ('void RunningGear(float speed,float dt)',
-         'void RunningGear(float speed,float dt,float? dashboardSteer)'),
+        (('void RunningGear(float speed,float dt)',
+          'void RunningGear(float speed,float dt,float? dashboardSteer)'),
+         'void RunningGear(float speed,float dt,float? dashboardSteer,float? dashboardTurn)'),
         ('float request=Abs(ManualSteer)>.01f?ManualSteer:RouteSteer;',
          'float request=dashboardSteer ?? (Abs(ManualSteer)>.01f?ManualSteer:RouteSteer);'),
         ('public void Animate(Telemetry state,float delta)\n        {',
@@ -182,7 +189,27 @@ def prepare_project():
          '                    : Abs(turn) > .01f ? Sign(turn) * steerLimit : 0f;\n'
          '            }\n'
          '            if(ride!=null)'),
-        ('RunningGear(speed,dt);', 'RunningGear(speed,dt,dashboardSteer);'),
+        (('RunningGear(speed,dt);', 'RunningGear(speed,dt,dashboardSteer);'),
+         'RunningGear(speed,dt,dashboardSteer,travel.HasValue ? (float?)turn : null);'),
+        ('if(travel>.0001f && Abs(dyaw)>.000001f && Abs(ManualSteer)<=.01f)',
+         'if(!dashboardTurn.HasValue && travel>.0001f && Abs(dyaw)>.000001f && Abs(ManualSteer)<=.01f)'),
+        ('if(travel==0f) continue;\n                angles[i]=Repeat(angles[i]+travel*ratio*Rad2Deg/radius,360f);',
+         'float wheelTravel=observer && dashboardTurn.HasValue\n'
+         '                    ? travel+(i%2==0?1:-1)*halfTrack*dashboardTurn.Value*Deg2Rad : travel*ratio;\n'
+         '                if(wheelTravel==0f) continue;\n'
+         '                angles[i]=Repeat(angles[i]+wheelTravel*Rad2Deg/radius,360f);'),
+        ('internal Vector3? FlowFAim;',
+         'internal Vector3? FlowFAim,DashboardScanAim;\n        internal float DashboardScanWeight;'),
+        ('if(ride!=null && (FlowFAim.HasValue || ride.Survey>0) && online && engine)',
+         'if(DashboardScanAim.HasValue || (ride!=null && (FlowFAim.HasValue || ride.Survey>0) && online && engine))'),
+        ('InverseLerp(.63f,.88f,ride.Survey)', 'InverseLerp(.63f,.88f,ride?.Survey ?? 0f)'),
+        ('var aim=FlowFAim??Vector3.Lerp', 'var aim=DashboardScanAim??FlowFAim??Vector3.Lerp'),
+        ('pan=DeltaAngle(0,MoveTowardsAngle(pan,target,dt*98f));',
+         'pan=DashboardScanAim.HasValue ? LerpAngle(panGoal,target,DashboardScanWeight) :\n'
+         '                        DeltaAngle(0,MoveTowardsAngle(pan,target,dt*98f));'),
+        ('tilt=MoveTowards(tilt,nextTilt,dt*73f);',
+         'tilt=DashboardScanAim.HasValue ? Lerp(tiltGoal,nextTilt,DashboardScanWeight) :\n'
+         '                    MoveTowards(tilt,nextTilt,dt*73f);'),
     ))
     patch_source(runtime / 'WashCControl.cs', (
         ('        internal const float Left', '        internal const float TotalSeconds = 65.65f;\n'

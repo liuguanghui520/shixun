@@ -79,7 +79,7 @@ test('camera selection, GPU loss and recovery reuse the dashboard and latest cam
   assert.equal(r.showShot('tower'),false);
 });
 
-test('Flow F follows only the selected V02 or V10 once the player announces pose support',async t=>{
+test('Flow F follows the selected dashboard vehicle once the player announces pose support',async t=>{
   const ctx=setup(),r=ctx.stationRenderer('flow-f');
   await settle();
   assert.equal(r.initialShot,'all');
@@ -98,13 +98,17 @@ test('Flow F follows only the selected V02 or V10 once the player announces pose
   signal('dashboard-ready',{});
   assert.equal(r.showShot('follow','V02'),false);
   signal('dashboard-ready');
-  assert.equal(r.showShot('follow','V07'),false);
+  assert.equal(r.showShot('follow','V03'),false);
   assert.equal(r.showShot('follow','V02'),true);
   const pose={x:-8,y:-23,deg:240};
   r.followPose('V02',pose);
   assert.deepEqual(calls.slice(-2),[['dashboard-follow','V02'],['V02',pose,undefined]]);
+  assert.equal(r.showShot('follow','V07'),true);
+  const scan={mirror:2994,phase:'scan',progress:.5};
+  r.followPose('V07',pose,scan);
+  assert.deepEqual(calls.slice(-2),[['dashboard-follow','V07'],['V07',pose,scan]]);
   assert.equal(r.showShot('follow','V10'),true);
-  r.followPose('V02',{...pose,x:18});
+  r.followPose('V07',{...pose,x:18},scan);
   assert.deepEqual(calls.at(-1),['dashboard-follow','V10']);
   const wash={mirror:2323,phase:'wash',progress:.5};
   r.followPose('V10',pose,wash);
@@ -146,6 +150,35 @@ test('a dashboard order animates the V02 arm only between arrival and inspection
   assert.equal(animation(),undefined);
   runner.tick(5);
   assert.equal(order.status,'done');
+  assert.equal(animation(),undefined);
+});
+
+test('the V07 gimbal follows only the local scan at the current mirror and parks for travel',()=>{
+  const ctx=setup(),sim=Patrol.initial(site),runner=Patrol.machine(sim,site,D);
+  const car=runner.car('V07'),animation=()=>ctx.dashboardJob(car,runner.current(car));
+  assert.equal(car.phase,'patrol');
+  assert.equal(animation(),undefined);
+  for(let i=0;i<100&&car.phase==='patrol';i++)runner.tick(.1);
+  assert.equal(car.phase,'scan');
+  assert.equal(runner.current(car),undefined);
+  assert.equal(car.target,'H02994');
+  assert.equal(animation().mirror,2994);
+  assert.equal(animation().phase,'scan');
+  const start=animation().progress;
+  runner.tick(.6);
+  const progress=animation().progress;
+  assert.ok(progress>start&&progress<1);
+  runner.pause();
+  runner.tick(1);
+  assert.equal(animation().progress,progress);
+  runner.pause();
+  for(const change of [{manual:true},{fault:'offline'},{external:true},{telemetry:true},
+    {target:'V10'},{ratio:NaN},{id:'V02'},{id:'V10'}])
+    assert.equal(ctx.dashboardJob({...car,...change}),undefined);
+  const scans=car.checks;
+  for(let i=0;i<40&&car.phase==='scan';i++)runner.tick(.1);
+  assert.equal(car.checks,scans+1);
+  assert.equal(car.phase,'patrol');
   assert.equal(animation(),undefined);
 });
 

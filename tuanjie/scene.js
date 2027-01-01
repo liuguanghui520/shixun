@@ -110,7 +110,7 @@
     lighting();
   }
   function select(id, target) {
-    const follow=id==='dashboard-follow'&&dashboardReady&&(target==='V02'||target==='V10');
+    const follow=id==='dashboard-follow'&&dashboardReady&&Object.hasOwn(cars,target);
     if (dashboardFollowing&&(!follow||target!==vehicle)) {
       send('SetDashboardPose',{enabled:false});
       dashboardFollowing=false;

@@ -88,6 +88,13 @@ test('Flow F preserves the final pose across throttling and pauses only when hid
   window.stationFollow('V10',pose,wash);
   assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_001',x:12,z:20,yaw:5,job:wash});
   window.stationFollow('V10',pose,{...wash,progress:.6});
+  window.stationCamera('dashboard-follow','V07');
+  assert.deepEqual(poses().at(-1),{enabled:false});
+  const scan={mirror:2994,phase:'scan',progress:.35};
+  window.stationFollow('V07',pose,scan);
+  assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_003',x:12,z:20,yaw:5,job:scan});
+  window.stationFollow('V07',pose);
+  assert.deepEqual(poses().at(-1),{enabled:true,vehicleId:'CAR_003',x:12,z:20,yaw:5});
   window.stationCamera('site');
   advance(40);
   assert.deepEqual(poses().at(-1),{enabled:false});

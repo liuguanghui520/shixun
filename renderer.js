@@ -1,12 +1,14 @@
 'use strict';
 
 const stationShots={panorama:'tower',all:'site',tower:'tower'};
-const dashboardCars=new Set(['V02','V10']);
+const dashboardCars=new Set(['V02','V07','V10']);
 function dashboardJob(car,order){
-  if(!dashboardCars.has(car.id)||car.phase!=='repair'||car.manual||car.fault||car.external||car.telemetry||
-    !order||order.id!==car.active||order.status!=='active'||order.vehicle!==car.id||
-    order.device!==car.target||!/^H\d{5}$/.test(order.device)||!Number.isFinite(car.ratio))return;
-  const mirror=Number(order.device.slice(1)),progress=Math.max(0,Math.min(1,car.ratio));
+  if(!dashboardCars.has(car.id)||car.manual||car.fault||car.external||car.telemetry||
+    !/^H\d{5}$/.test(car.target)||!Number.isFinite(car.ratio))return;
+  const mirror=Number(car.target.slice(1)),progress=Math.max(0,Math.min(1,car.ratio));
+  if(car.id==='V07')return car.phase==='scan'?{mirror,phase:'scan',progress}:undefined;
+  if(car.phase!=='repair'||!order||order.id!==car.active||order.status!=='active'||
+    order.vehicle!==car.id||order.device!==car.target)return;
   if(car.id==='V10')return order.type==='dust'?{mirror,phase:'wash',progress}:undefined;
   const height={angle:2.48,heat:1.62,part:({1:1.46,2:1.92,3:2.36})[order.part]}[order.type]??1.55;
   return {mirror,phase:'repair',progress,height};
