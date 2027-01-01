@@ -114,7 +114,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
     if(o.vehicle)selected.value=focusId.value=o.vehicle;
     open('monitor');sync();camera('follow');
   }
-  const panel=ref(''),view=ref('panorama'),angle=ref(''),selected=ref(''),search=ref(''),filter=ref(''),page=ref(0);
+  const panel=ref(''),view=ref(renderer.initialShot),angle=ref(''),selected=ref(''),search=ref(''),filter=ref(''),page=ref(0);
   const mirrorStates={...D.names,normal:'正常',help:'待处理'};
   const legend=ref(innerHeight>=680&&innerWidth>=760),overview=ref(innerWidth>=760),autoFocus=ref(false),showPath=ref(true);
   const motion=ref(true),motionKey='helios-switch-motion';
@@ -176,8 +176,9 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   function camera(name,id){
     if(name==='fleet'&&!fleetMode.value)return fleetView();
     if(fleetMode.value&&name!=='fleet'&&name!=='map')open('');
-    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name)){
+    if(!pan.value&&Object.values(layers).every(Boolean)&&renderer.showShot(name,id||focusId.value)){
       view.value=name;planView.value=false;angle.value='';
+      if(name==='follow')sync();
       return;
     }
     if(gpu.value===''&&name!=='object'&&name!=='map'&&name!=='fleet'&&name!=='all'&&name!=='route'&&name!=='follow'){message('三维渲染不可用，当前使用二维图');return}
@@ -329,7 +330,14 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const angleOrders=computed(()=>openOrders.value.filter(o=>o.type==='angle'));
   const visibleIds=computed(()=>new Set(matches.value.map(c=>c.id)));
   function sync(){
-    const b=bridge();if(!b)return;
+    const b=bridge();
+    if(!b){
+      if(engine.value&&view.value==='follow'&&focusId.value==='V02'){
+        const car=unit.value;
+        renderer.followPose((showing.value?display.draw(Vue.toRaw(car)):car).pose);
+      }
+      return;
+    }
     const raw=Vue.toRaw(sim.units),units=showing.value?raw.map(car=>display.draw(car)):raw;
     const c=units.find(car=>car.id===focusId.value);
     b.update({selectedCar:panel.value==='vehicle'||panel.value==='monitor',fleetMode:fleetMode.value,visibleIds:fleetMode.value?visibleIds.value:null,units,orders:Vue.toRaw(sim.orders),focusId:focusId.value,
@@ -430,5 +438,5 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
   return {followReports,motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
-    fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
+    fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,cinemaUrl:renderer.cinemaUrl,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }

@@ -53,6 +53,14 @@
 - 文件齐全但仍显示 Three.js 时，先点 **全景**，再检查 **通信诊断**、浏览器 WebGPU 支持和显卡驱动。引擎初始化失败、超时或设备中断时，大屏自动回退。排查后刷新即可重试。
 - 默认无需加参数。临时使用 Three.js 可打开 `/?engine=three`，联调用 `/?live=1&engine=three`。旧链接 `?engine=tuanjie` 仍可用。移除参数即可恢复自动选择。
 
+### Flow F 大屏预览
+
+在 `workspace-updates` 中，从旁边的 `solar-tower-flow-f-20261230` 交付目录准备高精度画面。使用 Python 3.11 或更新版本运行 `python -B -X utf8 tuanjie/prepare_flow_f.py preview`，再启动 `start-gpu.cmd --port 18080`，打开 [Flow F 大屏](http://127.0.0.1:18080/?engine=flow-f)。预编译版使用 Flow F 的全站场景。若 `webgpu.data` 尚未拼合，准备脚本会从本地分卷还原到大屏目录，并用交付清单核验四个构建文件。
+
+要让「跟随 V02」继续使用团结，需用带大屏位姿接口的版本。为团结 `2022.3.62t20`（1.11.3）安装同版本 WebGL Build Support，确认编辑器许可有效，再运行 `python -B -X utf8 tuanjie/prepare_flow_f.py build`。脚本在 `.cache/flow-f/engine/CarTwinWashC` 生成独立工程，构建通过后更新 `tuanjie/flow-f`。刷新页面，点「跟随 V02」，然后打开通信诊断确认渲染器仍显示「Flow F WebGPU」。V02 的位置与朝向取自大屏的仿真状态。车队总览、路线和其他车辆的跟随视角继续使用原有交互场景。
+
+复测时，在车辆管理选中 V02 并手动接管。点击面板上的「跟随车辆」后，直接在当前页面按住 `W`，观察道路和轮子是否同步移动。用 `S` 检查倒车时的车轮反转，再用 `W+A` 或 `W+D` 检查前轮转向。可见的团结画布会继续渲染，切换浏览器标签或离开团结视图时暂停画布。跟随视角按帧耗时调整渲染分辨率，电影档仍可在光影设置中选择。
+
 ## 华为云车辆联调
 
 1. 在 [backend/vehicle-ids.json](backend/vehicle-ids.json) 中一次性填写 `iam.password`，使用 `iam.user` 对应的 IAM 用户密码。配置中已有应用侧域名、项目、实例、车辆 ID、北京四区域、账号域和用户名。密码以明文保存在本机，该文件已加入 Git 忽略列表。请勿上传、分享或通过通用静态服务公开项目目录。

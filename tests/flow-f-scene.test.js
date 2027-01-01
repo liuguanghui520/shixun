@@ -1,0 +1,82 @@
+'use strict';
+
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+
+const read=name=>fs.readFileSync(require.resolve('../tuanjie/'+name),'utf8');
+
+test('a single slow frame leaves quality stable and sustained load can recover',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(read('frame-budget.js'),context);
+  const budget=context.flowFrameBudget();
+  const report=(fps,count)=>{for(let i=0;i<count;i++)budget.update(fps,'drive');};
+  report(60,6);
+  report(5,1);
+  report(60,12);
+  assert.equal(budget.scale,1);
+  report(26,3);
+  assert.equal(budget.scale,.875);
+  report(60,15);
+  assert.equal(budget.scale,1);
+});
+
+test('Flow F preserves the final pose across throttling and pauses only when hidden',async()=>{
+  const canvas=Object.assign(new EventTarget(),{id:'station-gpu',dataset:{},clientWidth:800,clientHeight:600});
+  const nodes=new Map([[canvas.id,canvas],['tier',{value:'3'}]]);
+  const document=Object.assign(new EventTarget(),{
+    hidden:false, querySelectorAll:()=>[], createElement:()=>({}), head:{append:script=>script.onload()},
+    getElementById(id){if(!nodes.has(id))nodes.set(id,{value:0});return nodes.get(id);}
+  });
+  const window=Object.assign(new EventTarget(),{isSecureContext:true});
+  const calls=[];
+  const player={
+    SendMessage(_,method,payload){calls.push([method,JSON.parse(payload)]);},
+    Module:{pauseMainLoop:()=>calls.push('pause'),resumeMainLoop:()=>calls.push('resume')}
+  };
+  window.createTuanjieInstance=async()=>player;
+  const pending=new Map();
+  let now=0, nextId=1;
+  function advance(ms){
+    now+=ms;
+    for(const [id,{at,fn}] of pending)if(at<=now){pending.delete(id);fn();}
+  }
+  const context=vm.createContext({window, document, parent:{postMessage(){}},
+    navigator:{gpu:{requestAdapter:async()=>({})}}, location:{search:'?build=flow-f',origin:'http://localhost'},
+    performance:{now:()=>now}, URLSearchParams, ResizeObserver:class {observe(){}},
+    addEventListener:window.addEventListener.bind(window),
+    setTimeout(fn,ms){const id=nextId++;pending.set(id,{at:now+ms,fn});return id;},
+    clearTimeout:id=>pending.delete(id)
+  });
+  vm.runInContext(read('frame-budget.js'),context);
+  vm.runInContext(read('scene.js'),context);
+  await new Promise(resolve=>setImmediate(resolve));
+  function signal(name,detail={}){
+    window.dispatchEvent(Object.assign(new Event(name),{detail:{...detail,canvasId:canvas.id}}));
+  }
+  signal('car-ready',{api:'WebGPU'});
+  signal('car-helios',{phase:1});
+  signal('car-dashboard-ready');
+  window.stationCamera('dashboard-follow');
+  window.stationFollow({x:10,y:20,deg:361});
+  window.dispatchEvent(new Event('blur'));
+  window.stationFollow({x:11,y:20,deg:364});
+  window.stationFollow({x:12,y:20,deg:725});
+  const poses=()=>calls.filter(call=>Array.isArray(call)&&call[0]==='SetDashboardPose').map(call=>call[1]);
+  assert.deepEqual(poses(),[{enabled:true,x:10,z:20,yaw:1}]);
+  advance(40);
+  assert.deepEqual(poses().at(-1),{enabled:true,x:12,z:20,yaw:5});
+  assert.equal(calls.includes('pause'),false);
+  window.stationFollow({x:13,y:20,deg:726});
+  window.stationCamera('site');
+  advance(40);
+  assert.deepEqual(poses().at(-1),{enabled:false});
+  window.stationPaused(true);
+  window.stationPaused(false);
+  document.hidden=true;
+  document.dispatchEvent(new Event('visibilitychange'));
+  document.hidden=false;
+  document.dispatchEvent(new Event('visibilitychange'));
+  assert.deepEqual(calls.filter(call=>typeof call==='string'),['pause','resume','pause','resume']);
+});

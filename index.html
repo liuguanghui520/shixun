@@ -24,7 +24,7 @@
 </head>
 <body>
 <div id="app" v-cloak>
-<iframe v-if="!needCode&&available" v-show="engine" ref="cinema" :src="'./tuanjie/index.html'" title="光热电站高精度三维模型"></iframe>
+<iframe v-if="!needCode&&available" v-show="engine" ref="cinema" :src="cinemaUrl" title="光热电站高精度三维模型"></iframe>
 <iframe v-if="!needCode&&!checking&&!engine" ref="scene" :src="'./scene/index.html?dashboard=1&fleet=1&v=motion1'" title="可交互的光热电站三维模型"></iframe>
 <header class="glass">
   <div class="brand">

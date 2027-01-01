@@ -1,0 +1,176 @@
+"""Stage Flow F for the dashboard from the adjacent local delivery."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import tempfile
+
+
+HOST = Path(__file__).resolve().parent
+ROOT = HOST.parent
+REFERENCE = ROOT.parent / 'solar-tower-flow-f-20261230'
+RELEASE = REFERENCE / 'build' / 'wash-c' / '7b8c009b30eb2be8'
+WORK = ROOT / '.cache' / 'flow-f'
+PROJECT = WORK / 'engine' / 'CarTwinWashC'
+OUTPUT = HOST / 'flow-f'
+FILES = ('webgpu.data', 'webgpu.framework.js', 'webgpu.loader.js', 'webgpu.wasm')
+EDITOR = Path('D:/tuanjie/2022.3.62t20/Editor/Tuanjie.exe')
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def install(files, *, replace=False):
+    if OUTPUT.exists() and not replace:
+        raise SystemExit(f'已有 Flow F 构建：{OUTPUT}')
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+        staged = Path(tmp) / OUTPUT.name
+        staged.mkdir()
+        for name in FILES:
+            source = files / name
+            if not source.stat().st_size:
+                raise ValueError(f'构建文件为空：{source}')
+            shutil.copyfile(source, staged / name)
+        previous = Path(tmp) / 'previous'
+        if OUTPUT.exists():
+            OUTPUT.rename(previous)
+        try:
+            staged.rename(OUTPUT)
+        except OSError:
+            if previous.exists():
+                previous.rename(OUTPUT)
+            raise
+    print(f'大屏加载目录：{OUTPUT}', flush=True)
+
+
+def preview():
+    if OUTPUT.exists():
+        print(f'使用当前 Flow F 构建：{OUTPUT}', flush=True)
+        return
+    manifest = json.loads((RELEASE / 'manifest.json').read_text(encoding='utf-8'))
+    build = RELEASE / 'Build'
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+        staged = Path(tmp)
+        for name in FILES:
+            source = build / name
+            if name == 'webgpu.data' and not source.is_file():
+                restore = runpy.run_path(str(REFERENCE / 'Handoff' / 'restore.py'))
+                record = next(item for item, dest, _ in restore['inventory']() if dest == source)
+                with (staged / name).open('wb') as stream:
+                    restore['stitch'](record, stream)
+            else:
+                shutil.copyfile(source, staged / name)
+            if digest(staged / name) != manifest['sha256'][f'Build/{name}']:
+                raise ValueError(f'Flow F 文件摘要不符：{name}')
+        install(staged)
+
+
+def patch_source(path, replacements):
+    original = path.read_text(encoding='utf-8-sig')
+    code = original
+    for before, after in replacements:
+        if code.count(after) == 1:
+            continue
+        if code.count(before) != 1:
+            raise ValueError(f'{path.name} 缺少构建接入点：{before}')
+        code = code.replace(before, after)
+    if code != original:
+        path.write_text(code, encoding='utf-8')
+
+
+def prepare_project():
+    if not PROJECT.exists():
+        PROJECT.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=PROJECT.parent) as tmp:
+            staged = Path(tmp) / PROJECT.name
+            shutil.copytree(REFERENCE / 'engine' / PROJECT.name, staged)
+            staged.rename(PROJECT)
+
+    assets = PROJECT / 'Assets'
+    runtime = assets / 'CarRuntime'
+    plugins = assets / 'Plugins' / 'WebGL'
+    shutil.copyfile(HOST / 'DashboardView.cs', runtime / 'DashboardView.cs')
+    shutil.copyfile(HOST / 'DashboardView.jslib', plugins / 'DashboardView.jslib')
+    plugin_meta = (plugins / 'WashC.jslib.meta').read_text(encoding='utf-8')
+    (plugins / 'DashboardView.jslib.meta').write_text(
+        plugin_meta.replace('2b488f269b494667859ef806cd944928', '07924db54eda48188d10a16ed9ab6975'),
+        encoding='utf-8')
+
+    patch_source(PROJECT / 'ProjectSettings' / 'ProjectSettings.asset', (
+        ('  runInBackground: 0\n', '  runInBackground: 1\n'),
+    ))
+    patch_source(runtime / 'CarBridge.cs', (
+        ('if(!FlowFCameraFrame() && !StationFrame())',
+         'if(!DashboardFrame() && !FlowFCameraFrame() && !StationFrame())'),
+        ('if(!DrivingD && !service && scene.field && currentShot==0 && !InRepair)',
+         'if(!DashboardFollowing && !DrivingD && !service && scene.field && currentShot==0 && !InRepair)'),
+        ('vehicle.Animate(currentShot==0?displayed:hero,dt);',
+         'float? travel = UpdateDashboardPose(out float turn);\n'
+         '            vehicle.Animate(currentShot==0?displayed:hero,dt,travel,turn);'),
+    ))
+    patch_source(runtime / 'PVVehicle.cs', (
+        ('void RunningGear(float speed,float dt)',
+         'void RunningGear(float speed,float dt,float? dashboardSteer)'),
+        ('float request=Abs(ManualSteer)>.01f?ManualSteer:RouteSteer;',
+         'float request=dashboardSteer ?? (Abs(ManualSteer)>.01f?ManualSteer:RouteSteer);'),
+        ('public void Animate(Telemetry state,float delta)\n        {',
+         'public void Animate(Telemetry state,float delta) => Animate(state,delta,null,0f);\n\n'
+         '        internal void Animate(Telemetry state,float delta,float? travel,float turn)\n        {'),
+        ('float speed=online && engine?Number(state.speed):0;\n            if(ride!=null)',
+         'float speed=online && engine?Number(state.speed):0;\n'
+         '            float? dashboardSteer = null;\n'
+         '            if (travel.HasValue && dt > 0f)\n'
+         '            {\n'
+         '                float metres = travel.Value;\n'
+         '                speed = metres * 3.6f / dt;\n'
+         '                dashboardSteer = Abs(metres) > .005f\n'
+         '                    ? Atan(wheelbase * turn * Deg2Rad / metres) * Rad2Deg\n'
+         '                    : Abs(turn) > .01f ? Sign(turn) * steerLimit : 0f;\n'
+         '            }\n'
+         '            if(ride!=null)'),
+        ('RunningGear(speed,dt);', 'RunningGear(speed,dt,dashboardSteer);'),
+    ))
+    print(f'大屏团结工程：{PROJECT}', flush=True)
+
+
+def build(editor):
+    if not editor.is_file():
+        raise SystemExit(f'未找到团结编辑器：{editor}')
+    if not (editor.parent / 'Data' / 'PlaybackEngines' / 'WebGLSupport').is_dir():
+        raise SystemExit('请先为团结 1.11.3 安装 WebGL Build Support。')
+    prepare_project()
+    log = WORK / 'webgpu-build.log'
+    export = WORK / 'build' / 'staging' / 'wash-c' / 'webgpu'
+    (export / 'wash-c.id').unlink(missing_ok=True)
+    print(f'构建日志：{log}', flush=True)
+    result = subprocess.run([str(editor), '-batchmode', '-nographics', '-quit', '-projectPath', str(PROJECT),
+                             '-buildTarget', 'WebGL', '-executeMethod', 'CarBuild.BuildPV', '-logFile', str(log)],
+                            cwd=WORK, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+    if result.returncode or not (export / 'wash-c.id').is_file():
+        raise SystemExit(f'WebGPU 构建失败（退出码 {result.returncode}）。查看 {log}')
+    install(export / 'Build', replace=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('preview', 'project', 'build'))
+    parser.add_argument('--editor', type=Path, default=EDITOR)
+    args = parser.parse_args()
+    WORK.mkdir(parents=True, exist_ok=True)
+    if args.action == 'preview':
+        preview()
+    elif args.action == 'project':
+        prepare_project()
+    else:
+        build(args.editor.resolve())
+
+
+if __name__ == '__main__':
+    main()

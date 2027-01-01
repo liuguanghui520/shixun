@@ -4,3 +4,5 @@ vehicle-ids.json
 __pycache__/
 /tuanjie/build.path
 /tuanjie/0a907e23a13d93d4/
+/tuanjie/flow-f/
+.cache/

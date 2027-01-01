@@ -9,12 +9,17 @@
   const $ = id => document.getElementById(id);
   const canvas = $('station-gpu');
   const cars = Object.freeze({V02:'CAR_002', V07:'CAR_003', V10:'CAR_001'});
-  const base = './0a907e23a13d93d4/';
+  const flowF = new URLSearchParams(location.search).get('build') === 'flow-f';
+  const base = flowF ? './flow-f/' : './0a907e23a13d93d4/';
+  const budget = flowF ? flowFrameBudget() : null;
   const times = [...document.querySelectorAll('[data-phase]')];
   let instance, ready = false, attached = false, closed = false, shown = false;
   let vehicle = 'V02', seq = 0, view = 'tower', phase = 1, activeVehicle = '';
   let observer, resizeTimer, startupTimer, controlFrame;
+  let lastPose, pendingPose, poseTimer, nextPose = 0;
+  let dashboardReady = false, dashboardFollowing = false;
   let tierFactor = 1, slow = 0;
+  let frameHidden = false, paused = false;
   function progress(value, text) {
     if (closed || shown) return;
     const p = Math.max($('bar').value, Math.min(100,Math.floor(value)));
@@ -32,6 +37,7 @@
     closed = true;
     clearTimeout(startupTimer);
     clearTimeout(resizeTimer);
+    clearTimeout(poseTimer);
     cancelAnimationFrame(controlFrame);
     observer?.disconnect();
     try { Promise.resolve(instance?.Quit?.()).catch(()=>{}); } catch {}
@@ -47,8 +53,10 @@
   function size(force=false) {
     if (closed || !canvas.clientWidth || !canvas.clientHeight) return;
     const w=canvas.clientWidth, h=canvas.clientHeight, tier=+$('tier').value;
-    const limit = [0, 1800000, 3300000, 6200000][tier];
-    const scale = tierFactor * Math.min([0,1.15,1.6,2][tier],Math.sqrt(limit/(w*h)),4096/w,4096/h);
+    const follow=flowF&&dashboardFollowing;
+    const limit = (follow?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
+    const ratio = (follow?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
+    const scale = (budget?.scale??tierFactor) * Math.min(ratio,Math.sqrt(limit/(w*h)),4096/w,4096/h);
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     if (!force && width===canvas.width && height===canvas.height) return;
     instance?.Module?.setCanvasSize?.(width,height,false);
@@ -58,6 +66,12 @@
   function scheduleSize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(()=>size(),100);
+  }
+  function resetResolution() {
+    tierFactor=1;
+    slow=0;
+    budget?.reset();
+    scheduleSize();
   }
   function lighting() {
     $('power').disabled = phase === 2;
@@ -96,6 +110,24 @@
     lighting();
   }
   function select(id) {
+    if (id==='dashboard-follow' && dashboardReady) {
+      if (vehicle!=='V02') { vehicle='V02';updateCamera(); }
+      send('SetStation',{view:'normal',guide:false});
+      if(!dashboardFollowing){
+        dashboardFollowing=true;
+        resetResolution();
+      }
+      nextPose=0;
+      return;
+    }
+    if (dashboardFollowing) {
+      send('SetDashboardPose',{enabled:false});
+      dashboardFollowing=false;
+      clearTimeout(poseTimer);
+      poseTimer=lastPose=pendingPose=null;
+      delete canvas.dataset.followPosition;
+      resetResolution();
+    }
     if (id==='repair') vehicle='V02';
     if (id==='work') vehicle='V10';
     view=id;
@@ -104,16 +136,42 @@
   function panel(open) {
     $('panel').hidden=!open;
   }
-  let paused=false;
-  window.stationPaused=value=>{
+  function updatePause() {
+    const value=frameHidden||document.hidden;
     if(paused===value||!shown||closed)return;
     const runtime=instance.Module;
     if(!runtime?.pauseMainLoop||!runtime.resumeMainLoop)return;
     if(value)runtime.pauseMainLoop();
     else runtime.resumeMainLoop();
     paused=value;
+    budget?.settle();
+  }
+  window.stationPaused=value=>{
+    frameHidden=value;
+    updatePause();
   };
+  document.addEventListener('visibilitychange',updatePause);
   window.stationCamera=id=>{panel(false);select(id)};
+  function sendLatestPose() {
+    poseTimer=null;
+    if(!pendingPose||!dashboardFollowing||closed)return;
+    lastPose=pendingPose;
+    pendingPose=null;
+    nextPose=performance.now()+40;
+    send('SetDashboardPose',{enabled:true,...lastPose});
+  }
+  window.stationFollow=pose=>{
+    if(closed||!dashboardFollowing||!pose||!Number.isFinite(pose.x)||
+      !Number.isFinite(pose.y)||!Number.isFinite(pose.deg))return;
+    const yaw=pose.deg%360;
+    const latest=pendingPose||lastPose;
+    if(latest?.x===pose.x&&latest.z===pose.y&&latest.yaw===yaw)return;
+    pendingPose={x:pose.x,z:pose.y,yaw};
+    if(poseTimer)return;
+    const delay=nextPose-performance.now();
+    if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);
+    else sendLatestPose();
+  };
   window.stationLighting=()=>panel(true);
   $('close').onclick=()=>panel(false);
   addEventListener('keydown',e=>{
@@ -126,7 +184,7 @@
   for(const btn of times) btn.onclick=()=>{phase=+btn.dataset.phase;lighting();};
   $('more').onchange=e=>select(e.target.value);
   $('panel').oninput=e=>{
-    if(e.target.id==='tier'){ tierFactor=1;slow=0;scheduleSize(); }
+    if(e.target.id==='tier')resetResolution();
     cancelAnimationFrame(controlFrame);
     controlFrame=requestAnimationFrame(()=>{quality();lighting();});
   };
@@ -135,7 +193,7 @@
       if(el.type==='checkbox') el.checked=el.defaultChecked;
       else el.value=el.defaultValue;
     }
-    $('tier').value='3';tierFactor=1;slow=0;quality();lighting();scheduleSize();
+    $('tier').value='3';resetResolution();quality();lighting();
   };
 
   function listen(type,receive) {
@@ -150,6 +208,7 @@
     $('loading').hidden=true;
     notify('ready');
     canvas.dataset.renderer='tuanjie-webgpu';
+    updatePause();
   }
   function connect() {
     if(!ready || !instance || attached || closed) return;
@@ -163,17 +222,27 @@
     ready=true;connect();
   });
   listen('car-device-lost',()=>lightweight('图形设备中断'));
+  listen('car-dashboard-ready',()=>{
+    dashboardReady=true;
+    notify('dashboard-ready');
+  });
   listen('car-helios',d=>{
     canvas.dataset.phase=String(d.phase);reveal(d);
   });
   listen('car-applied',d=>{canvas.dataset.vehicle=d.vehicleId;});
+  listen('car-field',d=>{
+    if(dashboardFollowing&&Number.isFinite(d.x)&&Number.isFinite(d.z))
+      canvas.dataset.followPosition=`${d.x.toFixed(2)},${d.z.toFixed(2)}`;
+  });
   listen('car-metrics',d=>{
-    if(!attached || !Number.isFinite(d.fps)) return;
-    if(shown && !document.hidden && d.fps>0) {
-      slow=d.fps<22?slow+1:0;
-      if(slow>=4 && tierFactor>.6) {
-        slow=0;tierFactor=Math.max(.6,tierFactor-.15);scheduleSize();
-      }
+    if(!shown||paused||!Number.isFinite(d.fps)||d.fps<=0)return;
+    if(budget){
+      if(budget.update(d.fps,dashboardFollowing?'drive':'overview'))scheduleSize();
+      return;
+    }
+    slow=d.fps<22?slow+1:0;
+    if(slow>=4&&tierFactor>.6){
+      slow=0;tierFactor=Math.max(.6,tierFactor-.15);scheduleSize();
     }
   });
   async function boot() {

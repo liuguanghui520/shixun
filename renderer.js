@@ -1,11 +1,14 @@
 'use strict';
 
-// The exported player has fixed camera presets, not the dashboard's live coordinates.
 const stationShots={panorama:'tower',all:'site',tower:'tower'};
 async function playerAvailable(preference){
   if(preference==='three'||!window.isSecureContext||!navigator.gpu?.requestAdapter)return false;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3000);
   try{
+    if(preference==='flow-f'){
+      const response=await fetch('./tuanjie/flow-f/webgpu.loader.js',{method:'HEAD',signal:controller.signal});
+      return response.ok;
+    }
     const response=await fetch('./tuanjie/available',{cache:'no-store',signal:controller.signal});
     if(response.ok)return await response.json()===true;
     // A static deployment may only provide the exported files.
@@ -23,23 +26,30 @@ function stationRenderer(preference){
   const {ref,computed,watch}=Vue;
   const scene=ref(null),cinema=ref(null),checking=ref(true),available=ref(false);
   const engine=ref(false),playerReady=ref(false),reason=ref(''),threeGpu=ref(null);
-  const gpu=computed(()=>engine.value?(playerReady.value?'团结引擎 · WebGPU':null):threeGpu.value);
+  const flowF=preference==='flow-f';
+  const cinemaUrl='./tuanjie/index.html'+(flowF?'?build=flow-f':'');
+  const initialShot=flowF?'all':'panorama';
+  const gpu=computed(()=>engine.value?(playerReady.value?(flowF?'团结引擎 · Flow F WebGPU':'团结引擎 · WebGPU'):null):threeGpu.value);
   const activeFrame=computed(()=>engine.value?cinema.value:scene.value);
   const bridge=()=>!engine.value&&threeGpu.value!==null?scene.value?.contentWindow?.CSPBusiness:null;
-  let shot='panorama',pending=null;
+  let shot=initialShot,pending=null,canFollow=false;
   playerAvailable(preference).then(found=>{
     available.value=found;
     engine.value=found&&checking.value;
     checking.value=false;
-    if(!found&&preference==='tuanjie')reason.value='未检测到团结构建或 WebGPU 不可用';
+    if(!found&&(preference==='tuanjie'||flowF))reason.value='未检测到团结构建或 WebGPU 不可用';
   });
-  function showShot(name){
-    if(!available.value||!Object.hasOwn(stationShots,name))return false;
+  function showShot(name,target){
+    const follow=name==='follow'&&target==='V02'&&canFollow;
+    if(!available.value||(!follow&&!Object.hasOwn(stationShots,name)))return false;
     pending=null;
     shot=name;
     engine.value=true;
-    if(playerReady.value)cinema.value.contentWindow.stationCamera(stationShots[name]);
+    if(playerReady.value)cinema.value.contentWindow.stationCamera(follow?'dashboard-follow':stationShots[name]);
     return true;
+  }
+  function followPose(pose){
+    if(engine.value&&shot==='follow'&&canFollow)cinema.value?.contentWindow.stationFollow(pose);
   }
   // Keep only the latest camera request while the interactive scene starts.
   function interactive(action){
@@ -66,19 +76,21 @@ function stationRenderer(preference){
   }
   watch(cinema,(frame,_,cleanup)=>{
     playerReady.value=false;
+    canFollow=false;
     if(!frame)return;
     const timer=setTimeout(()=>fallback('团结引擎启动超时'),95000);
     function receive(e){
       if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='tuanjie')return;
       if(e.data.event==='fallback')fallback(e.data.value);
+      if(e.data.event==='dashboard-ready'&&flowF)canFollow=true;
       if(e.data.event==='ready'){
         clearTimeout(timer);
         playerReady.value=true;
-        if(engine.value)showShot(shot);
+        if(engine.value)showShot(shot,shot==='follow'?'V02':undefined);
       }
     }
     window.addEventListener('message',receive);
     cleanup(()=>{clearTimeout(timer);window.removeEventListener('message',receive)});
   });
-  return {scene,cinema,checking,available,engine,activeFrame,gpu,reason,bridge,ready,showShot,interactive};
+  return {scene,cinema,cinemaUrl,initialShot,checking,available,engine,activeFrame,gpu,reason,bridge,ready,showShot,followPose,interactive};
 }
