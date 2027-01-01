@@ -12,14 +12,14 @@
 <script defer src="icons.js"></script>
 <script defer src="dispatch.js"></script>
 <script defer src="roads.js"></script>
-<script defer src="fleet.js?v=cloud166"></script>
+<script defer src="fleet.js?v=flow-perf1"></script>
 <script defer src="bindings.js"></script>
 <script defer src="gateway.js?v=cloud166"></script>
 <script defer src="keyboard.js"></script>
 <script defer src="weather.js?v=cloud166"></script>
-<script defer src="renderer.js?v=flow-world-fleet1"></script>
+<script defer src="renderer.js?v=flow-perf1"></script>
 <script defer src="tablet.js?v=cloud166"></script>
-<script defer src="workspace.js?v=flow-world-fleet1"></script>
+<script defer src="workspace.js?v=flow-perf1"></script>
 <script defer src="app.js?v=cloud166"></script>
 </head>
 <body>
@@ -455,6 +455,12 @@
           <h3>{{gpu===null?'正在加载':engine?gpu:gpu?'WebGL 2 · 高性能模式':'二维模式'}}</h3>
           <p v-if="gpu&&!engine">{{gpu}}</p>
           <p v-if="renderReason">{{renderReason}}</p>
+          <template v-if="renderSample">
+            <p v-if="!engine">上次 Flow F 采样</p>
+            <p>{{renderSample.fps}} FPS · P95 {{renderSample.p95Ms??'—'}} ms · 最长 {{renderSample.maxMs}} ms</p>
+            <p>渲染分辨率 {{renderSample.width}} × {{renderSample.height}} · 自动倍率 {{renderSample.scale}}</p>
+            <button @click="downloadRenderPerformance">下载最近 2 分钟的性能记录</button>
+          </template>
         </div>
         <a class="primary" :href="modeUrl">{{local?'启用华为云控制链路':'断开华为云控制链路'}}</a>
       </template>

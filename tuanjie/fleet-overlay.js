@@ -41,10 +41,10 @@ function fleetOverlay(root,pick){
       if(button.style.transform!==transform)button.style.transform=transform;
       const heading=(Number.isFinite(pose.deg)?Math.round(pose.deg):0)+'deg';
       if(button.style.getPropertyValue('--heading')!==heading)button.style.setProperty('--heading',heading);
-      button.hidden=false;
+      if(button.hidden)button.hidden=false;
       shown.add(id);
     }
-    for(const [id,button] of markers)if(!shown.has(id))button.hidden=true;
+    for(const [id,button] of markers)if(!button.hidden&&!shown.has(id))button.hidden=true;
   }
 
   return {

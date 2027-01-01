@@ -79,6 +79,44 @@ test('camera selection, GPU loss and recovery reuse the dashboard and latest cam
   assert.equal(r.showShot('tower'),false);
 });
 
+test('Flow F exports only recent render diagnostics from its own iframe',async t=>{
+  const ctx=setup(),r=ctx.stationRenderer('flow-f');
+  const player={stationCamera(){},stationPaused(){}};
+  r.cinema.value=ctx.Vue.markRaw({contentWindow:player});
+  t.after(()=>{r.cinema.value=null});
+  await settle();
+  function signal(event,value,source=player){
+    ctx.window.dispatchEvent(Object.assign(new Event('message'),{source,origin:ctx.location.origin,
+      data:{type:'tuanjie',event,value}}));
+  }
+  signal('ready');
+  const value={camera:'dashboard-follow',phase:'repair',fps:46.228,p95Ms:26.1,maxMs:91,width:1600,height:900,
+    scale:.875,slowBridge:{method:'ApplyState',ms:32.9},unrelated:'discard'};
+  signal('performance',value,{});
+  assert.equal(r.renderSample.value,null);
+  signal('performance',value);
+  assert.equal(r.renderSample.value.fps,46.23);
+  assert.equal(r.renderSample.value.maxMs,91);
+  r.performanceEvent('simulation',{ms:21.5,speed:20});
+  signal('fallback','device lost');
+  assert.equal(r.engine.value,false);
+  assert.equal(r.renderSample.value.camera,'dashboard-follow');
+  signal('performance',{...value,fps:120});
+  assert.equal(r.renderSample.value.fps,46.23);
+  let blob,clicked=false;
+  ctx.Blob=Blob;
+  ctx.URL={createObjectURL(value){blob=value;return 'blob:local-tool';},revokeObjectURL(){}};
+  ctx.document={createElement:()=>({click(){clicked=true;}})};
+  r.downloadRenderPerformance();
+  const report=JSON.parse(await blob.text());
+  assert.equal(clicked,true);
+  assert.equal(report.samples.length,1);
+  assert.equal(report.samples[0].unrelated,undefined);
+  assert.deepEqual(report.samples[0].slowBridge,{method:'ApplyState',ms:32.9});
+  assert.ok(report.events.some(e=>e.type==='simulation'&&e.speed===20));
+  assert.ok(report.events.some(e=>e.type==='fallback'));
+});
+
 test('Flow F follows the selected dashboard vehicle once the player announces pose support',async t=>{
   const ctx=setup(),r=ctx.stationRenderer('flow-f');
   await settle();

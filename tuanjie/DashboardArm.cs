@@ -59,19 +59,22 @@ namespace CarTwin.Runtime
             var direction = to - from;
             float length = direction.magnitude;
             if (length <= .012f) return;
-            if (!dashboardRail)
-            {
-                dashboardRailMaterial = Resources.Load<Material>("StationMetal");
-                var geometry = new Geometry();
-                geometry.Box(dashboardRailMaterial, Vector3.zero, Vector3.one);
-                var node = geometry.Bake("Dashboard repair support mesh", null);
-                dashboardRail = node.GetComponent<MeshFilter>().sharedMesh;
-                node.gameObject.SetActive(false);
-                Object.Destroy(node.gameObject);
-            }
+            PrepareDashboardSupport();
             var beam = Matrix4x4.TRS((from + to) * .5f, Quaternion.FromToRotation(Vector3.up, direction),
                 new Vector3(width, length + .03f, width));
             Graphics.DrawMesh(dashboardRail, mount * beam, dashboardRailMaterial, 28);
+        }
+
+        internal void PrepareDashboardSupport()
+        {
+            if (dashboardRail) return;
+            dashboardRailMaterial = Resources.Load<Material>("StationMetal");
+            var geometry = new Geometry();
+            geometry.Box(dashboardRailMaterial, Vector3.zero, Vector3.one);
+            var node = geometry.Bake("Dashboard repair support mesh", null);
+            dashboardRail = node.GetComponent<MeshFilter>().sharedMesh;
+            node.gameObject.SetActive(false);
+            Object.Destroy(node.gameObject);
         }
     }
 }

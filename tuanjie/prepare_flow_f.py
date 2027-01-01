@@ -215,6 +215,10 @@ def prepare_project():
          '                track.DashboardSurvey!=next.dashboardSurvey);'),
         ('track=new TestField(transform,vehicleRoot,view,studio.Contact,next.autumn);',
          'track=new TestField(transform,vehicleRoot,view,studio.Contact,next.autumn,next.dashboardSurvey);'),
+        ('                track.Lighting(state.night);\n                picture.SetOutdoor',
+         '                track.Lighting(state.night);\n'
+         '                if(track.DashboardSurvey && Site != null && !fleetBodyMaterial) BuildDashboardFleetGeometry();\n'
+         '                picture.SetOutdoor'),
         ('if(!FlowFCameraFrame() && !StationFrame())',
          'if(!DashboardFrame() && !FlowFCameraFrame() && !StationFrame())'),
         ('if(!DrivingD && !service && scene.field && currentShot==0 && !InRepair)',
@@ -296,6 +300,9 @@ def prepare_project():
          '                var p=dashboardSurvey?surveyed:DriveDSite.Position(j,surveyed);'),
         ('        routeGuide.Dispose();', '        DisposeDashboardMirrorMarkers();\n        routeGuide.Dispose();'),
         ('works=new ElectricalWorks();', 'works=new ElectricalWorks(dashboardSurvey);'),
+        ('        works=new ElectricalWorks(dashboardSurvey);Arm=new ServiceRig(works.Surface);',
+         '        works=new ElectricalWorks(dashboardSurvey);Arm=new ServiceRig(works.Surface);\n'
+         '        if(dashboardSurvey) Arm.PrepareDashboardSupport();'),
         ('works.Draw(eye,planes,tier,Mode);', 'works.Draw(eye,planes,tier,Mode,DashboardFacilityId);'),
     ))
     patch_source(runtime / 'ElectricalWorks.cs', (

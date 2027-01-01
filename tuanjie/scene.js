@@ -27,6 +27,7 @@
   let mirrorInteraction=false, mirrorMarkers, sentMarkers, lastMarkerData, pickPointer;
   let tierFactor = 1, slow = 0;
   let frameHidden = false, paused = false;
+  let cameraId='tower', lastLighting, skipMetricWindow=false, slowBridge;
   function progress(value, text) {
     if (closed || shown) return;
     const p = Math.max($('bar').value, Math.min(100,Math.floor(value)));
@@ -36,8 +37,17 @@
   }
   function send(method, value) {
     if (closed || !attached) return;
-    try { instance.SendMessage('CarBridge', method, JSON.stringify(value)); }
+    sendEncoded(method,JSON.stringify(value));
+  }
+  function sendEncoded(method, json){
+    if(closed||!attached)return;
+    const began=flowF&&performance.now();
+    try { instance.SendMessage('CarBridge', method, json); }
     catch { lightweight('场景通信失败'); }
+    if(flowF){
+      const ms=performance.now()-began;
+      if(ms>=16&&(!slowBridge||ms>slowBridge.ms))slowBridge={method,ms};
+    }
   }
   function closePlayer() {
     if (closed) return;
@@ -62,9 +72,9 @@
   function size(force=false) {
     if (closed || !canvas.clientWidth || !canvas.clientHeight) return;
     const w=canvas.clientWidth, h=canvas.clientHeight, tier=+$('tier').value;
-    const interactive=flowF&&(dashboardFollowing||mirrorId!==null||facilityId!==null||dashboardFleet);
-    const limit = (interactive?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
-    const ratio = (interactive?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
+    // One pixel ceiling per tier prevents camera changes from reallocating the render targets.
+    const limit=(flowF?[0,1800000,2400000,3300000]:[0,1800000,3300000,6200000])[tier];
+    const ratio=(flowF?[0,1,1.15,1.35]:[0,1.15,1.6,2])[tier];
     const scale = (budget?.scale??tierFactor) * Math.min(ratio,Math.sqrt(limit/(w*h)),4096/w,4096/h);
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     if (!force && width===canvas.width && height===canvas.height) return;
@@ -85,7 +95,10 @@
   function lighting() {
     $('power').disabled = phase === 2;
     for (const btn of times) btn.setAttribute('aria-pressed',String(+btn.dataset.phase===phase));
-    send('SetHelios',{phase,power:+$('power').value,facilities:$('facilities').checked});
+    const value=JSON.stringify({phase,power:+$('power').value,facilities:$('facilities').checked});
+    if(value===lastLighting)return;
+    sendEncoded('SetHelios',value);
+    if(attached&&!closed)lastLighting=value;
   }
   function quality() {
     const strength=+$('reflectionStrength').value;
@@ -100,6 +113,7 @@
     $('more').value=view;
     if (!attached || closed) return;
     if (activeVehicle!==vehicle) {
+      const enterField=!activeVehicle||!flowF;
       // Exit a previous inspection bay before changing the rig.
       if (activeVehicle) send('SetStation',{view:'normal',guide:false});
       activeVehicle=vehicle;
@@ -108,7 +122,8 @@
         night:false,online:false,source:'local'});
       send('SetRS',{vehicleId:cars[vehicle],wing:false,steer:0,camera:'normal',rearLeft:false,
         rearRight:false,tail:false,brush:false,arm:0,pan:0,tilt:0});
-      send('SetField',{field:true,tour:false,aerial:false,dashboardSurvey:flowF});
+      if(enterField)send('SetField',{field:true,tour:false,aerial:false,dashboardSurvey:flowF});
+      lastLighting=null;
     }
     send('SetStation',{view,guide:false});
     // Display the six-axis rig at rest in a close-up, without simulating a real repair.
@@ -147,6 +162,7 @@
     send('SetDashboardFleet',{enabled:true,frame:fleetFrame,...dashboardTop&&{showMarkers:true}});
   }
   function select(id, target, frame, model=target) {
+    const wasInteractive=!!(dashboardFollowing||mirrorId||facilityId||dashboardFleet);
     const car=Object.hasOwn(cars,model)&&(model===target||
       fleetReady&&!Object.hasOwn(cars,target)&&rosterId.test(target));
     const route=id==='dashboard-route'&&routeReady&&car;
@@ -155,6 +171,8 @@
     const facility=id==='dashboard-facility'&&facilityInteraction&&/^[A-Z]\d{2}$/.test(target);
     const top=id==='dashboard-top'&&worldFleet;
     const overview=top||id==='dashboard-fleet'&&fleetReady;
+    cameraId=id;
+    if(wasInteractive!==!!(follow||locate||facility||overview))budget?.settle();
     const changingCar=target!==dashboardVehicle||model!==vehicle;
     if(dashboardFleet&&!overview){
       dashboardFleet=false;
@@ -162,7 +180,6 @@
       fleetFrame=null;
       fleet.hide();
       send('SetDashboardFleet',{enabled:false});
-      resetResolution();
     }
     if(dashboardRouting&&(!route||changingCar)){
       dashboardRouting=false;
@@ -176,22 +193,18 @@
       clearTimeout(poseTimer);
       poseTimer=lastPose=pendingPose=null;
       delete canvas.dataset.followPosition;
-      resetResolution();
     }
     if(mirrorId&&!locate){
       send('SetDashboardMirror',{enabled:false});
       mirrorId=mirrorFrame=null;
-      resetResolution();
     }
     if(facilityId&&!facility){
       send('SetDashboardFacility',{enabled:false});
       facilityId=facilityFrame=null;
-      resetResolution();
     }
     if(overview){
       view='normal';
       updateCamera();
-      if(!dashboardFleet)resetResolution();
       if(top!==dashboardTop)fleetFrame=null;
       dashboardFleet=true;
       dashboardTop=top;
@@ -201,7 +214,6 @@
       return;
     }
     if(locate){
-      if(!mirrorId)resetResolution();
       if(mirrorId!==target)mirrorFrame=null;
       mirrorId=target;
       view='normal';
@@ -210,7 +222,6 @@
       return;
     }
     if(facility){
-      if(!facilityId)resetResolution();
       if(facilityId!==target)facilityFrame=null;
       facilityId=target;
       view='normal';
@@ -226,7 +237,6 @@
       if(!dashboardFollowing){
         dashboardFollowing=true;
         nextPose=0;
-        resetResolution();
       }
       if(route){
         dashboardRouting=true;
@@ -248,7 +258,10 @@
     const runtime=instance.Module;
     if(!runtime?.pauseMainLoop||!runtime.resumeMainLoop)return;
     if(value)runtime.pauseMainLoop();
-    else runtime.resumeMainLoop();
+    else {
+      skipMetricWindow=true;
+      runtime.resumeMainLoop();
+    }
     paused=value;
     budget?.settle();
   }
@@ -256,9 +269,9 @@
     frameHidden=value;
     if(value)pickPointer=null;
     updatePause();
-    if(!value)queueFleetSnapshot();
+    if(!value){queueFleetSnapshot();schedulePose();}
   };
-  document.addEventListener('visibilitychange',()=>{pickPointer=null;updatePause();queueFleetSnapshot();});
+  document.addEventListener('visibilitychange',()=>{pickPointer=null;updatePause();queueFleetSnapshot();schedulePose();});
   window.stationCamera=(id,target,frame,model)=>{pickPointer=null;panel(false);select(id,target,frame,model)};
   window.stationMirrorFrame=setMirrorFrame;
   window.stationFacilityFrame=setFacilityFrame;
@@ -277,10 +290,10 @@
       poses.push({unit:Number(car.id.slice(1)),model:Number(model.slice(-1)),x:Math.round(pose.x*100)/100,
         z:Math.round(pose.y*100)/100,yaw:Math.round(pose.deg%360*10)/10});
     }
-    const data=JSON.stringify(poses);
+    const data=JSON.stringify({poses});
     if(data===lastFleetSnapshot)return;
     lastFleetSnapshot=data;
-    send('SetDashboardFleetSnapshot',{poses});
+    sendEncoded('SetDashboardFleetSnapshot',data);
   }
   function queueFleetSnapshot(){
     if(!worldFleet||!attached||frameHidden||document.hidden||closed||!fleetSnapshot||fleetTimer)return;
@@ -299,10 +312,10 @@
     sentMarkers=mirrorMarkers;
     const items=mirrorMarkers.filter(({id,color})=>/^H\d{5}$/.test(id)&&/^#[0-9a-f]{6}$/i.test(color))
       .map(({id,color})=>({mirror:Number(id.slice(1)),rgb:parseInt(color.slice(1),16)}));
-    const data=JSON.stringify(items);
+    const data=JSON.stringify({items});
     if(data===lastMarkerData)return;
     lastMarkerData=data;
-    send('SetDashboardMirrorMarkers',{items});
+    sendEncoded('SetDashboardMirrorMarkers',data);
   }
   window.stationMirrorMarkers=markers=>{
     mirrorMarkers=markers;
@@ -310,11 +323,19 @@
   };
   function sendLatestPose() {
     poseTimer=null;
-    if(!pendingPose||!dashboardFollowing||closed)return;
+    if(!pendingPose||!dashboardFollowing||closed||frameHidden||document.hidden)return;
     lastPose=pendingPose;
     pendingPose=null;
     nextPose=performance.now()+40;
     send('SetDashboardPose',{enabled:true,...lastPose});
+  }
+  function schedulePose(immediate=false){
+    if(!pendingPose||!dashboardFollowing||closed||frameHidden||document.hidden)return;
+    if(immediate){clearTimeout(poseTimer);sendLatestPose();return;}
+    if(poseTimer)return;
+    const delay=nextPose-performance.now();
+    if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);
+    else sendLatestPose();
   }
   function queuePose(id,pose,job,route,immediate=false){
     if(closed||!dashboardFollowing||id!==dashboardVehicle||!pose||!Number.isFinite(pose.x)||
@@ -327,11 +348,7 @@
       latest.routeProgress===route?.routeProgress&&latest.showRoute===route?.showRoute)return;
     pendingPose={vehicleId:cars[vehicle],x:pose.x,z:pose.y,yaw,job,...route,...worldFleet&&{unit:Number(id.slice(1))}};
     // Drop a pending action immediately when the order leaves its service phase.
-    if(immediate||previousJob&&!job){clearTimeout(poseTimer);sendLatestPose();return;}
-    if(poseTimer)return;
-    const delay=nextPose-performance.now();
-    if(delay>0)poseTimer=setTimeout(sendLatestPose,delay);
-    else sendLatestPose();
+    schedulePose(immediate||previousJob&&!job);
   }
   window.stationFollow=(id,pose,job)=>{
     if(!dashboardRouting)queuePose(id,pose,job);
@@ -472,8 +489,15 @@
       canvas.dataset.followPosition=`${d.x.toFixed(2)},${d.z.toFixed(2)}`;
   });
   listen('car-metrics',d=>{
-    if(!shown||paused||!Number.isFinite(d.fps)||d.fps<=0)return;
+    if(!shown||paused||frameHidden||document.hidden||!Number.isFinite(d.fps)||d.fps<=0)return;
+    if(skipMetricWindow){skipMetricWindow=false;return;}
     if(budget){
+      let maxMs=0;
+      for(const ms of d.frameTimesMs||[])if(Number.isFinite(ms))maxMs=Math.max(maxMs,ms);
+      notify('performance',{camera:cameraId,phase:lastPose?.job?.phase||'',fps:d.fps,
+        p95Ms:d.frameP95,maxMs,slowFrames:d.slowFrames,width:d.bufferWidth,height:d.bufferHeight,
+        scale:budget.scale,drawCalls:d.drawCalls,slowBridge});
+      slowBridge=null;
       if(budget.update(d.fps,dashboardFollowing||mirrorId||facilityId||dashboardFleet?'drive':'overview'))scheduleSize();
       return;
     }

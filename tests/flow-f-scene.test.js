@@ -38,10 +38,11 @@ test('Flow F switches live poses, routes and fleet markers without pausing the v
     getElementById(id){if(!nodes.has(id))nodes.set(id,{value:0});return nodes.get(id);}
   });
   const window=Object.assign(new EventTarget(),{isSecureContext:true});
-  const calls=[],messages=[];
+  const calls=[],messages=[],resizes=[];
   const player={
     SendMessage(_,method,payload){calls.push([method,JSON.parse(payload)]);},
-    Module:{pauseMainLoop:()=>calls.push('pause'),resumeMainLoop:()=>calls.push('resume')}
+    Module:{pauseMainLoop:()=>calls.push('pause'),resumeMainLoop:()=>calls.push('resume'),
+      setCanvasSize:(width,height)=>resizes.push([width,height])}
   };
   window.createTuanjieInstance=async()=>player;
   const pending=new Map();
@@ -243,8 +244,33 @@ test('Flow F switches live poses, routes and fleet markers without pausing the v
   window.stationCamera('dashboard-follow','V03',undefined,'V07');
   window.stationFollow('V03',spot);
   assert.equal(poses().at(-1).unit,3);
+  const fieldCalls=calls.filter(call=>call[0]==='SetField');
+  assert.equal(fieldCalls.length,1);
+  const initialSize=resizes.at(-1);
+  for(let i=0;i<8;i++)signal('car-metrics',{fps:22,bufferWidth:canvas.width,bufferHeight:canvas.height,frameTimesMs:[45,46]});
+  advance(100);
+  assert.ok(resizes.at(-1)[0]<initialSize[0]);
+  const resizeCount=resizes.length;
+  window.stationCamera('site');
+  window.stationCamera('dashboard-follow','V03',undefined,'V07');
+  advance(100);
+  assert.equal(resizes.length,resizeCount);
+  window.stationFollow('V03',spot);
   window.stationPaused(true);
+  const poseCount=poses().length, sampleCount=messages.filter(m=>m.event==='performance').length;
+  window.stationFollow('V03',{...spot,x:spot.x+3});
+  advance(80);
+  assert.equal(poses().length,poseCount);
+  signal('car-metrics',{fps:2,frameTimesMs:[500]});
   window.stationPaused(false);
+  assert.equal(poses().at(-1).x,spot.x+3);
+  signal('car-metrics',{fps:2,frameTimesMs:[500]});
+  assert.equal(messages.filter(m=>m.event==='performance').length,sampleCount);
+  signal('car-metrics',{fps:60,frameTimesMs:[16,17,31],frameP95:17,bufferWidth:canvas.width,bufferHeight:canvas.height});
+  const perf=messages.at(-1);
+  assert.equal(perf.event,'performance');
+  assert.equal(perf.value.maxMs,31);
+  assert.equal(perf.value.width,canvas.width);
   document.hidden=true;
   document.dispatchEvent(new Event('visibilitychange'));
   document.hidden=false;

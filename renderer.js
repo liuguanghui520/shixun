@@ -42,6 +42,38 @@ function stationRenderer(preference){
   const worldFleetAvailable=ref(false);
   const mirrorFocus=ref(null),facilityFocus=ref(null),routeFocus=ref(null),fleetFocus=ref(false),topFocus=ref(false);
   const flowF=preference==='flow-f';
+  const renderSample=ref(null);
+  const samples=[],performanceEvents=[];
+  function remember(list,entry,limit){
+    const at=Date.now();
+    while(list.length&&(list.length>=limit||list[0].at<at-120000))list.shift();
+    list.push({at,...entry});
+  }
+  function performanceEvent(type,detail){
+    if(flowF&&engine.value&&playerReady.value)remember(performanceEvents,{type,...detail},120);
+  }
+  function readRenderSample(value){
+    if(!engine.value||!playerReady.value||!value||typeof value.camera!=='string'||!Number.isFinite(value.fps)||value.fps<=0)return;
+    const sample={camera:value.camera,phase:value.phase||''};
+    for(const key of ['fps','p95Ms','maxMs','slowFrames','width','height','scale','drawCalls'])
+      if(Number.isFinite(value[key]))sample[key]=Math.round(value[key]*100)/100;
+    const command=value.slowBridge;
+    if(typeof command?.method==='string'&&Number.isFinite(command.ms))
+      sample.slowBridge={method:command.method,ms:Math.round(command.ms*10)/10};
+    renderSample.value=sample;
+    remember(samples,sample,120);
+  }
+  function downloadRenderPerformance(){
+    const since=Date.now()-120000;
+    const report={renderer:'Flow F WebGPU',samples:samples.filter(item=>item.at>=since),events:performanceEvents.filter(item=>item.at>=since)};
+    const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='flow-f-render-performance.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
   const cinemaUrl='./tuanjie/index.html'+(flowF?'?build=flow-f':'');
   const initialShot=flowF?'all':'panorama';
   const gpu=computed(()=>engine.value?(playerReady.value?(flowF?'团结引擎 · Flow F WebGPU':'团结引擎 · WebGPU'):null):threeGpu.value);
@@ -77,6 +109,7 @@ function stationRenderer(preference){
     shotFrame=locate||facility||route||fleet||top?frame:null;
     engine.value=true;
     if(playerReady.value){
+      performanceEvent('camera',{shot:name,target:target??null});
       const player=cinema.value.contentWindow;
       if(locate)player.stationCamera('dashboard-mirror',target,frame);
       else if(facility)player.stationCamera('dashboard-facility',target,frame);
@@ -148,6 +181,7 @@ function stationRenderer(preference){
   },{flush:'post'});
   watch(scene,()=>{threeGpu.value=null},{flush:'sync'});
   function fallback(message){
+    performanceEvent('fallback',{reason:message});
     reason.value=message;
     available.value=false;
     const target=mirrorFocus.value??facilityFocus.value??followCar;
@@ -161,6 +195,7 @@ function stationRenderer(preference){
     const timer=setTimeout(()=>fallback('团结引擎启动超时'),95000);
     function receive(e){
       if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='tuanjie')return;
+      if(e.data.event==='performance'&&flowF)readRenderSample(e.data.value);
       if(e.data.event==='fallback')fallback(e.data.value);
       if(e.data.event==='dashboard-ready'&&flowF){
         canFollow=true;
@@ -200,5 +235,6 @@ function stationRenderer(preference){
     cleanup(()=>{clearTimeout(timer);window.removeEventListener('message',receive)});
   });
   return {scene,cinema,cinemaUrl,initialShot,checking,available,engine,activeFrame,gpu,reason,bridge,ready,worldFleetAvailable,
+    renderSample,downloadRenderPerformance,performanceEvent,
     showShot,followPose,mirrorFocus,frameMirror,mirrorMarkers,facilityFocus,frameFacility,routeFocus,frameRoute,routePose,fleetFocus,topFocus,frameFleet,fleetPoses,interactive};
 }

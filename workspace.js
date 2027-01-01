@@ -100,7 +100,10 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   const matches=computed(()=>{
     let q=fleetQuery.value.trim().toUpperCase();
     if(/^V?\d{1,2}$/.test(q))q='V'+q.replace('V','').padStart(2,'0');
-    return sim.units.filter(c=>(!fleetMode.value||!group.value||groupOf(c)===group.value)&&(c.id+c.name+Patrol.status(c)+c.fault+(c.manual?'手动':'')).includes(q));
+    const state=fleetMode.value&&group.value;
+    if(!q&&!state)return sim.units;
+    return sim.units.filter(c=>(!state||groupOf(c)===state)&&(!q||
+      (c.id+c.name+Patrol.status(c)+c.fault+(c.manual?'手动':'')).includes(q)));
   });
   const helper=computed(()=>unit.value?.helper&&runner.car(unit.value.helper));
   const running=computed(()=>sim.units.filter(c=>!c.manual&&!c.fault&&c.phase!=='idle').length);
@@ -460,7 +463,12 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
         if(Date.now()>=m.until)cloudMotion.delete(id);
         else if(!c.manual)runner.follow(c,m.speed,m.turn,Math.min(.25,dt),display?.pathFor(c));
       }
+      const began=!background&&engine.value?performance.now():null;
       runner.tick(dt);
+      if(began!==null){
+        const ms=performance.now()-began;
+        if(ms>=16)renderer.performanceEvent('simulation',{ms:Math.round(ms*10)/10,speed:sim.speed});
+      }
       if(background)return;
       sync();
       if(!fleetMode.value&&before==='travel'&&unit.value.phase==='repair'&&autoFocus.value&&
@@ -487,6 +495,7 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   // Both paths share one clock. The timer also covers standalone mode without a LAN listener.
   setInterval(()=>{if(document.hidden&&performance.now()-last>=450)backgroundStep()},500);
   document.addEventListener('visibilitychange',()=>{
+    renderer.performanceEvent(document.hidden?'hidden':'visible');
     schedule();
     if(!document.hidden)sync();
   });
@@ -497,6 +506,6 @@ function workspace({renderer,live,cars,select,auth,onShadow,poll}){
   watch([()=>gateway?.last,keyboard],sync);
   const modeUrl=computed(()=>{const url=new URL(location.href);if(local)url.searchParams.set('live','1');else url.searchParams.delete('live');return url.href});
   return {followReports,motion,retire,adjacent,turn,switchVehicle,detailId,weather,envReadings,estimated,mirrorStates,vehicleStatus,
-    toolset,mirrorInfo,viewFrame,routeFocus,activeRoute,fleetFocus,
+    toolset,mirrorInfo,viewFrame,routeFocus,activeRoute,fleetFocus,renderSample:renderer.renderSample,downloadRenderPerformance:renderer.downloadRenderPerformance,
     fleetMode,fleetView,group,groups,groupOf,totals,helper,pan,planView,Patrol,gateway,manual,unit,focusId,fleetQuery,matches,running,duration,takeover,monitor,dock,local,engine,scene,cinema,cinemaUrl:renderer.cinemaUrl,checking:renderer.checking,available:renderer.available,renderReason:renderer.reason,interactive,D,fleet,assets,mirrors,sim,storageError,runner,current,queue,openOrders,stage,panel,view,angle,gpu,selected,search,filter,page,pages,legend,overview,autoFocus,showPath,toast,resetDialog,layerNames,layers,tools,visibleTools,views,bridge,open,camera,pick,objectOf,device,records,byDevice,counts,results,byStatus,fault,orderFilter,orders,detail,order,submitFault,lab,generate,environment,applyEnv,reset,envValues,canFault,inspection,mapped,modeUrl};
 }
